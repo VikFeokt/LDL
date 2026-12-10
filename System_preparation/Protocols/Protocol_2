@@ -1,0 +1,221 @@
+for lig in lacnac sia26; do
+  # 1. Add all missing polar and nonpolar hydrogens at physiological pH 7.4
+  obabel ${lig}_glycam.pdb -O ${lig}_fullH.pdb -p 7.4
+
+  # 2. Rename residue to LIG so antechamber treats the disaccharide as a single unit
+  sed -i 's/4YB\|0LB\|6LB\|0SA/LIG/g' ${lig}_fullH.pdb
+
+  # 3. Set net charge: 0 for neutral LacNAc, -1 for deprotonated Sia26 (-COO-)
+  if [ "$lig" == "lacnac" ]; then
+    NC=0
+  else
+    NC=-1
+  fi
+
+  # 4. Calculate AM1-BCC partial charges and GAFF2 parameters
+  $AMBERHOME/bin/antechamber -i ${lig}_fullH.pdb -fi pdb \
+                             -o ${lig}_bcc.mol2 -fo mol2 \
+                             -c bcc -nc $NC -at gaff2 -rn LIG -pf y
+
+  # 5. Generate missing force-field parameters
+  $AMBERHOME/bin/parmchk2 -i ${lig}_bcc.mol2 -f mol2 -o ${lig}.frcmod -s gaff2
+
+  # 6. Build solvated topology with Ca2+ preserved in tleap
+  cat << EOF > tleap_${lig}.in
+source leaprc.protein.ff14SB
+source leaprc.gaff2
+source leaprc.water.tip3p
+
+loadamberparams frcmod.ions234lm_126_tip3p
+loadamberparams ${lig}.frcmod
+
+LIG = loadmol2 ${lig}_bcc.mol2
+REC = loadpdb asgr1_amber.pdb
+COMPLEX = combine {REC LIG}
+
+charge COMPLEX
+check COMPLEX
+
+solvatebox COMPLEX TIP3PBOX 12.0
+addionsrand COMPLEX Na+ 0
+addionsrand COMPLEX Cl- 0
+
+saveamberparm COMPLEX complex_${lig}.prmtop complex_${lig}.inpcrd
+savepdb COMPLEX complex_${lig}_solvated.pdb
+quit
+EOF
+
+  $AMBERHOME/bin/tleap -f tleap_${lig}.in
+done
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# 1. Strip AutoDockTools hydrogens (HN, HN1, etc.) from receptor so tleap builds clean AMBER hydrogens
+awk '$0 ~ /^ATOM/ && substr($0,13,4) !~ /H/ || $0 ~ /^(HETATM|TER)/' asgr1_amber.pdb > asgr1_cleanH.pdb
+
+# 2. Fix ligand residue numbering (single residue LIG 1) and run antechamber + parmchk2 + tleap
+for lig in lacnac sia26; do
+  # Force single residue name "LIG" and single residue number "1"
+  awk '/^(ATOM|HETATM)/ {print substr($0,1,17) "LIG L   1" substr($0,27)}' ${lig}_glycam.pdb > ${lig}_single.pdb
+  obabel ${lig}_single.pdb -O ${lig}_fullH.pdb -p 7.4
+  awk '/^(ATOM|HETATM)/ {print substr($0,1,17) "LIG L   1" substr($0,27)}' ${lig}_fullH.pdb > ${lig}_ready.pdb
+
+  if [ "$lig" == "lacnac" ]; then
+    NC=0
+  else
+    NC=-1
+  fi
+
+  $AMBERHOME/bin/antechamber -i ${lig}_ready.pdb -fi pdb \
+                             -o ${lig}_bcc.mol2 -fo mol2 \
+                             -c bcc -nc $NC -at gaff2 -rn LIG -pf y
+
+  $AMBERHOME/bin/parmchk2 -i ${lig}_bcc.mol2 -f mol2 -o ${lig}.frcmod -s gaff2
+
+  cat << EOF > tleap_${lig}.in
+source leaprc.protein.ff14SB
+source leaprc.gaff2
+source leaprc.water.tip3p
+
+loadamberparams frcmod.ions234lm_126_tip3p
+loadamberparams ${lig}.frcmod
+
+LIG = loadmol2 ${lig}_bcc.mol2
+REC = loadpdb asgr1_cleanH.pdb
+COMPLEX = combine {REC LIG}
+
+charge COMPLEX
+check COMPLEX
+
+solvatebox COMPLEX TIP3PBOX 12.0
+addionsrand COMPLEX Na+ 0
+addionsrand COMPLEX Cl- 0
+
+saveamberparm COMPLEX complex_${lig}.prmtop complex_${lig}.inpcrd
+savepdb COMPLEX complex_${lig}_solvated.pdb
+quit
+EOF
+
+  $AMBERHOME/bin/tleap -f tleap_${lig}.in
+done
+
+ls -lh complex_*.prmtop complex_*.inpcrd
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# 1. Strip AutoDockTools hydrogens from receptor while keeping all 3 Ca2+ ions
+awk '$0 ~ /^ATOM/ && substr($0,13,4) !~ /H/ || $0 ~ /^(HETATM|TER)/' asgr1_amber.pdb > asgr1_cleanH.pdb
+
+# 2. Generate all 4 MMPBSA topologies for both lacnac and sia26
+for lig in lacnac sia26; do
+  mkdir -p ${lig}_md
+  
+  # Ensure single residue LIG 1
+  awk '/^(ATOM|HETATM)/ {print substr($0,1,17) "LIG L   1" substr($0,27)}' ${lig}_glycam.pdb > ${lig}_md/${lig}_single.pdb
+  obabel ${lig}_md/${lig}_single.pdb -O ${lig}_md/${lig}_fullH.pdb -p 7.4
+  awk '/^(ATOM|HETATM)/ {print substr($0,1,17) "LIG L   1" substr($0,27)}' ${lig}_md/${lig}_fullH.pdb > ${lig}_md/${lig}_ready.pdb
+
+  if [ "$lig" == "lacnac" ]; then
+    NC=0
+  else
+    NC=-1
+  fi
+
+  $AMBERHOME/bin/antechamber -i ${lig}_md/${lig}_ready.pdb -fi pdb \
+                             -o ${lig}_md/${lig}_bcc.mol2 -fo mol2 \
+                             -c bcc -nc $NC -at gaff2 -rn LIG -pf y
+
+  $AMBERHOME/bin/parmchk2 -i ${lig}_md/${lig}_bcc.mol2 -f mol2 \
+                          -o ${lig}_md/${lig}.frcmod -s gaff2
+
+  cat << EOF > ${lig}_md/tleap_all.in
+source leaprc.protein.ff14SB
+source leaprc.gaff2
+source leaprc.water.tip3p
+
+loadamberparams frcmod.ions234lm_126_tip3p
+loadamberparams ${lig}_md/${lig}.frcmod
+
+# Load dry ligand and save lig.prmtop
+LIG = loadmol2 ${lig}_md/${lig}_bcc.mol2
+saveamberparm LIG ${lig}_md/lig.prmtop ${lig}_md/lig.inpcrd
+
+# Load dry receptor (protein + 3 Ca2+ ions) and save prot.prmtop
+PROT = loadpdb asgr1_cleanH.pdb
+saveamberparm PROT ${lig}_md/prot.prmtop ${lig}_md/prot.inpcrd
+
+# Combine receptor + Ca2+ + ligand and save dry comp.prmtop
+COMP = combine {PROT LIG}
+saveamberparm COMP ${lig}_md/comp.prmtop ${lig}_md/comp.inpcrd
+
+# Solvate and neutralize, then save comp_solv.prmtop and comp_solv.inpcrd
+solvatebox COMP TIP3PBOX 12.0
+addionsrand COMP Na+ 0
+addionsrand COMP Cl- 0
+saveamberparm COMP ${lig}_md/comp_solv.prmtop ${lig}_md/comp_solv.inpcrd
+savepdb COMP ${lig}_md/comp_solv.pdb
+quit
+EOF
+
+  $AMBERHOME/bin/tleap -f ${lig}_md/tleap_all.in
+done
+
+ls -lh lacnac_md/*.prmtop sia26_md/*.prmtop
+
+

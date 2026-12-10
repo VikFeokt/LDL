@@ -1,0 +1,92 @@
+export VINA_CARB=~/Downloads/asgr1/new/vina-carb_1.0/VC_1_0
+
+for lig in ggm sia23 sia26; do
+  ./vina-carb --receptor receptor.5jq1.pdbqt \
+              --ligand ${lig}.pdbqt \
+              --center_x 1.84 --center_y 10.01 --center_z 38.0 \
+              --size_x 16 --size_y 16 --size_z 16 \
+              --exhaustiveness 32 \
+              --out ${lig}.focused.pdbqt --log ${lig}.focused.log
+done
+
+tail -n 13 ggm.focused.log sia23.focused.log sia26.focused.log
+pymol -cq check_dist.py
+
+for lig in ggm sia26 sia23; do
+  cat << EOF > ${lig}_ca.dpf
+parameter_file AD4_ca.dat
+autodock_parameter_version 4.2
+outlev 1
+intelec
+seed pid time
+ligand_types C HD N OA
+fld receptor.ca12.maps.fld
+map receptor.ca12.C.map
+map receptor.ca12.HD.map
+map receptor.ca12.N.map
+map receptor.ca12.OA.map
+elecmap receptor.ca12.e.map
+desolvmap receptor.ca12.d.map
+move ${lig}.pdbqt
+about 1.84 10.01 38.0
+tran0 random
+quaternion0 random
+dihe0 random
+torsdof 10
+rmstol 2.0
+extnrg 1000.0
+e0max 0.0 10000
+ga_pop_size 150
+ga_num_evals 2500000
+ga_num_generations 27000
+ga_elitism 1
+ga_mutation_rate 0.02
+ga_crossover_rate 0.8
+ga_window_size 10
+ga_cauchy_alpha 0.0
+ga_cauchy_beta 1.0
+set_ga
+sw_max_its 300
+sw_max_succ 4
+sw_max_fail 4
+sw_rho 1.0
+sw_lb_rho 0.01
+ls_search_freq 0.06
+set_psw1
+unbound_model bound
+ga_run 20
+analysis
+EOF
+
+  autodock4 -p ${lig}_ca.dpf -l ${lig}_ca.dlg
+done
+
+for lig in ggm sia26 sia23; do
+  echo "=== $lig ==="
+  grep "Estimated Free Energy of Binding" ${lig}_ca.dlg | sort -k9 -n | head -n 5
+done
+
+
+for lig in lacnac sia26 sia23; do
+  ./smina.static --receptor receptor.5jq1.pdbqt \
+                 --ligand ${lig}.pdbqt \
+                 --scoring vinardo \
+                 --center_x 1.84 --center_y 10.01 --center_z 38.0 \
+                 --size_x 14 --size_y 14 --size_z 14 \
+                 --exhaustiveness 32 \
+                 --out ${lig}.vinardo.pdbqt --log ${lig}.vinardo.log
+done
+
+tail -n 12 lacnac.vinardo.log sia26.vinardo.log sia23.vinardo.log
+pymol -cq check_vinardo.py
+
+
+
+Complete Vinardo Energy Summary (ASGR1, PDB: 5JQ1)
+
+
+Ligand	Glycan Motif	ApoB-100 Biological State	Vinardo Mode 1 Affinity	Mode 2 Affinity	Key Structural & Energetic Takeaway
+lacnac	Galβ1-4GlcNAc	Desialylated (Atherogenic LDL)	-7.6 kcal/mol	-6.8 kcal/mol	Strongest binder (#1). Uncapped terminal galactose fits cleanly into the ASGR1 pocket with a dominant single pose (0.8 kcal/mol lead over Mode 2).
+sia23	Neu5Acα2-3Gal	α2,3-Sialylated (Healthy LDL)	-7.5 kcal/mol	-7.0 kcal/mol	Sterically blocked from Ca²⁺. Even though peripheral surface contacts give -7.5 kcal/mol in Mode 1, covalent α2,3-capping physically prevents Gal O3 from coordinating the catalytic Ca²⁺ ion.
+sia26	Neu5Acα2-6Gal	α2,6-Sialylated (Healthy / Modulated LDL)	-7.0 kcal/mol	-6.7 kcal/mol	Attenuated affinity (0.6 kcal/mol weaker than lacnac). Sialylation reduces binding free energy relative to uncapped galactose while still allowing Gal O3/O4 access to Ca²⁺.
+
