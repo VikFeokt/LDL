@@ -1,0 +1,26 @@
+source leaprc.protein.ff14SB
+source leaprc.gaff2
+source leaprc.water.tip3p
+
+loadamberparams frcmod.ions234lm_126_tip3p
+loadamberparams sia26.frcmod
+
+# Load dry ligand and save lig.prmtop
+LIG = loadmol2 sia26_bcc.mol2
+saveamberparm LIG lig.prmtop lig.inpcrd
+
+# Load dry receptor (protein + 3 Ca2+ ions) and save prot.prmtop
+PROT = loadpdb asgr1_cleanH.pdb
+saveamberparm PROT prot.prmtop prot.inpcrd
+
+# Combine receptor + Ca2+ + ligand and save dry comp.prmtop
+COMP = combine {PROT LIG}
+saveamberparm COMP comp.prmtop comp.inpcrd
+
+# Solvate and neutralize, then save comp_solv.prmtop and comp_solv.inpcrd
+solvatebox COMP TIP3PBOX 12.0
+addionsrand COMP Na+ 0
+addionsrand COMP Cl- 0
+saveamberparm COMP comp_solv.prmtop comp_solv.inpcrd
+savepdb COMP comp_solv.pdb
+quit
