@@ -1,2 +1,19 @@
 This folder contains files used in molecular dynamics of LacNAc ligand. 
 The run_md.sh file contains test settings, while new.in files describe settings useed in dynamics
+
+
+Gal_min.out
+Note: ig = -1. Setting random seed to   146923 based on wallclock time in microseconds.
+
+Gal_heat.out
+Note: ig = -1. Setting random seed to   369686 based on wallclock time in microseconds.
+
+Gal_equil.out
+Note: ig = -1. Setting random seed to   954299 based on wallclock time in microseconds.
+
+Gal_prod.out
+Note: ig = -1. Setting random seed to    79381 based on wallclock time in microseconds.
+
+
+
+
