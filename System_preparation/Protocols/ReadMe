@@ -1,3 +1,5 @@
 The protocols provided here illustrate how systems were created. 
 Protocol_1 contains the description of docking procedure.
 Protocol_2 contains the description of how both systems were prepared for molecular dynamics simulations
+check_dist.py is a PyMol script for the measurement of distances between the O3/O4 atoms of the terminal galactose residue in docked ligands and calcium ions in the reference crystal structure.
+check_vinardo.py is a PyMol script for the evaluation of galactose positioning relative to calcium ions using docking poses generated with the Vinardo scoring function.
