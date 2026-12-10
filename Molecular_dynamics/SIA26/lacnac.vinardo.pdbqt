@@ -1,0 +1,702 @@
+MODEL 1
+REMARK minimizedAffinity -7.59539557
+REMARK minimizedRMSD -1
+REMARK  Name = lacnac.pdb
+REMARK  12 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  N2_3
+REMARK    2  A    between atoms: C3_4  and  O3_5
+REMARK    3  A    between atoms: C4_6  and  O4_7
+REMARK    4  A    between atoms: O4_7  and  C1_27
+REMARK    5  A    between atoms: C5_8  and  C6_10
+REMARK    6  A    between atoms: C6_10  and  O6_11
+REMARK    7  A    between atoms: C7_12  and  C8_14
+REMARK    8  A    between atoms: C2_28  and  O2_29
+REMARK    9  A    between atoms: C3_30  and  O3_31
+REMARK   10  A    between atoms: C4_32  and  O4_33
+REMARK   11  A    between atoms: C5_34  and  C6_36
+REMARK   12  A    between atoms: C6_36  and  O6_37
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  NAG D   5      -3.553   9.164  35.253  0.00  0.00    +0.000 C 
+ATOM      2  C2  NAG D   5      -2.331   9.933  34.704  0.00  0.00    +0.000 C 
+ATOM      3  C3  NAG D   5      -1.016   9.259  35.122  0.00  0.00    +0.000 C 
+ATOM      4  C4  NAG D   5      -1.007   8.862  36.592  0.00  0.00    +0.000 C 
+ATOM      5  C5  NAG D   5      -2.270   8.092  36.933  0.00  0.00    +0.000 C 
+ATOM      6  O5  NAG D   5      -3.392   8.924  36.634  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   2   7
+ATOM      7  N2  NAG D   5      -2.399  10.023  33.250  0.00  0.00    +0.000 N 
+ATOM      8  C7  NAG D   5      -2.427  11.160  32.539  0.00  0.00    +0.000 C 
+ATOM      9  O7  NAG D   5      -2.488  11.153  31.307  0.00  0.00    +0.000 OA
+ATOM     10  C8  NAG D   5      -2.383  12.439  33.317  0.00  0.00    +0.000 C 
+ATOM     11  HN2 NAG D   5      -2.422   9.240  32.784  0.00  0.00    +0.000 HD
+ENDBRANCH   2   7
+BRANCH   3  12
+ATOM     12  O3  NAG D   5       0.056  10.163  34.883  0.00  0.00    +0.000 OA
+ATOM     13  HO3 NAG D   5       0.825   9.719  34.911  0.00  0.00    +0.000 HD
+ENDBRANCH   3  12
+BRANCH   4  14
+ATOM     14  O4  NAG D   5       0.114   8.029  36.863  0.00  0.00    +0.000 OA
+BRANCH  14  15
+ATOM     15  C1  GAL D   6       0.914   8.628  37.895  0.00  0.00    +0.000 C 
+ATOM     16  C2  GAL D   6       2.379   8.579  37.450  0.00  0.00    +0.000 C 
+ATOM     17  C3  GAL D   6       3.285   9.221  38.493  0.00  0.00    +0.000 C 
+ATOM     18  C4  GAL D   6       2.812  10.657  38.772  0.00  0.00    +0.000 C 
+ATOM     19  C5  GAL D   6       1.325  10.641  39.153  0.00  0.00    +0.000 C 
+ATOM     20  O5  GAL D   6       0.538   9.976  38.143  0.00  0.00    +0.000 OA
+BRANCH  16  21
+ATOM     21  O2  GAL D   6       2.813   7.246  37.254  0.00  0.00    +0.000 OA
+ATOM     22  HO2 GAL D   6       3.603   7.295  36.708  0.00  0.00    +0.000 HD
+ENDBRANCH  16  21
+BRANCH  17  23
+ATOM     23  O3  GAL D   6       4.623   9.292  38.030  0.00  0.00    +0.000 OA
+ATOM     24  HO3 GAL D   6       4.603   9.860  37.254  0.00  0.00    +0.000 HD
+ENDBRANCH  17  23
+BRANCH  18  25
+ATOM     25  O4  GAL D   6       2.998  11.475  37.631  0.00  0.00    +0.000 OA
+ATOM     26  HO4 GAL D   6       2.235  11.291  37.065  0.00  0.00    +0.000 HD
+ENDBRANCH  18  25
+BRANCH  19  27
+ATOM     27  C6  GAL D   6       0.683  12.033  39.328  0.00  0.00    +0.000 C 
+BRANCH  27  28
+ATOM     28  O6  GAL D   6       0.643  12.743  38.113  0.00  0.00    +0.000 OA
+ATOM     29  HO6 GAL D   6       0.101  12.199  37.518  0.00  0.00    +0.000 HD
+ENDBRANCH  27  28
+ENDBRANCH  19  27
+ENDBRANCH  14  15
+ENDBRANCH   4  14
+BRANCH   5  30
+ATOM     30  C6  NAG D   5      -2.367   7.714  38.394  0.00  0.00    +0.000 C 
+BRANCH  30  31
+ATOM     31  O6  NAG D   5      -1.626   6.537  38.673  0.00  0.00    +0.000 OA
+ATOM     32  HO6 NAG D   5      -1.881   5.903  38.108  0.00  0.00    +0.000 HD
+ENDBRANCH  30  31
+ENDBRANCH   5  30
+TORSDOF 11
+ENDMDL
+MODEL 2
+REMARK minimizedAffinity -6.76697493
+REMARK minimizedRMSD -1
+REMARK  Name = lacnac.pdb
+REMARK  12 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  N2_3
+REMARK    2  A    between atoms: C3_4  and  O3_5
+REMARK    3  A    between atoms: C4_6  and  O4_7
+REMARK    4  A    between atoms: O4_7  and  C1_27
+REMARK    5  A    between atoms: C5_8  and  C6_10
+REMARK    6  A    between atoms: C6_10  and  O6_11
+REMARK    7  A    between atoms: C7_12  and  C8_14
+REMARK    8  A    between atoms: C2_28  and  O2_29
+REMARK    9  A    between atoms: C3_30  and  O3_31
+REMARK   10  A    between atoms: C4_32  and  O4_33
+REMARK   11  A    between atoms: C5_34  and  C6_36
+REMARK   12  A    between atoms: C6_36  and  O6_37
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  NAG D   5      -0.722   9.995  34.773  0.00  0.00    +0.000 C 
+ATOM      2  C2  NAG D   5      -0.800  11.212  33.825  0.00  0.00    +0.000 C 
+ATOM      3  C3  NAG D   5       0.592  11.801  33.560  0.00  0.00    +0.000 C 
+ATOM      4  C4  NAG D   5       1.417  11.942  34.833  0.00  0.00    +0.000 C 
+ATOM      5  C5  NAG D   5       1.399  10.640  35.613  0.00  0.00    +0.000 C 
+ATOM      6  O5  NAG D   5       0.039  10.322  35.916  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   2   7
+ATOM      7  N2  NAG D   5      -1.423  10.831  32.561  0.00  0.00    +0.000 N 
+ATOM      8  C7  NAG D   5      -2.490  11.425  32.007  0.00  0.00    +0.000 C 
+ATOM      9  O7  NAG D   5      -2.961  11.041  30.935  0.00  0.00    +0.000 OA
+ATOM     10  C8  NAG D   5      -3.082  12.577  32.760  0.00  0.00    +0.000 C 
+ATOM     11  HN2 NAG D   5      -1.054  10.131  32.109  0.00  0.00    +0.000 HD
+ENDBRANCH   2   7
+BRANCH   3  12
+ATOM     12  O3  NAG D   5       0.440  13.085  32.967  0.00  0.00    +0.000 OA
+ATOM     13  HO3 NAG D   5       1.214  13.339  32.614  0.00  0.00    +0.000 HD
+ENDBRANCH   3  12
+BRANCH   4  14
+ATOM     14  O4  NAG D   5       2.766  12.251  34.506  0.00  0.00    +0.000 OA
+BRANCH  14  15
+ATOM     15  C1  GAL D   6       3.035  13.622  34.842  0.00  0.00    +0.000 C 
+ATOM     16  C2  GAL D   6       4.253  14.079  34.032  0.00  0.00    +0.000 C 
+ATOM     17  C3  GAL D   6       4.582  15.537  34.324  0.00  0.00    +0.000 C 
+ATOM     18  C4  GAL D   6       3.345  16.409  34.051  0.00  0.00    +0.000 C 
+ATOM     19  C5  GAL D   6       2.150  15.862  34.843  0.00  0.00    +0.000 C 
+ATOM     20  O5  GAL D   6       1.929  14.466  34.553  0.00  0.00    +0.000 OA
+BRANCH  16  21
+ATOM     21  O2  GAL D   6       5.397  13.302  34.340  0.00  0.00    +0.000 OA
+ATOM     22  HO2 GAL D   6       6.014  13.429  33.614  0.00  0.00    +0.000 HD
+ENDBRANCH  16  21
+BRANCH  17  23
+ATOM     23  O3  GAL D   6       5.627  16.001  33.485  0.00  0.00    +0.000 OA
+ATOM     24  HO3 GAL D   6       5.290  15.939  32.586  0.00  0.00    +0.000 HD
+ENDBRANCH  17  23
+BRANCH  18  25
+ATOM     25  O4  GAL D   6       3.033  16.415  32.670  0.00  0.00    +0.000 OA
+ATOM     26  HO4 GAL D   6       2.538  15.596  32.522  0.00  0.00    +0.000 HD
+ENDBRANCH  18  25
+BRANCH  19  27
+ATOM     27  C6  GAL D   6       0.805  16.561  34.558  0.00  0.00    +0.000 C 
+BRANCH  27  28
+ATOM     28  O6  GAL D   6       0.218  16.091  33.367  0.00  0.00    +0.000 OA
+ATOM     29  HO6 GAL D   6       0.074  15.141  33.512  0.00  0.00    +0.000 HD
+ENDBRANCH  27  28
+ENDBRANCH  19  27
+ENDBRANCH  14  15
+ENDBRANCH   4  14
+BRANCH   5  30
+ATOM     30  C6  NAG D   5       2.145  10.717  36.926  0.00  0.00    +0.000 C 
+BRANCH  30  31
+ATOM     31  O6  NAG D   5       3.203   9.772  36.974  0.00  0.00    +0.000 OA
+ATOM     32  HO6 NAG D   5       2.874   8.972  36.780  0.00  0.00    +0.000 HD
+ENDBRANCH  30  31
+ENDBRANCH   5  30
+TORSDOF 11
+ENDMDL
+MODEL 3
+REMARK minimizedAffinity -6.69826984
+REMARK minimizedRMSD -1
+REMARK  Name = lacnac.pdb
+REMARK  12 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  N2_3
+REMARK    2  A    between atoms: C3_4  and  O3_5
+REMARK    3  A    between atoms: C4_6  and  O4_7
+REMARK    4  A    between atoms: O4_7  and  C1_27
+REMARK    5  A    between atoms: C5_8  and  C6_10
+REMARK    6  A    between atoms: C6_10  and  O6_11
+REMARK    7  A    between atoms: C7_12  and  C8_14
+REMARK    8  A    between atoms: C2_28  and  O2_29
+REMARK    9  A    between atoms: C3_30  and  O3_31
+REMARK   10  A    between atoms: C4_32  and  O4_33
+REMARK   11  A    between atoms: C5_34  and  C6_36
+REMARK   12  A    between atoms: C6_36  and  O6_37
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  NAG D   5       1.386  15.621  36.025  0.00  0.00    +0.000 C 
+ATOM      2  C2  NAG D   5       2.451  14.592  35.590  0.00  0.00    +0.000 C 
+ATOM      3  C3  NAG D   5       1.906  13.159  35.670  0.00  0.00    +0.000 C 
+ATOM      4  C4  NAG D   5       1.148  12.896  36.964  0.00  0.00    +0.000 C 
+ATOM      5  C5  NAG D   5       0.129  13.995  37.205  0.00  0.00    +0.000 C 
+ATOM      6  O5  NAG D   5       0.824  15.241  37.263  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   2   7
+ATOM      7  N2  NAG D   5       2.903  14.873  34.231  0.00  0.00    +0.000 N 
+ATOM      8  C7  NAG D   5       4.129  15.293  33.888  0.00  0.00    +0.000 C 
+ATOM      9  O7  NAG D   5       4.434  15.512  32.713  0.00  0.00    +0.000 OA
+ATOM     10  C8  NAG D   5       5.109  15.485  35.004  0.00  0.00    +0.000 C 
+ATOM     11  HN2 NAG D   5       2.301  14.750  33.558  0.00  0.00    +0.000 HD
+ENDBRANCH   2   7
+BRANCH   3  12
+ATOM     12  O3  NAG D   5       2.996  12.250  35.583  0.00  0.00    +0.000 OA
+ATOM     13  HO3 NAG D   5       2.686  11.436  35.409  0.00  0.00    +0.000 HD
+ENDBRANCH   3  12
+BRANCH   4  14
+ATOM     14  O4  NAG D   5       0.459  11.655  36.880  0.00  0.00    +0.000 OA
+BRANCH  14  15
+ATOM     15  C1  GAL D   6       1.019  10.734  37.830  0.00  0.00    +0.000 C 
+ATOM     16  C2  GAL D   6       1.587   9.540  37.056  0.00  0.00    +0.000 C 
+ATOM     17  C3  GAL D   6       2.219   8.530  38.005  0.00  0.00    +0.000 C 
+ATOM     18  C4  GAL D   6       3.290   9.227  38.861  0.00  0.00    +0.000 C 
+ATOM     19  C5  GAL D   6       2.671  10.446  39.559  0.00  0.00    +0.000 C 
+ATOM     20  O5  GAL D   6       2.050  11.331  38.604  0.00  0.00    +0.000 OA
+BRANCH  16  21
+ATOM     21  O2  GAL D   6       0.576   8.875  36.320  0.00  0.00    +0.000 OA
+ATOM     22  HO2 GAL D   6       1.027   8.353  35.650  0.00  0.00    +0.000 HD
+ENDBRANCH  16  21
+BRANCH  17  23
+ATOM     23  O3  GAL D   6       2.858   7.487  37.287  0.00  0.00    +0.000 OA
+ATOM     24  HO3 GAL D   6       3.559   7.908  36.779  0.00  0.00    +0.000 HD
+ENDBRANCH  17  23
+BRANCH  18  25
+ATOM     25  O4  GAL D   6       4.378   9.646  38.058  0.00  0.00    +0.000 OA
+ATOM     26  HO4 GAL D   6       4.090  10.482  37.664  0.00  0.00    +0.000 HD
+ENDBRANCH  18  25
+BRANCH  19  27
+ATOM     27  C6  GAL D   6       3.668  11.321  40.346  0.00  0.00    +0.000 C 
+BRANCH  27  28
+ATOM     28  O6  GAL D   6       4.838  10.609  40.673  0.00  0.00    +0.000 OA
+ATOM     29  HO6 GAL D   6       5.225  10.349  39.820  0.00  0.00    +0.000 HD
+ENDBRANCH  27  28
+ENDBRANCH  19  27
+ENDBRANCH  14  15
+ENDBRANCH   4  14
+BRANCH   5  30
+ATOM     30  C6  NAG D   5      -0.624  13.840  38.507  0.00  0.00    +0.000 C 
+BRANCH  30  31
+ATOM     31  O6  NAG D   5       0.183  13.226  39.500  0.00  0.00    +0.000 OA
+ATOM     32  HO6 NAG D   5       0.511  12.472  39.169  0.00  0.00    +0.000 HD
+ENDBRANCH  30  31
+ENDBRANCH   5  30
+TORSDOF 11
+ENDMDL
+MODEL 4
+REMARK minimizedAffinity -6.53371048
+REMARK minimizedRMSD -1
+REMARK  Name = lacnac.pdb
+REMARK  12 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  N2_3
+REMARK    2  A    between atoms: C3_4  and  O3_5
+REMARK    3  A    between atoms: C4_6  and  O4_7
+REMARK    4  A    between atoms: O4_7  and  C1_27
+REMARK    5  A    between atoms: C5_8  and  C6_10
+REMARK    6  A    between atoms: C6_10  and  O6_11
+REMARK    7  A    between atoms: C7_12  and  C8_14
+REMARK    8  A    between atoms: C2_28  and  O2_29
+REMARK    9  A    between atoms: C3_30  and  O3_31
+REMARK   10  A    between atoms: C4_32  and  O4_33
+REMARK   11  A    between atoms: C5_34  and  C6_36
+REMARK   12  A    between atoms: C6_36  and  O6_37
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  NAG D   5       3.710  14.895  41.702  0.00  0.00    +0.000 C 
+ATOM      2  C2  NAG D   5       2.407  14.121  42.000  0.00  0.00    +0.000 C 
+ATOM      3  C3  NAG D   5       2.534  12.644  41.606  0.00  0.00    +0.000 C 
+ATOM      4  C4  NAG D   5       3.174  12.459  40.237  0.00  0.00    +0.000 C 
+ATOM      5  C5  NAG D   5       4.455  13.269  40.146  0.00  0.00    +0.000 C 
+ATOM      6  O5  NAG D   5       4.130  14.641  40.379  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   2   7
+ATOM      7  N2  NAG D   5       2.066  14.228  43.415  0.00  0.00    +0.000 N 
+ATOM      8  C7  NAG D   5       0.941  14.764  43.909  0.00  0.00    +0.000 C 
+ATOM      9  O7  NAG D   5       0.727  14.820  45.122  0.00  0.00    +0.000 OA
+ATOM     10  C8  NAG D   5      -0.042  15.295  42.912  0.00  0.00    +0.000 C 
+ATOM     11  HN2 NAG D   5       2.669  13.899  44.015  0.00  0.00    +0.000 HD
+ENDBRANCH   2   7
+BRANCH   3  12
+ATOM     12  O3  NAG D   5       1.236  12.061  41.589  0.00  0.00    +0.000 OA
+ATOM     13  HO3 NAG D   5       1.311  11.177  41.579  0.00  0.00    +0.000 HD
+ENDBRANCH   3  12
+BRANCH   4  14
+ATOM     14  O4  NAG D   5       3.494  11.088  40.032  0.00  0.00    +0.000 OA
+BRANCH  14  15
+ATOM     15  C1  GAL D   6       2.592  10.528  39.064  0.00  0.00    +0.000 C 
+ATOM     16  C2  GAL D   6       3.158   9.177  38.613  0.00  0.00    +0.000 C 
+ATOM     17  C3  GAL D   6       2.236   8.515  37.599  0.00  0.00    +0.000 C 
+ATOM     18  C4  GAL D   6       0.824   8.382  38.195  0.00  0.00    +0.000 C 
+ATOM     19  C5  GAL D   6       0.343   9.757  38.679  0.00  0.00    +0.000 C 
+ATOM     20  O5  GAL D   6       1.289  10.343  39.598  0.00  0.00    +0.000 OA
+BRANCH  16  21
+ATOM     21  O2  GAL D   6       4.432   9.326  38.015  0.00  0.00    +0.000 OA
+ATOM     22  HO2 GAL D   6       4.844   8.458  38.033  0.00  0.00    +0.000 HD
+ENDBRANCH  16  21
+BRANCH  17  23
+ATOM     23  O3  GAL D   6       2.688   7.211  37.275  0.00  0.00    +0.000 OA
+ATOM     24  HO3 GAL D   6       2.650   6.708  38.095  0.00  0.00    +0.000 HD
+ENDBRANCH  17  23
+BRANCH  18  25
+ATOM     25  O4  GAL D   6       0.823   7.472  39.280  0.00  0.00    +0.000 OA
+ATOM     26  HO4 GAL D   6       1.138   7.986  40.037  0.00  0.00    +0.000 HD
+ENDBRANCH  18  25
+BRANCH  19  27
+ATOM     27  C6  GAL D   6      -1.007   9.748  39.426  0.00  0.00    +0.000 C 
+BRANCH  27  28
+ATOM     28  O6  GAL D   6      -1.008  10.649  40.508  0.00  0.00    +0.000 OA
+ATOM     29  HO6 GAL D   6      -0.853  11.523  40.112  0.00  0.00    +0.000 HD
+ENDBRANCH  27  28
+ENDBRANCH  19  27
+ENDBRANCH  14  15
+ENDBRANCH   4  14
+BRANCH   5  30
+ATOM     30  C6  NAG D   5       5.120  13.189  38.790  0.00  0.00    +0.000 C 
+BRANCH  30  31
+ATOM     31  O6  NAG D   5       5.540  11.866  38.499  0.00  0.00    +0.000 OA
+ATOM     32  HO6 NAG D   5       6.034  11.573  39.173  0.00  0.00    +0.000 HD
+ENDBRANCH  30  31
+ENDBRANCH   5  30
+TORSDOF 11
+ENDMDL
+MODEL 5
+REMARK minimizedAffinity -6.20584488
+REMARK minimizedRMSD -1
+REMARK  Name = lacnac.pdb
+REMARK  12 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  N2_3
+REMARK    2  A    between atoms: C3_4  and  O3_5
+REMARK    3  A    between atoms: C4_6  and  O4_7
+REMARK    4  A    between atoms: O4_7  and  C1_27
+REMARK    5  A    between atoms: C5_8  and  C6_10
+REMARK    6  A    between atoms: C6_10  and  O6_11
+REMARK    7  A    between atoms: C7_12  and  C8_14
+REMARK    8  A    between atoms: C2_28  and  O2_29
+REMARK    9  A    between atoms: C3_30  and  O3_31
+REMARK   10  A    between atoms: C4_32  and  O4_33
+REMARK   11  A    between atoms: C5_34  and  C6_36
+REMARK   12  A    between atoms: C6_36  and  O6_37
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  NAG D   5      -1.575   9.356  34.797  0.00  0.00    +0.000 C 
+ATOM      2  C2  NAG D   5      -0.864  10.710  34.580  0.00  0.00    +0.000 C 
+ATOM      3  C3  NAG D   5       0.562  10.687  35.146  0.00  0.00    +0.000 C 
+ATOM      4  C4  NAG D   5       0.628  10.063  36.534  0.00  0.00    +0.000 C 
+ATOM      5  C5  NAG D   5      -0.097   8.728  36.541  0.00  0.00    +0.000 C 
+ATOM      6  O5  NAG D   5      -1.450   8.956  36.145  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   2   7
+ATOM      7  N2  NAG D   5      -0.826  11.041  33.159  0.00  0.00    +0.000 N 
+ATOM      8  C7  NAG D   5      -1.347  12.143  32.600  0.00  0.00    +0.000 C 
+ATOM      9  O7  NAG D   5      -1.276  12.350  31.387  0.00  0.00    +0.000 OA
+ATOM     10  C8  NAG D   5      -2.021  13.109  33.525  0.00  0.00    +0.000 C 
+ATOM     11  HN2 NAG D   5      -0.411  10.449  32.604  0.00  0.00    +0.000 HD
+ENDBRANCH   2   7
+BRANCH   3  12
+ATOM     12  O3  NAG D   5       1.046  12.023  35.220  0.00  0.00    +0.000 OA
+ATOM     13  HO3 NAG D   5       1.927  12.010  35.334  0.00  0.00    +0.000 HD
+ENDBRANCH   3  12
+BRANCH   4  14
+ATOM     14  O4  NAG D   5       1.983   9.839  36.902  0.00  0.00    +0.000 OA
+BRANCH  14  15
+ATOM     15  C1  GAL D   6       2.387  10.835  37.856  0.00  0.00    +0.000 C 
+ATOM     16  C2  GAL D   6       3.377  10.185  38.829  0.00  0.00    +0.000 C 
+ATOM     17  C3  GAL D   6       3.866  11.194  39.860  0.00  0.00    +0.000 C 
+ATOM     18  C4  GAL D   6       4.474  12.411  39.141  0.00  0.00    +0.000 C 
+ATOM     19  C5  GAL D   6       3.455  12.975  38.141  0.00  0.00    +0.000 C 
+ATOM     20  O5  GAL D   6       3.002  11.952  37.229  0.00  0.00    +0.000 OA
+BRANCH  16  21
+ATOM     21  O2  GAL D   6       2.782   9.104  39.523  0.00  0.00    +0.000 OA
+ATOM     22  HO2 GAL D   6       3.505   8.574  39.871  0.00  0.00    +0.000 HD
+ENDBRANCH  16  21
+BRANCH  17  23
+ATOM     23  O3  GAL D   6       4.876  10.634  40.682  0.00  0.00    +0.000 OA
+ATOM     24  HO3 GAL D   6       5.607  10.421  40.093  0.00  0.00    +0.000 HD
+ENDBRANCH  17  23
+BRANCH  18  25
+ATOM     25  O4  GAL D   6       5.658  12.046  38.455  0.00  0.00    +0.000 OA
+ATOM     26  HO4 GAL D   6       5.353  11.656  37.623  0.00  0.00    +0.000 HD
+ENDBRANCH  18  25
+BRANCH  19  27
+ATOM     27  C6  GAL D   6       3.983  14.118  37.250  0.00  0.00    +0.000 C 
+BRANCH  27  28
+ATOM     28  O6  GAL D   6       4.928  13.654  36.315  0.00  0.00    +0.000 OA
+ATOM     29  HO6 GAL D   6       4.452  13.003  35.773  0.00  0.00    +0.000 HD
+ENDBRANCH  27  28
+ENDBRANCH  19  27
+ENDBRANCH  14  15
+ENDBRANCH   4  14
+BRANCH   5  30
+ATOM     30  C6  NAG D   5      -0.132   8.071  37.902  0.00  0.00    +0.000 C 
+BRANCH  30  31
+ATOM     31  O6  NAG D   5       1.116   7.473  38.218  0.00  0.00    +0.000 OA
+ATOM     32  HO6 NAG D   5       1.346   6.935  37.552  0.00  0.00    +0.000 HD
+ENDBRANCH  30  31
+ENDBRANCH   5  30
+TORSDOF 11
+ENDMDL
+MODEL 6
+REMARK minimizedAffinity -6.18883228
+REMARK minimizedRMSD -1
+REMARK  Name = lacnac.pdb
+REMARK  12 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  N2_3
+REMARK    2  A    between atoms: C3_4  and  O3_5
+REMARK    3  A    between atoms: C4_6  and  O4_7
+REMARK    4  A    between atoms: O4_7  and  C1_27
+REMARK    5  A    between atoms: C5_8  and  C6_10
+REMARK    6  A    between atoms: C6_10  and  O6_11
+REMARK    7  A    between atoms: C7_12  and  C8_14
+REMARK    8  A    between atoms: C2_28  and  O2_29
+REMARK    9  A    between atoms: C3_30  and  O3_31
+REMARK   10  A    between atoms: C4_32  and  O4_33
+REMARK   11  A    between atoms: C5_34  and  C6_36
+REMARK   12  A    between atoms: C6_36  and  O6_37
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  NAG D   5      -2.203  11.563  34.055  0.00  0.00    +0.000 C 
+ATOM      2  C2  NAG D   5      -1.198  12.619  34.565  0.00  0.00    +0.000 C 
+ATOM      3  C3  NAG D   5       0.128  11.970  34.983  0.00  0.00    +0.000 C 
+ATOM      4  C4  NAG D   5      -0.077  10.717  35.824  0.00  0.00    +0.000 C 
+ATOM      5  C5  NAG D   5      -1.070   9.790  35.146  0.00  0.00    +0.000 C 
+ATOM      6  O5  NAG D   5      -2.298  10.501  34.979  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   2   7
+ATOM      7  N2  NAG D   5      -0.953  13.626  33.537  0.00  0.00    +0.000 N 
+ATOM      8  C7  NAG D   5      -1.246  14.930  33.636  0.00  0.00    +0.000 C 
+ATOM      9  O7  NAG D   5      -1.010  15.719  32.718  0.00  0.00    +0.000 OA
+ATOM     10  C8  NAG D   5      -1.878  15.380  34.917  0.00  0.00    +0.000 C 
+ATOM     11  HN2 NAG D   5      -0.566  13.343  32.762  0.00  0.00    +0.000 HD
+ENDBRANCH   2   7
+BRANCH   3  12
+ATOM     12  O3  NAG D   5       0.880  12.912  35.738  0.00  0.00    +0.000 OA
+ATOM     13  HO3 NAG D   5       1.722  12.635  35.798  0.00  0.00    +0.000 HD
+ENDBRANCH   3  12
+BRANCH   4  14
+ATOM     14  O4  NAG D   5       1.156  10.024  35.970  0.00  0.00    +0.000 OA
+BRANCH  14  15
+ATOM     15  C1  GAL D   6       1.602  10.127  37.332  0.00  0.00    +0.000 C 
+ATOM     16  C2  GAL D   6       2.788   9.175  37.518  0.00  0.00    +0.000 C 
+ATOM     17  C3  GAL D   6       3.327   9.250  38.940  0.00  0.00    +0.000 C 
+ATOM     18  C4  GAL D   6       3.696  10.706  39.274  0.00  0.00    +0.000 C 
+ATOM     19  C5  GAL D   6       2.486  11.613  39.010  0.00  0.00    +0.000 C 
+ATOM     20  O5  GAL D   6       2.001  11.451  37.660  0.00  0.00    +0.000 OA
+BRANCH  16  21
+ATOM     21  O2  GAL D   6       2.415   7.833  37.262  0.00  0.00    +0.000 OA
+ATOM     22  HO2 GAL D   6       3.231   7.350  37.103  0.00  0.00    +0.000 HD
+ENDBRANCH  16  21
+BRANCH  17  23
+ATOM     23  O3  GAL D   6       4.501   8.468  39.082  0.00  0.00    +0.000 OA
+ATOM     24  HO3 GAL D   6       5.151   8.858  38.489  0.00  0.00    +0.000 HD
+ENDBRANCH  17  23
+BRANCH  18  25
+ATOM     25  O4  GAL D   6       4.791  11.138  38.486  0.00  0.00    +0.000 OA
+ATOM     26  HO4 GAL D   6       4.403  11.389  37.636  0.00  0.00    +0.000 HD
+ENDBRANCH  18  25
+BRANCH  19  27
+ATOM     27  C6  GAL D   6       2.757  13.123  39.173  0.00  0.00    +0.000 C 
+BRANCH  27  28
+ATOM     28  O6  GAL D   6       2.303  13.856  38.060  0.00  0.00    +0.000 OA
+ATOM     29  HO6 GAL D   6       1.346  13.692  38.020  0.00  0.00    +0.000 HD
+ENDBRANCH  27  28
+ENDBRANCH  19  27
+ENDBRANCH  14  15
+ENDBRANCH   4  14
+BRANCH   5  30
+ATOM     30  C6  NAG D   5      -1.377   8.547  35.951  0.00  0.00    +0.000 C 
+BRANCH  30  31
+ATOM     31  O6  NAG D   5      -0.217   7.750  36.132  0.00  0.00    +0.000 OA
+ATOM     32  HO6 NAG D   5       0.146   7.598  35.338  0.00  0.00    +0.000 HD
+ENDBRANCH  30  31
+ENDBRANCH   5  30
+TORSDOF 11
+ENDMDL
+MODEL 7
+REMARK minimizedAffinity -6.11253691
+REMARK minimizedRMSD -1
+REMARK  Name = lacnac.pdb
+REMARK  12 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  N2_3
+REMARK    2  A    between atoms: C3_4  and  O3_5
+REMARK    3  A    between atoms: C4_6  and  O4_7
+REMARK    4  A    between atoms: O4_7  and  C1_27
+REMARK    5  A    between atoms: C5_8  and  C6_10
+REMARK    6  A    between atoms: C6_10  and  O6_11
+REMARK    7  A    between atoms: C7_12  and  C8_14
+REMARK    8  A    between atoms: C2_28  and  O2_29
+REMARK    9  A    between atoms: C3_30  and  O3_31
+REMARK   10  A    between atoms: C4_32  and  O4_33
+REMARK   11  A    between atoms: C5_34  and  C6_36
+REMARK   12  A    between atoms: C6_36  and  O6_37
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  NAG D   5       2.890  14.937  39.814  0.00  0.00    +0.000 C 
+ATOM      2  C2  NAG D   5       3.647  14.233  38.666  0.00  0.00    +0.000 C 
+ATOM      3  C3  NAG D   5       3.619  12.708  38.834  0.00  0.00    +0.000 C 
+ATOM      4  C4  NAG D   5       3.925  12.273  40.261  0.00  0.00    +0.000 C 
+ATOM      5  C5  NAG D   5       3.064  13.051  41.240  0.00  0.00    +0.000 C 
+ATOM      6  O5  NAG D   5       3.333  14.442  41.059  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   2   7
+ATOM      7  N2  NAG D   5       3.070  14.599  37.378  0.00  0.00    +0.000 N 
+ATOM      8  C7  NAG D   5       3.759  14.985  36.294  0.00  0.00    +0.000 C 
+ATOM      9  O7  NAG D   5       3.195  15.282  35.239  0.00  0.00    +0.000 OA
+ATOM     10  C8  NAG D   5       5.249  15.039  36.433  0.00  0.00    +0.000 C 
+ATOM     11  HN2 NAG D   5       2.162  14.561  37.302  0.00  0.00    +0.000 HD
+ENDBRANCH   2   7
+BRANCH   3  12
+ATOM     12  O3  NAG D   5       4.585  12.134  37.962  0.00  0.00    +0.000 OA
+ATOM     13  HO3 NAG D   5       4.432  11.263  37.886  0.00  0.00    +0.000 HD
+ENDBRANCH   3  12
+BRANCH   4  14
+ATOM     14  O4  NAG D   5       3.642  10.888  40.417  0.00  0.00    +0.000 OA
+BRANCH  14  15
+ATOM     15  C1  GAL D   6       2.721  10.472  39.395  0.00  0.00    +0.000 C 
+ATOM     16  C2  GAL D   6       3.229   9.151  38.807  0.00  0.00    +0.000 C 
+ATOM     17  C3  GAL D   6       2.285   8.639  37.728  0.00  0.00    +0.000 C 
+ATOM     18  C4  GAL D   6       0.866   8.507  38.306  0.00  0.00    +0.000 C 
+ATOM     19  C5  GAL D   6       0.443   9.844  38.931  0.00  0.00    +0.000 C 
+ATOM     20  O5  GAL D   6       1.408  10.289  39.907  0.00  0.00    +0.000 OA
+BRANCH  16  21
+ATOM     21  O2  GAL D   6       4.512   9.306  38.228  0.00  0.00    +0.000 OA
+ATOM     22  HO2 GAL D   6       4.886   8.422  38.156  0.00  0.00    +0.000 HD
+ENDBRANCH  16  21
+BRANCH  17  23
+ATOM     23  O3  GAL D   6       2.681   7.357  37.271  0.00  0.00    +0.000 OA
+ATOM     24  HO3 GAL D   6       2.617   6.773  38.034  0.00  0.00    +0.000 HD
+ENDBRANCH  17  23
+BRANCH  18  25
+ATOM     25  O4  GAL D   6       0.819   7.490  39.291  0.00  0.00    +0.000 OA
+ATOM     26  HO4 GAL D   6       1.152   7.909  40.098  0.00  0.00    +0.000 HD
+ENDBRANCH  18  25
+BRANCH  19  27
+ATOM     27  C6  GAL D   6      -0.910   9.817  39.672  0.00  0.00    +0.000 C 
+BRANCH  27  28
+ATOM     28  O6  GAL D   6      -1.660   8.671  39.342  0.00  0.00    +0.000 OA
+ATOM     29  HO6 GAL D   6      -1.113   7.919  39.623  0.00  0.00    +0.000 HD
+ENDBRANCH  27  28
+ENDBRANCH  19  27
+ENDBRANCH  14  15
+ENDBRANCH   4  14
+BRANCH   5  30
+ATOM     30  C6  NAG D   5       3.353  12.721  42.687  0.00  0.00    +0.000 C 
+BRANCH  30  31
+ATOM     31  O6  NAG D   5       4.541  11.956  42.814  0.00  0.00    +0.000 OA
+ATOM     32  HO6 NAG D   5       4.481  11.253  42.278  0.00  0.00    +0.000 HD
+ENDBRANCH  30  31
+ENDBRANCH   5  30
+TORSDOF 11
+ENDMDL
+MODEL 8
+REMARK minimizedAffinity -5.98516321
+REMARK minimizedRMSD -1
+REMARK  Name = lacnac.pdb
+REMARK  12 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  N2_3
+REMARK    2  A    between atoms: C3_4  and  O3_5
+REMARK    3  A    between atoms: C4_6  and  O4_7
+REMARK    4  A    between atoms: O4_7  and  C1_27
+REMARK    5  A    between atoms: C5_8  and  C6_10
+REMARK    6  A    between atoms: C6_10  and  O6_11
+REMARK    7  A    between atoms: C7_12  and  C8_14
+REMARK    8  A    between atoms: C2_28  and  O2_29
+REMARK    9  A    between atoms: C3_30  and  O3_31
+REMARK   10  A    between atoms: C4_32  and  O4_33
+REMARK   11  A    between atoms: C5_34  and  C6_36
+REMARK   12  A    between atoms: C6_36  and  O6_37
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  NAG D   5      -1.009  12.078  33.418  0.00  0.00    +0.000 C 
+ATOM      2  C2  NAG D   5      -0.011  12.685  34.427  0.00  0.00    +0.000 C 
+ATOM      3  C3  NAG D   5       0.837  11.595  35.096  0.00  0.00    +0.000 C 
+ATOM      4  C4  NAG D   5       0.004  10.403  35.547  0.00  0.00    +0.000 C 
+ATOM      5  C5  NAG D   5      -0.888   9.930  34.413  0.00  0.00    +0.000 C 
+ATOM      6  O5  NAG D   5      -1.723  11.021  34.021  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   2   7
+ATOM      7  N2  NAG D   5       0.859  13.650  33.764  0.00  0.00    +0.000 N 
+ATOM      8  C7  NAG D   5       1.004  14.938  34.109  0.00  0.00    +0.000 C 
+ATOM      9  O7  NAG D   5       1.759  15.693  33.494  0.00  0.00    +0.000 OA
+ATOM     10  C8  NAG D   5       0.198  15.412  35.280  0.00  0.00    +0.000 C 
+ATOM     11  HN2 NAG D   5       1.347  13.352  33.054  0.00  0.00    +0.000 HD
+ENDBRANCH   2   7
+BRANCH   3  12
+ATOM     12  O3  NAG D   5       1.491  12.154  36.229  0.00  0.00    +0.000 OA
+ATOM     13  HO3 NAG D   5       2.141  11.610  36.491  0.00  0.00    +0.000 HD
+ENDBRANCH   3  12
+BRANCH   4  14
+ATOM     14  O4  NAG D   5       0.857   9.330  35.925  0.00  0.00    +0.000 OA
+BRANCH  14  15
+ATOM     15  C1  GAL D   6       1.011   9.325  37.354  0.00  0.00    +0.000 C 
+ATOM     16  C2  GAL D   6       2.507   9.231  37.670  0.00  0.00    +0.000 C 
+ATOM     17  C3  GAL D   6       2.746   9.244  39.174  0.00  0.00    +0.000 C 
+ATOM     18  C4  GAL D   6       2.103  10.499  39.787  0.00  0.00    +0.000 C 
+ATOM     19  C5  GAL D   6       0.623  10.564  39.383  0.00  0.00    +0.000 C 
+ATOM     20  O5  GAL D   6       0.473  10.498  37.950  0.00  0.00    +0.000 OA
+BRANCH  16  21
+ATOM     21  O2  GAL D   6       3.070   8.041  37.148  0.00  0.00    +0.000 OA
+ATOM     22  HO2 GAL D   6       4.020   8.182  37.114  0.00  0.00    +0.000 HD
+ENDBRANCH  16  21
+BRANCH  17  23
+ATOM     23  O3  GAL D   6       4.132   9.286  39.469  0.00  0.00    +0.000 OA
+ATOM     24  HO3 GAL D   6       4.455  10.115  39.102  0.00  0.00    +0.000 HD
+ENDBRANCH  17  23
+BRANCH  18  25
+ATOM     25  O4  GAL D   6       2.765  11.669  39.341  0.00  0.00    +0.000 OA
+ATOM     26  HO4 GAL D   6       2.388  11.852  38.469  0.00  0.00    +0.000 HD
+ENDBRANCH  18  25
+BRANCH  19  27
+ATOM     27  C6  GAL D   6      -0.114  11.847  39.817  0.00  0.00    +0.000 C 
+BRANCH  27  28
+ATOM     28  O6  GAL D   6       0.454  12.996  39.233  0.00  0.00    +0.000 OA
+ATOM     29  HO6 GAL D   6       0.361  12.867  38.275  0.00  0.00    +0.000 HD
+ENDBRANCH  27  28
+ENDBRANCH  19  27
+ENDBRANCH  14  15
+ENDBRANCH   4  14
+BRANCH   5  30
+ATOM     30  C6  NAG D   5      -1.796   8.786  34.801  0.00  0.00    +0.000 C 
+BRANCH  30  31
+ATOM     31  O6  NAG D   5      -1.086   7.558  34.855  0.00  0.00    +0.000 OA
+ATOM     32  HO6 NAG D   5      -0.657   7.448  34.087  0.00  0.00    +0.000 HD
+ENDBRANCH  30  31
+ENDBRANCH   5  30
+TORSDOF 11
+ENDMDL
+MODEL 9
+REMARK minimizedAffinity -5.97068691
+REMARK minimizedRMSD -1
+REMARK  Name = lacnac.pdb
+REMARK  12 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C2_2  and  N2_3
+REMARK    2  A    between atoms: C3_4  and  O3_5
+REMARK    3  A    between atoms: C4_6  and  O4_7
+REMARK    4  A    between atoms: O4_7  and  C1_27
+REMARK    5  A    between atoms: C5_8  and  C6_10
+REMARK    6  A    between atoms: C6_10  and  O6_11
+REMARK    7  A    between atoms: C7_12  and  C8_14
+REMARK    8  A    between atoms: C2_28  and  O2_29
+REMARK    9  A    between atoms: C3_30  and  O3_31
+REMARK   10  A    between atoms: C4_32  and  O4_33
+REMARK   11  A    between atoms: C5_34  and  C6_36
+REMARK   12  A    between atoms: C6_36  and  O6_37
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C1  NAG D   5       2.335  12.677  38.025  0.00  0.00    +0.000 C 
+ATOM      2  C2  NAG D   5       2.030  12.566  36.516  0.00  0.00    +0.000 C 
+ATOM      3  C3  NAG D   5       1.391  11.214  36.175  0.00  0.00    +0.000 C 
+ATOM      4  C4  NAG D   5       2.104  10.047  36.845  0.00  0.00    +0.000 C 
+ATOM      5  C5  NAG D   5       2.284  10.327  38.326  0.00  0.00    +0.000 C 
+ATOM      6  O5  NAG D   5       3.037  11.534  38.462  0.00  0.00    +0.000 OA
+ENDROOT
+BRANCH   2   7
+ATOM      7  N2  NAG D   5       1.148  13.650  36.095  0.00  0.00    +0.000 N 
+ATOM      8  C7  NAG D   5       1.431  14.568  35.159  0.00  0.00    +0.000 C 
+ATOM      9  O7  NAG D   5       0.631  15.457  34.861  0.00  0.00    +0.000 OA
+ATOM     10  C8  NAG D   5       2.770  14.459  34.497  0.00  0.00    +0.000 C 
+ATOM     11  HN2 NAG D   5       0.334  13.706  36.501  0.00  0.00    +0.000 HD
+ENDBRANCH   2   7
+BRANCH   3  12
+ATOM     12  O3  NAG D   5       1.434  11.030  34.765  0.00  0.00    +0.000 OA
+ATOM     13  HO3 NAG D   5       0.884  10.370  34.538  0.00  0.00    +0.000 HD
+ENDBRANCH   3  12
+BRANCH   4  14
+ATOM     14  O4  NAG D   5       1.332   8.861  36.703  0.00  0.00    +0.000 OA
+BRANCH  14  15
+ATOM     15  C1  GAL D   6      -0.065   9.190  36.770  0.00  0.00    +0.000 C 
+ATOM     16  C2  GAL D   6      -0.766   8.529  35.579  0.00  0.00    +0.000 C 
+ATOM     17  C3  GAL D   6      -2.261   8.820  35.599  0.00  0.00    +0.000 C 
+ATOM     18  C4  GAL D   6      -2.855   8.369  36.944  0.00  0.00    +0.000 C 
+ATOM     19  C5  GAL D   6      -2.070   9.019  38.093  0.00  0.00    +0.000 C 
+ATOM     20  O5  GAL D   6      -0.659   8.741  37.980  0.00  0.00    +0.000 OA
+BRANCH  16  21
+ATOM     21  O2  GAL D   6      -0.246   9.000  34.349  0.00  0.00    +0.000 OA
+ATOM     22  HO2 GAL D   6      -0.499   8.355  33.682  0.00  0.00    +0.000 HD
+ENDBRANCH  16  21
+BRANCH  17  23
+ATOM     23  O3  GAL D   6      -2.932   8.108  34.574  0.00  0.00    +0.000 OA
+ATOM     24  HO3 GAL D   6      -2.801   7.175  34.772  0.00  0.00    +0.000 HD
+ENDBRANCH  17  23
+BRANCH  18  25
+ATOM     25  O4  GAL D   6      -2.795   6.960  37.070  0.00  0.00    +0.000 OA
+ATOM     26  HO4 GAL D   6      -1.891   6.773  37.361  0.00  0.00    +0.000 HD
+ENDBRANCH  18  25
+BRANCH  19  27
+ATOM     27  C6  GAL D   6      -2.473   8.546  39.505  0.00  0.00    +0.000 C 
+BRANCH  27  28
+ATOM     28  O6  GAL D   6      -1.946   7.273  39.796  0.00  0.00    +0.000 OA
+ATOM     29  HO6 GAL D   6      -0.982   7.378  39.743  0.00  0.00    +0.000 HD
+ENDBRANCH  27  28
+ENDBRANCH  19  27
+ENDBRANCH  14  15
+ENDBRANCH   4  14
+BRANCH   5  30
+ATOM     30  C6  NAG D   5       3.042   9.240  39.055  0.00  0.00    +0.000 C 
+BRANCH  30  31
+ATOM     31  O6  NAG D   5       3.411   8.190  38.174  0.00  0.00    +0.000 OA
+ATOM     32  HO6 NAG D   5       2.686   7.914  37.747  0.00  0.00    +0.000 HD
+ENDBRANCH  30  31
+ENDBRANCH   5  30
+TORSDOF 11
+ENDMDL
