@@ -1,2 +1,2 @@
 This folder contains files used in molecular dynamics of LacNAc ligand. 
-The run_md.sh file contains test settings, while .in files describe settings useed in dynamics
+The run_md.sh file contains test settings, while new.in files describe settings useed in dynamics
