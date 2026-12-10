@@ -1,0 +1,2333 @@
+
+       _______________________________________________________
+
+__________//____________________________/////_________________/________
+_________/__/____________/_____________/______________/_______/________
+________/____/___________/_____________/______________________/________
+________/____/__/_____/_/////___/////__/__////_/_///__/__////_/________
+_______/______/_/_____/__/_____/_____/_/_____/_//___/_/_/____//________
+_______////////_/_____/__/_____/_____/_/_____/_/______/_/_____/________
+_______/______/_/____//__/___/_/_____/_/_____/_/______/_/____//________
+_______/______/__////_/___///___/////___/////__/______/__////_/________
+
+       _______________________________________________________
+
+                                ______
+                               /      \
+                              /        \
+                             /          \
+                             \    /\    /
+                              \  /  \  /
+                               \/ /\ \/
+                                 /  \
+                                /____\
+
+
+                ______________________________________ 
+               |                                      |
+               |            AutoGrid 4.2.6            |
+               |                                      |
+               |        Garrett M. Morris, TSRI       |
+               |            Ruth Huey, TSRI           |
+               |        David S. Goodsell, TSRI       |
+               |         Arthur J. Olson, TSRI        |
+               |                                      |
+               |        (C) 1989-2009, TSRI           |
+               |   The Scripps Research Institute     |
+               |______________________________________|
+
+                ______________________________________ 
+               |                                      |
+               | Calculation of van der Waals, H-Bond,|
+               |   Electrostatic Potential Energy, &  |
+               |   Desolvation Free Energy Grid Maps  |
+               |             for AutoDock             |
+               | For help, email autodock@scripps.edu |
+               |______________________________________|
+
+
+
+
+                           $Revision: 1.109 $
+Compilation parameters:  NUM_RECEPTOR_TYPES=20 NEINT=2048
+   MAX_MAPS=16 NDIEL=16384 MAX_ATOM_TYPES=14
+ energy_lookup table has   655360 entries of size 8
+        e_vdW_Hb table has   401408 entries of size 8
+Maximum number of maps that can be computed = 16 (defined by MAX_MAPS in "autocomm.h").
+This file was created at:			3:51 53" p.m., 11/17/2026
+                   using:			"asus-F509FB"
+
+
+GPF> parameter_file AD4_ca.dat
+Using read_parameter_library() to try to open and read "AD4_ca.dat".
+
+GPF> npts 64 64 64
+
+Number of grid points in x-direction:	65
+Number of grid points in y-direction:	65
+Number of grid points in z-direction:	65
+
+GPF> gridfld receptor.ca12.maps.fld
+
+Creating (AVS-readable) grid maps file : receptor.ca12.maps.fld
+
+Creating (AVS-readable) grid-coordinates extrema file : receptor.ca12.maps.xyz
+
+GPF> spacing 0.375
+Grid Spacing :			0.375 Angstrom
+
+GPF> receptor_types A C HD N OA SA Ca
+GPF> ligand_types C HD N OA
+
+Atom type names for ligand atom types 1-4 used for ligand-atom affinity grid maps:
+
+			Atom type number 0 corresponds to atom type name "C".
+			Atom type number 1 corresponds to atom type name "HD".
+			Atom type number 2 corresponds to atom type name "N".
+			Atom type number 3 corresponds to atom type name "OA".
+
+
+GPF> receptor receptor.ca12.pdbqt
+
+Receptor Input File :	receptor.ca12.pdbqt
+
+Receptor Atom Type Assignments:
+
+Atom no.  1, " N  " at (-0.096, -11.896, 5.636),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no.  2, " HN1" at (0.217, -11.247, 6.357),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no.  3, " HN2" at (0.545, -12.683, 5.537),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no.  4, " HN3" at (-0.928, -12.407, 5.929),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no.  5, " CA " at (-0.309, -11.209, 4.352),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no.  6, " C  " at (-1.233, -9.987, 4.488),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no.  7, " O  " at (-0.950, -8.939, 3.899),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no.  8, " CB " at (-0.779, -12.183, 3.270),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no.  9, " CG2" at (0.323, -13.136, 2.824),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 10, " OG1" at (-1.909, -12.911, 3.757),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 11, " HG1" at (-2.596, -12.317, 4.035),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 12, " N  " at (-2.327, -10.126, 5.258),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 13, " HN " at (-2.506, -11.040, 5.674),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 14, " CA " at (-3.275, -9.048, 5.535),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 15, " C  " at (-3.732, -9.085, 7.007),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 16, " O  " at (-3.554, -10.095, 7.694),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 17, " CB " at (-4.456, -9.062, 4.558),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 18, " SG " at (-5.749, -10.276, 4.941),  was assigned atom type "SA" (rec_index= 5, atom_type= 5).
+Atom no. 19, " N  " at (-4.290, -7.971, 7.486),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 20, " HN " at (-4.389, -7.172, 6.859),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 21, " CA " at (-4.768, -7.835, 8.866),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 22, " C  " at (-6.152, -8.442, 9.033),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 23, " O  " at (-6.952, -8.327, 8.105),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 24, " CB " at (-4.770, -6.370, 9.285),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 25, " SG " at (-3.178, -5.553, 9.085),  was assigned atom type "SA" (rec_index= 5, atom_type= 5).
+Atom no. 26, " N  " at (-6.489, -8.995, 10.231),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 27, " CA " at (-7.860, -9.505, 10.452),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 28, " C  " at (-8.881, -8.358, 10.437),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 29, " O  " at (-8.482, -7.194, 10.527),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 30, " CB " at (-7.788, -10.136, 11.856),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 31, " CG " at (-6.358, -10.241, 12.197),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 32, " CD " at (-5.657, -9.156, 11.443),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 33, " N  " at (-10.188, -8.673, 10.328),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 34, " HN " at (-10.450, -9.654, 10.232),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 35, " CA " at (-11.253, -7.650, 10.343),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 36, " C  " at (-11.243, -6.870, 11.670),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 37, " O  " at (-10.998, -7.461, 12.721),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 38, " CB " at (-12.673, -8.172, 9.970),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 39, " CG1" at (-12.710, -8.673, 8.538),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 40, " CG2" at (-13.171, -9.247, 10.940),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 41, " N  " at (-11.473, -5.541, 11.593),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 42, " HN " at (-11.660, -5.167, 10.663),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 43, " CA " at (-11.484, -4.571, 12.702),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 44, " C  " at (-10.077, -4.203, 13.219),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 45, " O  " at (-9.956, -3.602, 14.297),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 46, " CB " at (-12.406, -5.007, 13.864),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 47, " CG " at (-13.869, -4.949, 13.539),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 48, " ND2" at (-14.643, -5.753, 14.246),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 49, "1HD2" at (-14.270, -6.384, 14.956),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 50, "2HD2" at (-15.638, -5.714, 14.025),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 51, " OD1" at (-14.323, -4.181, 12.675),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 52, " N  " at (-9.028, -4.566, 12.456),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 53, " HN " at (-9.222, -5.116, 11.619),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 54, " CA " at (-7.626, -4.230, 12.737),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 55, " C  " at (-7.199, -3.172, 11.700),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 56, " O  " at (-7.731, -3.148, 10.585),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 57, " CB " at (-6.704, -5.467, 12.654),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 58, " CG " at (-6.871, -6.435, 13.792),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 59, " CD1" at (-7.971, -7.195, 14.069),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 60, " CD2" at (-5.865, -6.823, 14.738),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 61, " CE2" at (-6.436, -7.806, 15.579),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 62, " CE3" at (-4.524, -6.440, 14.953),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 63, " NE1" at (-7.726, -8.005, 15.154),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 64, " HE1" at (-8.395, -8.650, 15.575),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 65, " CZ2" at (-5.743, -8.355, 16.672),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 66, " CZ3" at (-3.831, -7.003, 16.025),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 67, " CH2" at (-4.428, -7.974, 16.847),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 68, " N  " at (-6.262, -2.301, 12.065),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 69, " HN " at (-5.844, -2.400, 12.990),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 70, " CA " at (-5.801, -1.212, 11.211),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 71, " C  " at (-4.387, -1.532, 10.717),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 72, " O  " at (-3.498, -1.817, 11.530),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 73, " CB " at (-5.852, 0.147, 11.981),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 74, " CG1" at (-5.317, 1.303, 11.138),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 75, " CG2" at (-7.262, 0.449, 12.486),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 76, " N  " at (-4.183, -1.479, 9.385),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 77, " HN " at (-4.962, -1.272, 8.760),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 78, " CA " at (-2.863, -1.714, 8.836),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 79, " C  " at (-2.112, -0.392, 8.819),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 80, " O  " at (-2.662, 0.645, 8.431),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 81, " CB " at (-2.921, -2.302, 7.424),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 82, " CG " at (-1.578, -2.851, 6.950),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 83, " CD " at (-1.571, -3.357, 5.522),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 84, " OE1" at (-2.535, -4.055, 5.130),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 85, " OE2" at (-0.581, -3.089, 4.806),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 86, " N  " at (-0.852, -0.439, 9.238),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 87, " HN " at (-0.496, -1.322, 9.603),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 88, " CA " at (0.045, 0.705, 9.202),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 89, " C  " at (1.476, 0.212, 9.120),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 90, " O  " at (1.921, -0.522, 10.005),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 91, " CB " at (-0.155, 1.631, 10.422),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 92, " CG " at (0.796, 2.788, 10.455),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 93, " CD2" at (1.962, 2.933, 11.126),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 94, " ND1" at (0.566, 3.932, 9.709),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 95, " HD1" at (-0.232, 4.119, 9.102),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 96, " CE1" at (1.593, 4.733, 9.945),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 97, " NE2" at (2.448, 4.187, 10.804),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 98, " HE2" at (3.304, 4.614, 11.160),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 99, " N  " at (2.189, 0.608, 8.045),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 100, " HN " at (1.706, 1.154, 7.331),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 101, " CA " at (3.615, 0.308, 7.830),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 102, " C  " at (3.979, -1.161, 8.144),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 103, " O  " at (4.820, -1.419, 9.012),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 104, " CB " at (4.499, 1.293, 8.644),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 105, " CG " at (4.453, 2.739, 8.164),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 106, " CD " at (5.047, 2.994, 6.787),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 107, " OE1" at (6.078, 2.369, 6.452),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 108, " OE2" at (4.484, 3.829, 6.043),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 109, " N  " at (3.266, -2.107, 7.500),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 110, " HN " at (2.527, -1.778, 6.878),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 111, " CA " at (3.444, -3.571, 7.602),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 112, " C  " at (3.105, -4.166, 8.992),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 113, " O  " at (3.459, -5.312, 9.276),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 114, " CB " at (4.846, -4.011, 7.139),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 115, " CG " at (5.089, -3.793, 5.649),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 116, " CD " at (5.729, -5.005, 5.007),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 117, " NE " at (4.756, -6.048, 4.672),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 118, " HE " at (3.866, -5.758, 4.267),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 119, " CZ " at (4.958, -7.349, 4.862),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 120, " NH1" at (6.093, -7.781, 5.405),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 121, "1HH1" at (6.809, -7.105, 5.672),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 122, "2HH1" at (6.248, -8.779, 5.551),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 123, " NH2" at (4.027, -8.228, 4.515),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 124, "1HH2" at (3.157, -7.897, 4.099),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 125, "2HH2" at (4.182, -9.226, 4.661),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 126, " N  " at (2.395, -3.403, 9.828),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 127, " HN " at (2.196, -2.441, 9.555),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 128, " CA " at (1.892, -3.875, 11.107),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 129, " C  " at (0.358, -3.753, 11.142),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 130, " O  " at (-0.219, -2.931, 10.418),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 131, " CB " at (2.533, -3.110, 12.263),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 132, " OG " at (3.661, -3.813, 12.753),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 133, " HG " at (4.060, -3.337, 13.472),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 134, " N  " at (-0.292, -4.620, 11.939),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 135, " HN " at (0.266, -5.311, 12.440),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 136, " CA " at (-1.748, -4.644, 12.140),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 137, " C  " at (-1.976, -4.259, 13.591),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 138, " O  " at (-1.308, -4.818, 14.450),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 139, " CB " at (-2.311, -6.032, 11.855),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 140, " SG " at (-1.912, -6.667, 10.212),  was assigned atom type "SA" (rec_index= 5, atom_type= 5).
+Atom no. 141, " N  " at (-2.919, -3.343, 13.856),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 142, " HN " at (-3.454, -2.960, 13.077),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 143, " CA " at (-3.220, -2.863, 15.214),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 144, " C  " at (-4.693, -3.002, 15.538),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 145, " O  " at (-5.559, -2.784, 14.685),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 146, " CB " at (-2.823, -1.365, 15.364),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 147, " CG " at (-1.395, -1.055, 14.974),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 148, " CD1" at (-1.038, -0.879, 13.643),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 149, " CD2" at (-0.412, -0.871, 15.945),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 150, " CE1" at (0.277, -0.592, 13.282),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 151, " CE2" at (0.901, -0.567, 15.595),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 152, " CZ " at (1.236, -0.408, 14.265),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 153, " OH " at (2.536, -0.147, 13.921),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 154, " HH " at (3.194, -0.021, 14.595),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 155, " N  " at (-4.977, -3.325, 16.796),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 156, " HN " at (-4.207, -3.526, 17.434),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 157, " CA " at (-6.332, -3.403, 17.298),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 158, " C  " at (-6.362, -2.489, 18.514),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 159, " O  " at (-5.528, -2.628, 19.410),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 160, " CB " at (-6.726, -4.846, 17.662),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 161, " CG " at (-8.144, -4.948, 18.144),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 162, " CD1" at (-9.268, -5.028, 17.378),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 163, " CD2" at (-8.583, -4.942, 19.508),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 164, " CE2" at (-9.991, -5.045, 19.495),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 165, " CE3" at (-7.916, -4.924, 20.744),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 166, " NE1" at (-10.382, -5.079, 18.181),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 167, " HE1" at (-11.346, -5.133, 17.852),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 168, " CZ2" at (-10.749, -5.109, 20.670),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 169, " CZ3" at (-8.662, -4.988, 21.905),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 170, " CH2" at (-10.064, -5.082, 21.866),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 171, " N  " at (-7.309, -1.538, 18.513),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 172, " HN " at (-7.953, -1.509, 17.723),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 173, " CA " at (-7.477, -0.552, 19.557),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 174, " C  " at (-8.693, -0.917, 20.440),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 175, " O  " at (-9.840, -0.903, 19.973),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 176, " CB " at (-7.586, 0.862, 18.922),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 177, " CG " at (-6.358, 1.261, 18.111),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 178, " CD1" at (-5.260, 1.858, 18.726),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 179, " CD2" at (-6.320, 1.071, 16.736),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 180, " CE1" at (-4.117, 2.199, 17.989),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 181, " CE2" at (-5.185, 1.430, 15.993),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 182, " CZ " at (-4.079, 1.962, 16.629),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 183, " N  " at (-8.438, -1.286, 21.717),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 184, " HN " at (-7.475, -1.329, 22.050),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 185, " CA " at (-9.543, -1.625, 22.626),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 186, " C  " at (-10.432, -0.426, 22.887),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 187, " O  " at (-9.989, 0.716, 22.729),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 188, " CB " at (-9.015, -2.184, 23.946),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 189, " OG " at (-8.702, -1.155, 24.864),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 190, " HG " at (-8.374, -1.503, 25.685),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 191, " N  " at (-11.679, -0.682, 23.285),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 192, " HN " at (-11.986, -1.653, 23.340),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 193, " CA " at (-12.625, 0.377, 23.647),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 194, " C  " at (-13.112, 0.093, 25.057),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 195, " O  " at (-14.169, 0.568, 25.471),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 196, " CB " at (-13.791, 0.484, 22.638),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 197, " CG " at (-13.379, 0.973, 21.245),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 198, " CD " at (-12.926, 2.429, 21.191),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 199, " NE " at (-12.269, 2.723, 19.912),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 200, " HE " at (-12.851, 2.730, 19.074),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 201, " CZ " at (-10.971, 2.981, 19.762),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 202, " NH1" at (-10.169, 3.037, 20.822),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 203, "1HH1" at (-10.555, 2.862, 21.750),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 204, "2HH1" at (-9.175, 3.235, 20.707),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 205, " NH2" at (-10.469, 3.208, 18.555),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 206, "1HH2" at (-11.084, 3.165, 17.742),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 207, "2HH2" at (-9.475, 3.406, 18.440),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 208, " N  " at (-12.306, -0.676, 25.798),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 209, " HN " at (-11.431, -0.980, 25.371),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 210, " CA " at (-12.571, -1.119, 27.168),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 211, " C  " at (-11.250, -1.241, 27.860),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 212, " O  " at (-10.213, -1.272, 27.192),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 213, " CB " at (-13.287, -2.473, 27.173),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 214, " OG " at (-12.473, -3.511, 26.645),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 215, " HG " at (-12.917, -4.351, 26.648),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 216, " N  " at (-11.284, -1.321, 29.183),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 217, " HN " at (-12.187, -1.335, 29.657),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 218, " CA " at (-10.059, -1.390, 29.982),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 219, " C  " at (-9.742, -2.729, 30.616),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 220, " O  " at (-10.638, -3.510, 30.921),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 221, " N  " at (-8.443, -2.982, 30.842),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 222, " HN " at (-7.770, -2.286, 30.522),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 223, " CA " at (-7.914, -4.162, 31.503),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 224, " C  " at (-6.641, -3.785, 32.254),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 225, " O  " at (-5.918, -2.846, 31.860),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 226, " CB " at (-7.572, -5.288, 30.489),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 227, " CG " at (-8.743, -6.200, 30.121),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 228, " CD " at (-8.310, -7.287, 29.138),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 229, " CE " at (-9.482, -8.022, 28.501),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 230, " NZ " at (-10.240, -8.851, 29.474),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 231, " HZ1" at (-11.025, -9.343, 29.047),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 232, " HZ2" at (-10.549, -8.291, 30.269),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 233, " HZ3" at (-9.622, -9.501, 29.960),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 234, " N  " at (-6.351, -4.555, 33.313),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 235, " HN " at (-7.056, -5.224, 33.622),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 236, " CA " at (-5.099, -4.500, 34.051),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 237, " C  " at (-4.023, -4.906, 33.009),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 238, " O  " at (-4.336, -5.661, 32.070),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 239, " CB " at (-5.124, -5.525, 35.178),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 240, " N  " at (-2.781, -4.422, 33.161),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 241, " HN " at (-2.559, -3.851, 33.976),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 242, " CA " at (-1.732, -4.706, 32.163),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 243, " C  " at (-1.573, -6.206, 31.836),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 244, " O  " at (-1.551, -6.562, 30.650),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 245, " CB " at (-0.395, -4.095, 32.568),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 246, " CG " at (0.645, -4.144, 31.477),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 247, " CD1" at (0.968, -3.142, 30.607),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 248, " CD2" at (1.535, -5.240, 31.177),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 249, " CE2" at (2.341, -4.836, 30.086),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 250, " CE3" at (1.678, -6.551, 31.677),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 251, " NE1" at (1.995, -3.540, 29.778),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 252, " HE1" at (2.428, -2.967, 29.054),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 253, " CZ2" at (3.328, -5.671, 29.533),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 254, " CZ3" at (2.641, -7.384, 31.116),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 255, " CH2" at (3.451, -6.943, 30.055),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 256, " N  " at (-1.491, -7.074, 32.870),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 257, " HN " at (-1.547, -6.719, 33.825),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 258, " CA " at (-1.322, -8.531, 32.647),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 259, " C  " at (-2.471, -9.153, 31.853),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 260, " O  " at (-2.252, -10.113, 31.107),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 261, " CB " at (-1.142, -9.258, 33.977),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 262, " N  " at (-3.700, -8.631, 32.036),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 263, " HN " at (-3.811, -7.852, 32.685),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 264, " CA " at (-4.879, -9.139, 31.340),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 265, " C  " at (-4.913, -8.636, 29.908),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 266, " O  " at (-5.314, -9.370, 29.012),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 267, " CB " at (-6.154, -8.801, 32.121),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 268, " CG " at (-6.170, -9.467, 33.487),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 269, " OD1" at (-5.901, -10.695, 33.556),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 270, " OD2" at (-6.386, -8.756, 34.489),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 271, " N  " at (-4.416, -7.406, 29.679),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 272, " HN " at (-4.101, -6.846, 30.471),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 273, " CA " at (-4.313, -6.845, 28.327),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 274, " C  " at (-3.243, -7.622, 27.543),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 275, " O  " at (-3.436, -7.929, 26.371),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 276, " CB " at (-3.956, -5.369, 28.410),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 277, " N  " at (-2.128, -7.936, 28.202),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 278, " HN " at (-2.044, -7.604, 29.163),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 279, " CA " at (-1.016, -8.716, 27.663),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 280, " C  " at (-1.514, -10.100, 27.197),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 281, " O  " at (-1.235, -10.496, 26.065),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 282, " CB " at (0.077, -8.850, 28.741),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 283, " CG " at (1.298, -9.657, 28.329),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 284, " OD1" at (1.918, -9.312, 27.298),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 285, " OD2" at (1.684, -10.575, 29.085),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 286, " N  " at (-2.291, -10.795, 28.045),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 287, " HN " at (-2.496, -10.389, 28.958),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 288, " CA " at (-2.858, -12.107, 27.722),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 289, " C  " at (-3.899, -11.988, 26.596),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 290, " O  " at (-3.967, -12.863, 25.735),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 291, " CB " at (-3.467, -12.764, 28.974),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 292, " CG " at (-4.116, -14.124, 28.730),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 293, " ND2" at (-3.327, -15.130, 28.386),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 294, "1HD2" at (-3.761, -16.039, 28.223),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 295, "2HD2" at (-2.322, -14.990, 28.284),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 296, " OD1" at (-5.335, -14.294, 28.854),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 297, " N  " at (-4.682, -10.883, 26.574),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 298, " HN " at (-4.587, -10.183, 27.310),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 299, " CA " at (-5.661, -10.682, 25.508),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 300, " C  " at (-4.926, -10.666, 24.153),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 301, " O  " at (-5.382, -11.310, 23.189),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 302, " CB " at (-6.439, -9.356, 25.704),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 303, " CG " at (-7.438, -9.106, 24.589),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 304, " CD1" at (-7.037, -8.541, 23.377),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 305, " CD2" at (-8.765, -9.508, 24.714),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 306, " CE1" at (-7.935, -8.374, 22.326),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 307, " CE2" at (-9.680, -9.316, 23.677),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 308, " CZ " at (-9.261, -8.730, 22.493),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 309, " OH " at (-10.155, -8.540, 21.472),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 310, " HH " at (-9.868, -8.138, 20.660),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 311, " N  " at (-3.816, -9.899, 24.072),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 312, " HN " at (-3.496, -9.388, 24.895),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 313, " CA " at (-3.064, -9.791, 22.814),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 314, " C  " at (-2.464, -11.130, 22.383),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 315, " O  " at (-2.474, -11.435, 21.184),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 316, " CB " at (-2.026, -8.675, 22.849),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 317, " SG " at (-2.733, -7.008, 23.008),  was assigned atom type "SA" (rec_index= 5, atom_type= 5).
+Atom no. 318, " N  " at (-2.037, -11.960, 23.352),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 319, " HN " at (-2.122, -11.668, 24.326),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 320, " CA " at (-1.453, -13.273, 23.052),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 321, " C  " at (-2.482, -14.258, 22.476),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 322, " O  " at (-2.175, -14.961, 21.507),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 323, " CB " at (-0.700, -13.835, 24.269),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 324, " CG " at (0.624, -13.096, 24.519),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 325, " CD " at (1.464, -13.749, 25.611),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 326, " NE " at (1.051, -13.351, 26.961),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 327, " HE " at (1.315, -12.419, 27.281),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 328, " CZ " at (0.356, -14.117, 27.800),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 329, " NH1" at (-0.015, -15.341, 27.441),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 330, "1HH1" at (-0.547, -15.928, 28.084),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 331, "2HH1" at (0.236, -15.688, 26.515),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 332, " NH2" at (0.029, -13.666, 29.005),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 333, "1HH2" at (-0.503, -14.253, 29.648),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 334, "2HH2" at (0.314, -12.726, 29.281),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 335, " N  " at (-3.728, -14.228, 22.991),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 336, " HN " at (-3.900, -13.589, 23.767),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 337, " CA " at (-4.860, -15.045, 22.521),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 338, " C  " at (-5.136, -14.777, 21.032),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 339, " O  " at (-5.571, -15.672, 20.315),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 340, " CB " at (-6.117, -14.646, 23.317),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 341, " CG " at (-6.717, -15.580, 24.379),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 342, " CD1" at (-5.686, -16.525, 24.981),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 343, " CD2" at (-7.408, -14.757, 25.476),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 344, " N  " at (-4.915, -13.516, 20.599),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 345, " HN " at (-4.576, -12.848, 21.292),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 346, " CA " at (-5.112, -13.005, 19.233),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 347, " C  " at (-3.868, -13.221, 18.355),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 348, " O  " at (-3.844, -12.727, 17.220),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 349, " CB " at (-5.441, -11.490, 19.295),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 350, " CG " at (-6.791, -11.170, 19.924),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 351, " CD " at (-7.991, -11.793, 19.236),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 352, " OE1" at (-8.262, -11.434, 18.068),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 353, " OE2" at (-8.660, -12.642, 19.866),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 354, " N  " at (-2.840, -13.954, 18.875),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 355, " HN " at (-2.983, -14.364, 19.798),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 356, " CA " at (-1.541, -14.207, 18.223),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 357, " C  " at (-0.794, -12.882, 17.946),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 358, " O  " at (-0.045, -12.763, 16.978),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 359, " CB " at (-1.686, -15.058, 16.943),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 360, " CG " at (-2.109, -16.488, 17.192),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 361, " OD1" at (-1.473, -17.159, 18.046),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 362, " OD2" at (-3.059, -16.947, 16.524),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 363, " N  " at (-1.043, -11.892, 18.796),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 364, " HN " at (-1.693, -12.091, 19.556),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 365, " CA " at (-0.474, -10.537, 18.749),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 366, " C  " at (0.310, -10.267, 20.063),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 367, " O  " at (0.519, -11.184, 20.852),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 368, " CB " at (-1.610, -9.537, 18.588),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 369, " N  " at (0.730, -9.015, 20.296),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 370, " HN " at (0.538, -8.305, 19.589),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 371, " CA " at (1.442, -8.611, 21.495),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 372, " C  " at (1.010, -7.180, 21.738),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 373, " O  " at (0.569, -6.523, 20.797),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 374, " CB " at (2.986, -8.705, 21.291),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 375, " CG " at (3.504, -7.939, 20.106),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 376, " CD2" at (3.783, -8.366, 18.851),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 377, " ND1" at (3.725, -6.572, 20.172),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 378, " HD1" at (3.584, -5.966, 20.980),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 379, " CE1" at (4.156, -6.214, 18.973),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 380, " NE2" at (4.208, -7.263, 18.144),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 381, " HE2" at (4.507, -7.249, 17.169),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 382, " N  " at (1.128, -6.693, 22.974),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 383, " HN " at (1.423, -7.317, 23.725),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 384, " CA " at (0.847, -5.286, 23.288),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 385, " C  " at (1.778, -4.411, 22.411),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 386, " O  " at (2.945, -4.776, 22.207),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 387, " CB " at (1.084, -5.028, 24.783),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 388, " CG " at (-0.028, -5.472, 25.735),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 389, " CD1" at (0.481, -5.439, 27.174),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 390, " CD2" at (-1.306, -4.586, 25.575),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 391, " N  " at (1.245, -3.302, 21.837),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 392, " HN " at (0.295, -3.036, 22.096),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 393, " CA " at (1.961, -2.459, 20.860),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 394, " C  " at (3.421, -2.168, 21.306),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 395, " O  " at (3.677, -1.866, 22.465),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 396, " CB " at (1.169, -1.167, 20.486),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 397, " CG1" at (0.994, -0.235, 21.683),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 398, " CG2" at (1.775, -0.436, 19.276),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 399, " N  " at (4.356, -2.324, 20.384),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 400, " HN " at (4.071, -2.653, 19.462),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 401, " CA " at (5.786, -2.051, 20.611),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 402, " C  " at (6.096, -0.885, 19.659),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 403, " O  " at (5.879, -1.020, 18.446),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 404, " CB " at (6.656, -3.315, 20.352),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 405, " CG1" at (8.155, -2.970, 20.309),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 406, " CG2" at (6.369, -4.405, 21.398),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 407, " N  " at (6.473, 0.280, 20.224),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 408, " HN " at (6.622, 0.302, 21.233),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 409, " CA " at (6.682, 1.527, 19.458),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 410, " C  " at (8.169, 1.707, 19.160),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 411, " O  " at (8.961, 1.772, 20.101),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 412, " CB " at (6.053, 2.764, 20.181),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 413, " CG1" at (6.169, 4.037, 19.323),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 414, " CG2" at (4.581, 2.495, 20.552),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 415, " N  " at (8.557, 1.755, 17.858),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 416, " HN " at (7.857, 1.733, 17.116),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 417, " CA " at (9.989, 1.839, 17.518),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 418, " C  " at (10.363, 3.068, 16.694),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 419, " O  " at (11.518, 3.177, 16.277),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 420, " CB " at (10.468, 0.527, 16.844),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 421, " CG2" at (10.478, -0.650, 17.814),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 422, " OG1" at (9.643, 0.241, 15.707),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 423, " HG1" at (9.936, -0.563, 15.294),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 424, " N  " at (9.429, 4.013, 16.502),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 425, " HN " at (8.506, 3.886, 16.918),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 426, " CA " at (9.691, 5.226, 15.712),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 427, " C  " at (8.700, 6.346, 16.041),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 428, " O  " at (7.618, 6.082, 16.576),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 429, " CB " at (9.624, 4.918, 14.210),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 430, " OG " at (8.304, 4.600, 13.781),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 431, " HG " at (8.263, 4.409, 12.851),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 432, " N  " at (9.068, 7.588, 15.670),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 433, " HN " at (9.990, 7.699, 15.249),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 434, " CA " at (8.246, 8.792, 15.824),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 435, " C  " at (6.950, 8.653, 14.992),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 436, " O  " at (5.878, 8.951, 15.507),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 437, " CB " at (9.042, 10.048, 15.403),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 438, " CG " at (9.974, 10.542, 16.468),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 439, " CD1" at (11.337, 10.496, 16.458),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 440, " CD2" at (9.596, 11.039, 17.760),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 441, " CE2" at (10.788, 11.290, 18.477),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 442, " CE3" at (8.357, 11.311, 18.377),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 443, " NE1" at (11.836, 10.936, 17.665),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 444, " HE1" at (12.824, 10.990, 17.914),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 445, " CZ2" at (10.780, 11.801, 19.781),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 446, " CZ3" at (8.352, 11.798, 19.673),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 447, " CH2" at (9.552, 12.072, 20.348),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 448, " N  " at (7.044, 8.122, 13.759),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 449, " HN " at (7.961, 7.841, 13.412),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 450, " CA " at (5.870, 7.933, 12.896),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 451, " C  " at (4.880, 6.933, 13.464),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 452, " O  " at (3.663, 7.144, 13.336),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 453, " CB " at (6.265, 7.579, 11.434),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 454, " CG " at (7.038, 6.282, 11.240),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 455, " CD " at (6.309, 5.064, 10.694),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 456, " OE1" at (6.920, 4.349, 9.867),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 457, " OE2" at (5.158, 4.795, 11.110),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 458, " N  " at (5.389, 5.838, 14.093),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 459, " HN " at (6.401, 5.720, 14.144),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 460, " CA " at (4.523, 4.827, 14.697),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 461, " C  " at (3.857, 5.428, 15.936),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 462, " O  " at (2.669, 5.183, 16.178),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 463, " CB " at (5.308, 3.558, 15.076),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 464, " CG " at (4.400, 2.466, 15.636),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 465, " CD " at (5.030, 1.107, 15.888),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 466, " OE1" at (4.270, 0.119, 15.964),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 467, " OE2" at (6.271, 1.025, 16.029),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 468, " N  " at (4.632, 6.199, 16.728),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 469, " HN " at (5.619, 6.304, 16.495),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 470, " CA " at (4.110, 6.889, 17.907),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 471, " C  " at (2.940, 7.798, 17.477),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 472, " O  " at (1.871, 7.761, 18.106),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 473, " CB " at (5.237, 7.699, 18.592),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 474, " CG " at (4.744, 8.693, 19.646),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 475, " CD " at (4.284, 8.030, 20.916),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 476, " NE2" at (3.216, 8.568, 21.525),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 477, "1HE2" at (2.765, 9.415, 21.180),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 478, "2HE2" at (2.904, 8.119, 22.386),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 479, " OE1" at (4.828, 7.007, 21.333),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 480, " N  " at (3.153, 8.615, 16.413),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 481, " HN " at (4.059, 8.570, 15.947),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 482, " CA " at (2.149, 9.565, 15.891),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 483, " C  " at (0.891, 8.808, 15.495),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 484, " O  " at (-0.211, 9.214, 15.871),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 485, " CB " at (2.713, 10.335, 14.679),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 486, " CG " at (1.745, 11.357, 14.071),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 487, " CD " at (2.272, 11.873, 12.744),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 488, " CE " at (1.234, 12.678, 11.999),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 489, " NZ " at (1.749, 13.148, 10.685),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 490, " HZ1" at (1.048, 13.692, 10.182),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 491, " HZ2" at (2.095, 12.372, 10.121),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 492, " HZ3" at (2.620, 13.668, 10.790),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 493, " N  " at (1.061, 7.704, 14.743),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 494, " HN " at (2.010, 7.444, 14.474),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 495, " CA " at (-0.052, 6.851, 14.288),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 496, " C  " at (-0.891, 6.325, 15.487),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 497, " O  " at (-2.129, 6.434, 15.469),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 498, " CB " at (0.491, 5.678, 13.441),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 499, " CG " at (-0.509, 4.555, 13.283),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 500, " CD1" at (-1.540, 4.644, 12.345),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 501, " CD2" at (-0.460, 3.435, 14.111),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 502, " CE1" at (-2.481, 3.616, 12.219),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 503, " CE2" at (-1.404, 2.417, 13.986),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 504, " CZ " at (-2.405, 2.508, 13.034),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 505, " N  " at (-0.226, 5.730, 16.499),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 506, " HN " at (0.789, 5.648, 16.447),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 507, " CA " at (-0.933, 5.193, 17.683),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 508, " C  " at (-1.727, 6.313, 18.389),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 509, " O  " at (-2.925, 6.155, 18.646),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 510, " CB " at (-0.010, 4.394, 18.664),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 511, " CG1" at (-0.734, 4.062, 19.974),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 512, " CG2" at (0.506, 3.102, 18.016),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 513, " N  " at (-1.056, 7.455, 18.642),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 514, " HN " at (-0.082, 7.489, 18.342),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 515, " CA " at (-1.584, 8.656, 19.305),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 516, " C  " at (-2.840, 9.189, 18.596),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 517, " O  " at (-3.796, 9.596, 19.266),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 518, " CB " at (-0.502, 9.740, 19.262),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 519, " CG " at (-0.235, 10.410, 20.557),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 520, " CD " at (0.919, 11.366, 20.394),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 521, " NE2" at (0.622, 12.612, 20.027),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 522, "1HE2" at (1.403, 13.259, 19.917),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 523, "2HE2" at (-0.335, 12.908, 19.837),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 524, " OE1" at (2.074, 11.009, 20.623),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 525, " N  " at (-2.835, 9.187, 17.246),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 526, " HN " at (-1.998, 8.852, 16.768),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 527, " CA " at (-3.968, 9.640, 16.427),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 528, " C  " at (-5.198, 8.749, 16.646),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 529, " O  " at (-6.329, 9.249, 16.665),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 530, " CB " at (-3.583, 9.674, 14.926),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 531, " CG " at (-4.753, 9.857, 13.994),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 532, " CD2" at (-5.462, 8.933, 13.299),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 533, " ND1" at (-5.291, 11.109, 13.745),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 534, " HD1" at (-4.975, 12.002, 14.124),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 535, " CE1" at (-6.302, 10.906, 12.913),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 536, " NE2" at (-6.438, 9.616, 12.610),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 537, " HE2" at (-7.135, 9.211, 11.985),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 538, " N  " at (-4.970, 7.433, 16.803),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 539, " HN " at (-4.004, 7.106, 16.816),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 540, " CA " at (-6.032, 6.455, 16.955),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 541, " C  " at (-6.577, 6.336, 18.372),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 542, " O  " at (-7.765, 6.045, 18.547),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 543, " CB " at (-5.593, 5.099, 16.413),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 544, " CG " at (-5.807, 4.988, 14.934),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 545, " CD2" at (-6.909, 4.608, 14.251),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 546, " ND1" at (-4.837, 5.390, 14.029),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 547, " HD1" at (-3.904, 5.741, 14.242),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 548, " CE1" at (-5.374, 5.223, 12.829),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 549, " NE2" at (-6.610, 4.730, 12.914),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 550, " HE2" at (-7.220, 4.488, 12.133),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 551, " N  " at (-5.730, 6.543, 19.385),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 552, " HN " at (-4.756, 6.784, 19.202),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 553, " CA " at (-6.217, 6.420, 20.764),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 554, " C  " at (-6.814, 7.716, 21.298),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 555, " O  " at (-7.657, 7.683, 22.204),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 556, " CB " at (-5.145, 5.845, 21.715),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 557, " CG1" at (-3.885, 6.768, 21.800),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 558, " CG2" at (-4.797, 4.404, 21.308),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 559, " CD1" at (-2.883, 6.448, 23.027),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 560, " N  " at (-6.323, 8.838, 20.792),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 561, " HN " at (-5.655, 8.778, 20.024),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 562, " CA " at (-6.699, 10.149, 21.289),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 563, " C  " at (-6.111, 10.425, 22.672),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 564, " O  " at (-5.160, 9.742, 23.111),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 565, " N  " at (-6.665, 11.417, 23.413),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 566, " CA " at (-6.088, 11.750, 24.746),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 567, " C  " at (-6.504, 10.786, 25.870),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 568, " O  " at (-7.146, 11.191, 26.841),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 569, " CB " at (-6.607, 13.183, 24.981),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 570, " CG " at (-7.958, 13.194, 24.295),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 571, " CD " at (-7.773, 12.339, 23.049),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 572, " N  " at (-6.162, 9.496, 25.738),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 573, " HN " at (-5.556, 9.220, 24.965),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 574, " CA " at (-6.635, 8.470, 26.674),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 575, " C  " at (-5.448, 7.628, 27.179),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 576, " O  " at (-4.672, 7.160, 26.343),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 577, " CB " at (-7.694, 7.537, 25.987),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 578, " CG1" at (-8.146, 6.424, 26.929),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 579, " CG2" at (-8.909, 8.320, 25.440),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 580, " N  " at (-5.391, 7.342, 28.524),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 581, " HN " at (-6.083, 7.754, 29.149),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 582, " CA " at (-4.353, 6.453, 29.086),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 583, " C  " at (-4.533, 5.076, 28.507),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 584, " O  " at (-5.640, 4.546, 28.548),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 585, " CB " at (-4.391, 6.407, 30.612),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 586, " CG " at (-4.038, 7.717, 31.270),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 587, " ND2" at (-2.995, 8.331, 30.813),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 588, "1HD2" at (-2.756, 9.217, 31.258),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 589, "2HD2" at (-2.493, 7.981, 29.997),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 590, " OD1" at (-4.645, 8.140, 32.258),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 591, " N  " at (-3.481, 4.549, 27.873),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 592, " HN " at (-2.593, 5.048, 27.918),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 593, " CA " at (-3.531, 3.301, 27.121),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 594, " C  " at (-2.261, 2.515, 27.320),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 595, " O  " at (-1.177, 3.033, 27.069),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 596, " CB " at (-3.743, 3.655, 25.615),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 597, " CG2" at (-3.895, 2.437, 24.745),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 598, " OG1" at (-4.869, 4.535, 25.443),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 599, " HG1" at (-4.773, 5.304, 25.992),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 600, " N  " at (-2.377, 1.239, 27.719),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 601, " HN " at (-3.307, 0.850, 27.874),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 602, " CA " at (-1.202, 0.387, 27.939),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 603, " C  " at (-0.480, 0.075, 26.630),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 604, " O  " at (-1.122, -0.084, 25.584),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 605, " CB " at (-1.626, -0.977, 28.514),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 606, " CG " at (-2.166, -0.971, 29.914),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 607, " CD1" at (-3.325, -1.563, 30.338),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 608, " CD2" at (-1.504, -0.487, 31.100),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 609, " CE2" at (-2.345, -0.783, 32.199),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 610, " CE3" at (-0.302, 0.215, 31.335),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 611, " NE1" at (-3.444, -1.442, 31.707),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 612, " HE1" at (-4.225, -1.787, 32.265),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 613, " CZ2" at (-2.004, -0.443, 33.519),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 614, " CZ3" at (0.026, 0.575, 32.645),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 615, " CH2" at (-0.807, 0.231, 33.718),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 616, " N  " at (0.851, -0.108, 26.724),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 617, " HN " at (1.298, 0.060, 27.625),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 618, " CA " at (1.695, -0.537, 25.600),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 619, " C  " at (2.531, -1.735, 26.113),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 620, " O  " at (2.507, -2.020, 27.312),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 621, " CB " at (2.588, 0.624, 25.105),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 622, " CG " at (3.806, 0.879, 26.011),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 623, " SD " at (4.806, 2.292, 25.517),  was assigned atom type "SA" (rec_index= 5, atom_type= 5).
+Atom no. 624, " CE " at (3.741, 3.604, 26.004),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 625, " N  " at (3.286, -2.384, 25.231),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 626, " HN " at (3.325, -2.053, 24.267),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 627, " CA " at (4.059, -3.559, 25.615),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 628, " C  " at (5.444, -3.279, 26.177),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 629, " O  " at (6.419, -3.872, 25.720),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 630, " N  " at (5.526, -2.438, 27.212),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 631, " HN " at (4.657, -2.051, 27.581),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 632, " CA " at (6.785, -2.033, 27.854),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 633, " C  " at (6.583, -2.098, 29.378),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 634, " O  " at (5.555, -1.647, 29.887),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 635, " CB " at (7.168, -0.602, 27.420),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 636, " CG " at (8.422, 0.029, 28.053),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 637, " CD1" at (9.719, -0.714, 27.646),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 638, " CD2" at (8.530, 1.522, 27.660),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 639, " N  " at (7.538, -2.737, 30.084),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 640, " HN " at (8.366, -3.083, 29.600),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 641, " CA " at (7.415, -2.947, 31.532),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 642, " C  " at (8.779, -3.216, 32.144),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 643, " O  " at (9.717, -3.627, 31.436),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 644, " CB " at (6.481, -4.164, 31.837),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 645, " CG " at (7.118, -5.488, 31.515),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 646, " CD2" at (7.299, -6.088, 30.313),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 647, " ND1" at (7.751, -6.248, 32.491),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 648, " HD1" at (7.836, -6.027, 33.483),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 649, " CE1" at (8.220, -7.316, 31.869),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 650, " NE2" at (7.974, -7.264, 30.557),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 651, " HE2" at (8.237, -7.965, 29.864),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 652, " N  " at (8.878, -3.033, 33.481),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 653, " HN " at (8.080, -2.667, 34.001),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 654, " CA " at (10.125, -3.356, 34.194),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 655, " C  " at (9.804, -4.272, 35.375),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 656, " O  " at (10.483, -4.226, 36.411),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 657, " CB " at (10.881, -2.072, 34.638),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 658, " CG " at (10.281, -1.319, 35.813),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 659, " OD1" at (9.059, -1.464, 36.054),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 660, " OD2" at (11.022, -0.570, 36.476),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 661, " N  " at (8.792, -5.145, 35.198),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 662, " HN " at (8.293, -5.148, 34.308),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 663, " CA " at (8.385, -6.090, 36.243),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 664, " C  " at (9.481, -7.070, 36.659),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 665, " O  " at (9.465, -7.508, 37.800),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 666, " CB " at (7.109, -6.866, 35.854),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 667, " CG " at (5.923, -5.976, 35.562),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 668, " CD " at (4.721, -6.803, 35.221),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 669, " NE2" at (3.936, -7.145, 36.228),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 670, "1HE2" at (3.118, -7.708, 35.996),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 671, "2HE2" at (4.150, -6.900, 37.195),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 672, " OE1" at (4.463, -7.098, 34.058),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 673, " N  " at (10.402, -7.417, 35.755),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 674, " HN " at (10.348, -6.992, 34.829),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 675, " CA " at (11.496, -8.380, 36.013),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 676, " C  " at (12.865, -7.731, 36.243),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 677, " O  " at (13.875, -8.420, 36.346),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 678, " CB " at (11.586, -9.433, 34.892),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 679, " CG " at (10.331, -10.241, 34.722),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 680, " ND2" at (9.791, -10.754, 35.818),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 681, "1HD2" at (8.939, -11.303, 35.703),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 682, "2HD2" at (10.214, -10.632, 36.738),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 683, " OD1" at (9.821, -10.388, 33.613),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 684, " N  " at (12.874, -6.411, 36.322),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 685, " HN " at (11.996, -5.903, 36.218),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 686, " CA " at (14.096, -5.664, 36.552),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 687, " C  " at (14.222, -4.511, 35.601),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 688, " O  " at (13.687, -3.430, 35.866),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 689, " N  " at (15.001, -4.692, 34.523),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 690, " CA " at (15.167, -3.593, 33.570),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 691, " C  " at (13.942, -3.428, 32.653),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 692, " O  " at (13.170, -4.369, 32.486),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 693, " CB " at (16.403, -4.018, 32.768),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 694, " CG " at (16.340, -5.529, 32.758),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 695, " CD " at (15.718, -5.915, 34.086),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 696, " N  " at (13.778, -2.238, 32.051),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 697, " HN " at (14.407, -1.474, 32.299),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 698, " CA " at (12.729, -1.990, 31.048),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 699, " C  " at (12.855, -3.007, 29.894),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 700, " O  " at (13.961, -3.237, 29.389),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 701, " CB " at (12.822, -0.545, 30.503),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 702, " CG " at (12.294, 0.438, 31.503),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 703, " CD1" at (13.025, 1.265, 32.312),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 704, " CD2" at (10.931, 0.562, 31.929),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 705, " CE2" at (10.900, 1.515, 32.972),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 706, " CE3" at (9.719, -0.018, 31.506),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 707, " NE1" at (12.184, 1.961, 33.153),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 708, " HE1" at (12.471, 2.691, 33.805),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 709, " CZ2" at (9.704, 1.879, 33.624),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 710, " CZ3" at (8.543, 0.330, 32.165),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 711, " CH2" at (8.547, 1.259, 33.217),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 712, " N  " at (11.744, -3.657, 29.532),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 713, " HN " at (10.877, -3.474, 30.037),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 714, " CA " at (11.735, -4.622, 28.434),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 715, " C  " at (10.507, -4.437, 27.589),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 716, " O  " at (9.428, -4.189, 28.134),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 717, " CB " at (11.692, -6.077, 28.978),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 718, " CG " at (12.993, -6.592, 29.564),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 719, " CD " at (12.781, -7.974, 30.171),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 720, " CE " at (14.023, -8.485, 30.865),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 721, " NZ " at (13.758, -8.797, 32.291),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 722, " HZ1" at (14.596, -9.142, 32.759),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 723, " HZ2" at (12.979, -9.448, 32.392),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 724, " HZ3" at (13.359, -7.996, 32.781),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 725, " N  " at (10.655, -4.616, 26.252),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 726, " HN " at (11.595, -4.744, 25.877),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 727, " CA " at (9.518, -4.633, 25.321),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 728, " C  " at (9.071, -6.100, 25.289),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 729, " O  " at (9.932, -6.979, 25.329),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 730, " CB " at (9.954, -4.134, 23.922),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 731, " CG " at (10.156, -2.642, 23.871),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 732, " CD1" at (11.348, -1.971, 23.843),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 733, " CD2" at (9.127, -1.642, 23.790),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 734, " CE2" at (9.769, -0.379, 23.768),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 735, " CE3" at (7.710, -1.688, 23.791),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 736, " NE1" at (11.124, -0.609, 23.814),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 737, " HE1" at (11.847, 0.111, 23.825),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 738, " CZ2" at (9.058, 0.820, 23.682),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 739, " CZ3" at (7.001, -0.490, 23.710),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 740, " CH2" at (7.671, 0.746, 23.666),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 741, " N  " at (7.747, -6.377, 25.286),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 742, " HN " at (7.095, -5.593, 25.262),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 743, " CA " at (7.177, -7.762, 25.315),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 744, " C  " at (7.660, -8.702, 24.184),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 745, " O  " at (7.630, -9.924, 24.355),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 746, " CB " at (5.620, -7.743, 25.368),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 747, " CG1" at (5.139, -7.096, 26.673),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 748, " CG2" at (5.021, -7.037, 24.134),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 749, " N  " at (8.062, -8.154, 23.037),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 750, " HN " at (8.028, -7.141, 22.926),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 751, " CA " at (8.552, -8.986, 21.933),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 752, " C  " at (10.109, -9.088, 21.850),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 753, " O  " at (10.650, -9.448, 20.806),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 754, " CB " at (7.952, -8.489, 20.605),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 755, " CG " at (8.539, -7.173, 20.113),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 756, " OD1" at (9.220, -6.476, 20.919),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 757, " OD2" at (8.314, -6.830, 18.933),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 758, " N  " at (10.808, -8.715, 22.915),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 759, " HN " at (10.314, -8.383, 23.743),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 760, " CA " at (12.273, -8.769, 22.931),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 761, " C  " at (12.999, -7.613, 22.259),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 762, " O  " at (14.227, -7.578, 22.309),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 763, " N  " at (12.271, -6.637, 21.634),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 764, " HN " at (11.256, -6.732, 21.596),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 765, " CA " at (12.898, -5.448, 21.010),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 766, " C  " at (13.769, -4.808, 22.095),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 767, " O  " at (13.320, -4.690, 23.236),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 768, " CB " at (11.826, -4.460, 20.497),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 769, " CG2" at (12.420, -3.145, 19.961),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 770, " OG1" at (11.063, -5.085, 19.468),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 771, " HG1" at (10.696, -5.897, 19.799),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 772, " N  " at (15.027, -4.493, 21.781),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 773, " HN " at (15.369, -4.639, 20.831),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 774, " CA " at (15.919, -3.936, 22.807),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 775, " C  " at (15.462, -2.532, 23.253),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 776, " O  " at (15.125, -1.710, 22.402),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 777, " CB " at (17.378, -3.945, 22.328),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 778, " CG " at (18.334, -3.509, 23.421),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 779, " OD1" at (18.495, -4.265, 24.407),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 780, " OD2" at (18.810, -2.363, 23.361),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 781, " N  " at (15.399, -2.286, 24.578),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 782, " HN " at (15.681, -3.015, 25.233),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 783, " CA " at (14.934, -0.994, 25.101),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 784, " C  " at (15.994, 0.113, 24.979),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 785, " O  " at (15.709, 1.209, 24.482),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 786, " CB " at (14.470, -1.123, 26.579),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 787, " CG " at (14.208, 0.221, 27.239),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 788, " CD1" at (13.029, 0.922, 26.994),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 789, " CD2" at (15.162, 0.814, 28.063),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 790, " CE1" at (12.802, 2.180, 27.557),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 791, " CE2" at (14.962, 2.084, 28.608),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 792, " CZ " at (13.760, 2.742, 28.391),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 793, " OH " at (13.544, 3.969, 28.958),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 794, " HH " at (12.721, 4.420, 28.809),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 795, " N  " at (17.205, -0.157, 25.510),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 796, " HN " at (17.367, -1.087, 25.897),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 797, " CA " at (18.286, 0.805, 25.559),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 798, " C  " at (18.621, 1.454, 24.228),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 799, " O  " at (18.819, 2.664, 24.175),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 800, " CB " at (19.537, 0.199, 26.184),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 801, " CG " at (20.443, 1.297, 26.673),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 802, " CD " at (21.637, 0.832, 27.461),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 803, " OE1" at (22.573, 1.649, 27.608),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 804, " OE2" at (21.641, -0.333, 27.927),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 805, " N  " at (18.634, 0.671, 23.171),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 806, " HN " at (18.406, -0.315, 23.301),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 807, " CA " at (18.955, 1.129, 21.823),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 808, " C  " at (17.684, 1.524, 21.019),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 809, " O  " at (17.784, 1.987, 19.876),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 810, " CB " at (19.810, 0.035, 21.188),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 811, " CG2" at (18.985, -1.039, 20.474),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 812, " OG1" at (20.800, 0.618, 20.352),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 813, " HG1" at (21.312, 1.284, 20.795),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 814, " N  " at (16.511, 1.319, 21.620),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 815, " HN " at (16.502, 0.941, 22.568),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 816, " CA " at (15.242, 1.616, 20.969),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 817, " C  " at (14.727, 3.031, 21.192),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 818, " O  " at (15.325, 3.842, 21.911),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 819, " N  " at (13.559, 3.296, 20.609),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 820, " HN " at (13.127, 2.543, 20.073),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 821, " CA " at (12.844, 4.559, 20.666),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 822, " C  " at (12.295, 4.774, 22.088),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 823, " O  " at (11.844, 3.830, 22.741),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 824, " CB " at (11.685, 4.519, 19.634),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 825, " CG " at (10.734, 5.680, 19.667),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 826, " CD1" at (11.067, 6.889, 19.068),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 827, " CD2" at (9.514, 5.581, 20.324),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 828, " CE1" at (10.194, 7.976, 19.127),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 829, " CE2" at (8.634, 6.665, 20.363),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 830, " CZ " at (8.992, 7.862, 19.795),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 831, " N  " at (12.370, 6.015, 22.577),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 832, " HN " at (12.807, 6.744, 22.012),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 833, " CA " at (11.846, 6.360, 23.895),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 834, " C  " at (11.093, 7.659, 23.765),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 835, " O  " at (11.535, 8.533, 23.027),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 836, " CB " at (12.972, 6.514, 24.942),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 837, " CG " at (13.811, 5.262, 25.128),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 838, " CD " at (15.028, 5.548, 25.996),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 839, " CE " at (16.014, 4.408, 25.948),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 840, " NZ " at (16.676, 4.327, 24.627),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 841, " HZ1" at (17.343, 3.556, 24.595),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 842, " HZ2" at (17.114, 5.212, 24.372),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 843, " HZ3" at (15.995, 4.266, 23.870),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 844, " N  " at (9.967, 7.787, 24.480),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 845, " HN " at (9.672, 7.016, 25.079),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 846, " CA " at (9.143, 9.002, 24.429),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 847, " C  " at (8.455, 9.237, 25.781),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 848, " O  " at (7.228, 9.404, 25.862),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 849, " CB " at (8.128, 8.894, 23.264),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 850, " CG " at (7.217, 10.081, 23.069),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 851, " ND2" at (7.759, 11.277, 23.199),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 852, "1HD2" at (8.739, 11.390, 23.458),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 853, "2HD2" at (7.143, 12.079, 23.067),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 854, " OD1" at (6.019, 9.943, 22.753),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 855, " N  " at (9.248, 9.246, 26.856),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 856, " HN " at (10.255, 9.125, 26.746),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 857, " CA " at (8.675, 9.429, 28.196),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 858, " C  " at (8.181, 10.861, 28.421),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 859, " O  " at (8.760, 11.813, 27.904),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 860, " CB " at (9.707, 9.106, 29.277),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 861, " CG " at (10.145, 7.667, 29.308),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 862, " CD1" at (11.309, 7.163, 28.807),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 863, " CD2" at (9.430, 6.557, 29.861),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 864, " CE2" at (10.243, 5.411, 29.694),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 865, " CE3" at (8.203, 6.423, 30.541),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 866, " NE1" at (11.359, 5.804, 28.999),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 867, " HE1" at (12.105, 5.187, 28.677),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 868, " CZ2" at (9.845, 4.141, 30.127),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 869, " CZ3" at (7.797, 5.155, 30.951),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 870, " CH2" at (8.618, 4.038, 30.757),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 871, " N  " at (7.130, 11.008, 29.231),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 872, " HN " at (6.636, 10.180, 29.563),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 873, " CA " at (6.674, 12.326, 29.650),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 874, " C  " at (7.802, 12.936, 30.541),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 875, " O  " at (8.584, 12.180, 31.151),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 876, " CB " at (5.350, 12.191, 30.459),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 877, " CG " at (4.255, 13.104, 29.912),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 878, " CD " at (3.035, 13.091, 30.774),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 879, " NE " at (2.447, 14.421, 30.902),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 880, " HE " at (3.004, 15.147, 31.352),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 881, " CZ " at (1.235, 14.747, 30.471),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 882, " NH1" at (0.475, 13.845, 29.853),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 883, "1HH1" at (0.832, 12.899, 29.717),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 884, "2HH1" at (-0.457, 14.096, 29.522),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 885, " NH2" at (0.772, 15.974, 30.648),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 886, "1HH2" at (1.354, 16.665, 31.121),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 887, "2HH2" at (-0.160, 16.225, 30.317),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 888, " N  " at (7.950, 14.279, 30.633),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 889, " CA " at (8.975, 14.822, 31.547),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 890, " C  " at (8.783, 14.276, 32.985),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 891, " O  " at (7.642, 14.057, 33.408),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 892, " CB " at (8.731, 16.350, 31.508),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 893, " CG " at (7.977, 16.594, 30.248),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 894, " CD " at (7.153, 15.353, 30.004),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 895, " N  " at (9.901, 14.014, 33.708),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 896, " HN " at (10.798, 14.201, 33.260),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 897, " CA " at (9.936, 13.484, 35.082),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 898, " C  " at (9.483, 12.010, 35.142),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 899, " O  " at (9.304, 11.478, 36.234),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 900, " CB " at (9.139, 14.339, 36.100),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 901, " CG " at (9.599, 15.792, 36.218),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 902, " CD " at (8.933, 16.529, 37.366),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 903, " OE1" at (9.624, 16.805, 38.373),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 904, " OE2" at (7.705, 16.767, 37.289),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 905, " N  " at (9.298, 11.363, 33.980),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 906, " HN " at (9.382, 11.874, 33.101),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 907, " CA " at (8.975, 9.925, 33.956),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 908, " C  " at (10.135, 9.163, 33.294),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 909, " O  " at (10.850, 9.743, 32.461),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 910, " CB " at (7.635, 9.635, 33.229),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 911, " CG " at (6.421, 10.372, 33.803),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 912, " CD " at (6.147, 10.109, 35.268),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 913, " NE2" at (5.392, 11.035, 35.851),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 914, "1HE2" at (5.099, 11.894, 35.386),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 915, "2HE2" at (5.207, 10.858, 36.838),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 916, " OE1" at (6.510, 9.044, 35.844),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 917, " N  " at (10.291, 7.848, 33.551),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 918, " CA " at (9.553, 7.040, 34.541),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 919, " C  " at (10.054, 7.381, 35.949),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 920, " O  " at (11.207, 7.795, 36.120),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 921, " CB " at (9.864, 5.595, 34.112),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 922, " CG " at (11.226, 5.672, 33.437),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 923, " CD " at (11.386, 7.084, 32.913),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 924, " N  " at (9.215, 7.219, 36.956),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 925, " HN " at (8.277, 6.852, 36.798),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 926, " CA " at (9.661, 7.578, 38.308),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 927, " C  " at (9.434, 6.491, 39.373),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 928, " O  " at (9.748, 6.715, 40.554),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 929, " CB " at (9.008, 8.910, 38.718),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 930, " CG " at (7.485, 8.795, 38.847),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 931, " OD1" at (6.930, 7.728, 38.495),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 932, " OD2" at (6.858, 9.766, 39.273),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 933, " N  " at (8.852, 5.343, 38.982),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 934, " HN " at (8.602, 5.247, 37.998),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 935, " CA " at (8.550, 4.206, 39.890),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 936, " C  " at (7.867, 4.685, 41.193),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 937, " O  " at (8.315, 4.362, 42.294),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 938, " CB " at (9.855, 3.466, 40.219),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 939, " CG " at (9.693, 2.059, 40.773),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 940, " OD1" at (8.836, 1.304, 40.246),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 941, " OD2" at (10.400, 1.725, 41.745),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 942, " N  " at (6.876, 5.553, 41.065),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 943, " HN " at (6.567, 5.804, 40.126),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 944, " CA " at (6.203, 6.170, 42.211),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 945, " C  " at (5.549, 5.124, 43.142),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 946, " O  " at (4.840, 4.243, 42.665),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 947, " CB " at (5.151, 7.176, 41.691),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 948, " CG " at (4.495, 8.037, 42.735),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 949, " CD1" at (5.115, 8.838, 43.657),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 950, " CD2" at (3.084, 8.289, 42.863),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 951, " CE2" at (2.917, 9.218, 43.915),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 952, " CE3" at (1.939, 7.788, 42.209),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 953, " NE1" at (4.172, 9.541, 44.380),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 954, " HE1" at (4.373, 10.195, 45.137),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 955, " CZ2" at (1.653, 9.688, 44.302),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 956, " CZ3" at (0.689, 8.241, 42.605),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 957, " CH2" at (0.548, 9.153, 43.666),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 958, " N  " at (5.809, 5.226, 44.465),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 959, " HN " at (6.469, 5.941, 44.771),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 960, " CA " at (5.195, 4.366, 45.491),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 961, " C  " at (4.018, 5.089, 46.168),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 962, " O  " at (3.226, 4.437, 46.848),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 963, " CB " at (6.216, 4.008, 46.603),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 964, " CG " at (7.104, 2.824, 46.264),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 965, " CD1" at (8.101, 2.929, 45.296),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 966, " CD2" at (6.943, 1.598, 46.907),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 967, " CE1" at (8.943, 1.858, 45.006),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 968, " CE2" at (7.774, 0.516, 46.618),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 969, " CZ " at (8.760, 0.647, 45.649),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 970, " OH " at (9.578, -0.411, 45.331),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 971, " HH " at (10.253, -0.321, 44.668),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 972, " N  " at (3.964, 6.418, 46.024),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 973, " HN " at (4.642, 6.855, 45.400),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 974, " CA " at (3.001, 7.287, 46.698),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 975, " C  " at (1.520, 7.044, 46.479),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 976, " O  " at (0.701, 7.594, 47.229),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 977, " N  " at (1.153, 6.217, 45.466),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 978, " HN " at (1.880, 5.846, 44.854),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 979, " CA " at (-0.255, 5.828, 45.208),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 980, " C  " at (-0.799, 4.982, 46.379),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 981, " O  " at (-2.015, 4.805, 46.511),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 982, " CB " at (-0.388, 5.059, 43.876),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 983, " CG " at (0.641, 3.981, 43.704),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 984, " CD2" at (1.793, 3.985, 42.994),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 985, " ND1" at (0.541, 2.775, 44.381),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 986, " HD1" at (-0.206, 2.485, 45.012),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 987, " CE1" at (1.608, 2.081, 44.043),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 988, " NE2" at (2.400, 2.770, 43.220),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 989, " HE2" at (3.289, 2.456, 42.831),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 990, " N  " at (0.115, 4.457, 47.210),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 991, " HN " at (1.101, 4.651, 47.032),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 992, " CA " at (-0.233, 3.622, 48.356),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 993, " C  " at (-0.870, 2.285, 48.010),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 994, " O  " at (-1.501, 1.683, 48.870),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 995, " N  " at (-0.726, 1.808, 46.764),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 996, " HN " at (-0.170, 2.336, 46.091),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 997, " CA " at (-1.349, 0.544, 46.344),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 998, " C  " at (-0.454, -0.688, 46.493),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 999, " O  " at (-0.919, -1.812, 46.302),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1000, " CB " at (-1.890, 0.642, 44.913),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1001, " CG " at (-2.869, 1.805, 44.647),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1002, " CD1" at (-3.208, 1.885, 43.171),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1003, " CD2" at (-4.114, 1.708, 45.565),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1004, " N  " at (0.798, -0.466, 46.845),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1005, " HN " at (1.093, 0.496, 47.009),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1006, " CA " at (1.779, -1.530, 47.010),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1007, " C  " at (2.708, -1.552, 45.820),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1008, " O  " at (2.265, -1.494, 44.674),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1009, " N  " at (4.008, -1.581, 46.090),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1010, " HN " at (4.316, -1.625, 47.061),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1011, " CA " at (5.004, -1.551, 45.024),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1012, " C  " at (5.180, -0.183, 44.377),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1013, " O  " at (4.531, 0.791, 44.764),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1014, " N  " at (6.070, -0.105, 43.386),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1015, " HN " at (6.603, -0.938, 43.135),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1016, " CA " at (6.306, 1.135, 42.648),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1017, " C  " at (5.370, 1.216, 41.451),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1018, " O  " at (4.142, 1.135, 41.607),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1019, " N  " at (5.925, 1.409, 40.258),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1020, " HN " at (6.939, 1.496, 40.196),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1021, " CA " at (5.122, 1.502, 39.014),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1022, " C  " at (5.921, 0.792, 37.960),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1023, " O  " at (7.063, 1.184, 37.715),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1024, " CB " at (4.920, 2.964, 38.609),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1025, " CG " at (3.832, 3.627, 39.411),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1026, " CD " at (3.709, 5.102, 39.135),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1027, " OE1" at (2.605, 5.645, 39.367),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1028, " OE2" at (4.709, 5.715, 38.703),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1029, " N  " at (5.366, -0.298, 37.382),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1030, " HN " at (4.389, -0.531, 37.561),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1031, " CA " at (6.174, -1.142, 36.497),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1032, " C  " at (5.699, -1.289, 35.049),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1033, " O  " at (6.339, -2.036, 34.317),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1034, " CB " at (6.290, -2.553, 37.148),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1035, " CG " at (6.962, -2.571, 38.515),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1036, " OD1" at (7.554, -1.536, 38.908),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1037, " OD2" at (7.016, -3.643, 39.130),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1038, " N  " at (4.559, -0.664, 34.662),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1039, " HN " at (4.096, -0.047, 35.329),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1040, " CA " at (3.958, -0.828, 33.339),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1041, " C  " at (3.836, 0.495, 32.601),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1042, " O  " at (3.387, 1.485, 33.168),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1043, " CB " at (2.609, -1.546, 33.455),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1044, " SG " at (2.736, -3.301, 33.933),  was assigned atom type "SA" (rec_index= 5, atom_type= 5).
+Atom no. 1045, " N  " at (4.235, 0.525, 31.323),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1046, " HN " at (4.579, -0.319, 30.866),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1047, " CA " at (4.168, 1.781, 30.601),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1048, " C  " at (2.866, 1.964, 29.839),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1049, " O  " at (2.342, 1.014, 29.257),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1050, " CB " at (5.358, 1.916, 29.663),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1051, " N  " at (2.366, 3.211, 29.824),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1052, " HN " at (2.841, 3.936, 30.363),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1053, " CA " at (1.184, 3.566, 29.076),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1054, " C  " at (1.379, 4.916, 28.380),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1055, " O  " at (2.152, 5.754, 28.835),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1056, " CB " at (-0.090, 3.599, 30.004),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1057, " CG " at (-0.117, 4.709, 31.017),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1058, " CD2" at (0.432, 4.765, 32.256),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1059, " ND1" at (-0.789, 5.910, 30.773),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1060, " HD1" at (-1.295, 6.173, 29.927),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1061, " CE1" at (-0.631, 6.634, 31.869),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1062, " NE2" at (0.123, 6.006, 32.771),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1063, " HE2" at (0.417, 6.375, 33.675),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1064, " N  " at (0.666, 5.126, 27.270),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1065, " HN " at (0.148, 4.350, 26.857),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1066, " CA " at (0.610, 6.434, 26.635),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1067, " C  " at (-0.245, 7.272, 27.587),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1068, " O  " at (-1.236, 6.760, 28.135),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1069, " CB " at (-0.117, 6.335, 25.267),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1070, " CG " at (0.518, 5.353, 24.308),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1071, " CD1" at (1.658, 5.695, 23.586),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1072, " CD2" at (0.026, 4.054, 24.189),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1073, " CE1" at (2.255, 4.777, 22.720),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1074, " CE2" at (0.625, 3.134, 23.326),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1075, " CZ " at (1.750, 3.492, 22.616),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1076, " N  " at (0.126, 8.552, 27.794),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1077, " HN " at (1.009, 8.882, 27.404),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1078, " CA " at (-0.705, 9.484, 28.565),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1079, " C  " at (-1.611, 10.262, 27.586),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1080, " O  " at (-1.568, 10.026, 26.370),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1081, " CB " at (0.142, 10.461, 29.389),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1082, " CG2" at (1.033, 9.760, 30.410),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1083, " OG1" at (0.900, 11.264, 28.493),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1084, " HG1" at (1.425, 11.869, 29.004),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1085, " N  " at (-2.367, 11.234, 28.114),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1086, " HN " at (-2.296, 11.410, 29.116),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1087, " CA " at (-3.289, 12.057, 27.332),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1088, " C  " at (-2.597, 12.905, 26.246),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1089, " O  " at (-3.283, 13.374, 25.340),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1090, " CB " at (-4.177, 12.922, 28.253),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1091, " CG " at (-3.445, 13.926, 29.137),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1092, " OD1" at (-2.192, 13.968, 29.087),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1093, " OD2" at (-4.120, 14.623, 29.927),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1094, " N  " at (-1.245, 13.087, 26.324),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1095, " HN " at (-0.733, 12.694, 27.113),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1096, " CA " at (-0.517, 13.835, 25.298),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1097, " C  " at (0.345, 12.903, 24.437),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1098, " O  " at (1.169, 13.368, 23.653),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1099, " CB " at (0.282, 15.042, 25.882),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1100, " CG " at (1.542, 14.708, 26.681),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1101, " OD1" at (2.070, 13.575, 26.531),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1102, " OD2" at (1.971, 15.554, 27.480),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1103, " N  " at (0.163, 11.595, 24.614),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1104, " HN " at (-0.536, 11.290, 25.291),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1105, " CA " at (0.911, 10.581, 23.890),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1106, " C  " at (2.215, 10.159, 24.538),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1107, " O  " at (2.667, 9.027, 24.344),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1108, " N  " at (2.850, 11.061, 25.310),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1109, " HN " at (2.448, 11.990, 25.438),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1110, " CA " at (4.111, 10.720, 25.967),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1111, " C  " at (3.892, 9.678, 27.056),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1112, " O  " at (2.775, 9.556, 27.572),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1113, " CB " at (4.879, 11.955, 26.452),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1114, " CG " at (5.335, 12.824, 25.292),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1115, " CD " at (5.982, 14.099, 25.801),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1116, " NE " at (5.033, 14.945, 26.535),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1117, " HE " at (4.130, 14.546, 26.791),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1118, " CZ " at (5.285, 16.200, 26.884),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1119, " NH1" at (6.454, 16.757, 26.587),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1120, "1HH1" at (6.648, 17.722, 26.855),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1121, "2HH1" at (7.157, 16.211, 26.088),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1122, " NH2" at (4.373, 16.908, 27.531),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1123, "1HH2" at (4.567, 17.873, 27.799),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1124, "2HH2" at (3.475, 16.480, 27.759),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1125, " N  " at (4.942, 8.910, 27.383),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1126, " HN " at (5.864, 9.143, 27.014),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1127, " CA " at (4.795, 7.747, 28.257),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1128, " C  " at (4.942, 8.002, 29.749),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1129, " O  " at (5.706, 8.859, 30.175),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1130, " CB " at (5.747, 6.607, 27.829),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1131, " CG " at (5.880, 6.382, 26.334),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1132, " CD1" at (4.985, 6.726, 25.354),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1133, " CD2" at (6.957, 5.699, 25.675),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1134, " CE2" at (6.632, 5.636, 24.294),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1135, " CE3" at (8.142, 5.077, 26.125),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1136, " NE1" at (5.417, 6.259, 24.130),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1137, " HE1" at (4.917, 6.359, 23.247),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1138, " CZ2" at (7.472, 5.024, 23.357),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1139, " CZ3" at (8.979, 4.478, 25.191),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1140, " CH2" at (8.640, 4.452, 23.823),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1141, " N  " at (4.231, 7.187, 30.530),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1142, " HN " at (3.604, 6.525, 30.073),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1143, " CA " at (4.281, 7.170, 31.985),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1144, " C  " at (4.368, 5.728, 32.453),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1145, " O  " at (3.806, 4.856, 31.812),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1146, " CB " at (3.030, 7.827, 32.583),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1147, " CG " at (3.028, 7.786, 34.087),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1148, " ND2" at (1.992, 7.220, 34.665),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1149, "1HD2" at (1.991, 7.192, 35.685),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1150, "2HD2" at (1.153, 6.992, 34.132),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1151, " OD1" at (4.042, 8.061, 34.731),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1152, " N  " at (5.051, 5.482, 33.578),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1153, " HN " at (5.581, 6.238, 34.012),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1154, " CA " at (5.058, 4.152, 34.204),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1155, " C  " at (3.960, 4.219, 35.282),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1156, " O  " at (3.838, 5.220, 35.984),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1157, " CB " at (6.424, 3.804, 34.825),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1158, " CG " at (6.957, 4.755, 35.874),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1159, " OD1" at (6.688, 6.000, 35.757),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1160, " OD2" at (7.810, 4.317, 36.685),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1161, " N  " at (3.114, 3.200, 35.362),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1162, " HN " at (3.235, 2.406, 34.733),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1163, " CA " at (2.012, 3.179, 36.325),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1164, " C  " at (1.867, 1.789, 36.915),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1165, " O  " at (2.545, 0.839, 36.525),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1166, " CB " at (0.673, 3.642, 35.648),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1167, " CG " at (-0.284, 4.385, 36.570),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1168, " OD1" at (-0.216, 4.162, 37.804),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1169, " OD2" at (-1.021, 5.285, 36.074),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1170, " N  " at (0.956, 1.677, 37.878),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1171, " HN " at (0.440, 2.518, 38.136),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1172, " CA " at (0.639, 0.461, 38.586),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1173, " C  " at (0.020, -0.486, 37.582),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1174, " O  " at (-1.008, -0.172, 36.973),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1175, " CB " at (-0.314, 0.840, 39.751),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1176, " CG1" at (-0.786, -0.388, 40.501),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1177, " CG2" at (0.379, 1.808, 40.711),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1178, " N  " at (0.610, -1.665, 37.440),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1179, " HN " at (1.404, -1.884, 38.041),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1180, " CA " at (0.181, -2.667, 36.466),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1181, " C  " at (-1.305, -3.129, 36.632),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1182, " O  " at (-1.977, -3.459, 35.633),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1183, " CB " at (1.161, -3.841, 36.474),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1184, " SG " at (2.851, -3.373, 35.968),  was assigned atom type "SA" (rec_index= 5, atom_type= 5).
+Atom no. 1185, " N  " at (-1.831, -3.077, 37.870),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1186, " HN " at (-1.250, -2.767, 38.649),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1187, " CA " at (-3.221, -3.458, 38.116),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1188, " C  " at (-4.250, -2.385, 37.682),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1189, " O  " at (-5.438, -2.694, 37.657),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1190, " CB " at (-3.460, -3.917, 39.583),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1191, " CG " at (-2.790, -3.103, 40.673),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1192, " CD " at (-2.886, -3.694, 42.071),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1193, " NE2" at (-2.160, -3.099, 43.004),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1194, "1HE2" at (-2.224, -3.495, 43.942),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1195, "2HE2" at (-1.562, -2.304, 42.780),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1196, " OE1" at (-3.612, -4.660, 42.343),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1197, " N  " at (-3.848, -1.148, 37.333),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1198, " HN " at (-2.863, -0.887, 37.369),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1199, " CA " at (-4.871, -0.185, 36.898),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1200, " C  " at (-5.543, -0.590, 35.579),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1201, " O  " at (-4.862, -0.987, 34.640),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1202, " CB " at (-4.285, 1.212, 36.678),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1203, " CG " at (-3.636, 1.816, 37.886),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1204, " CD " at (-3.616, 3.320, 37.693),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1205, " NE " at (-2.842, 3.925, 38.757),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1206, " HE " at (-1.854, 4.115, 38.587),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1207, " CZ " at (-3.345, 4.244, 39.933),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1208, " NH1" at (-4.633, 4.032, 40.192),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1209, "1HH1" at (-5.229, 3.616, 39.476),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1210, "2HH1" at (-5.022, 4.279, 41.102),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1211, " NH2" at (-2.574, 4.782, 40.860),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1212, "1HH2" at (-1.587, 4.944, 40.661),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1213, "2HH2" at (-2.963, 5.029, 41.770),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1214, " N  " at (-6.869, -0.446, 35.462),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1215, " CA " at (-7.518, -0.769, 34.179),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1216, " C  " at (-7.361, 0.400, 33.215),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1217, " O  " at (-7.761, 1.539, 33.534),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1218, " CB " at (-8.981, -0.985, 34.581),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1219, " CG " at (-9.181, -0.146, 35.788),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1220, " CD " at (-7.848, -0.038, 36.492),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1221, " N  " at (-6.742, 0.141, 32.050),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1222, " HN " at (-6.339, -0.784, 31.900),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1223, " CA " at (-6.629, 1.132, 31.004),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1224, " C  " at (-6.944, 0.428, 29.711),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1225, " O  " at (-6.828, -0.807, 29.608),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1226, " CB " at (-5.168, 1.677, 30.877),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1227, " CG " at (-4.691, 2.664, 31.916),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1228, " CD1" at (-5.565, 3.595, 32.483),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1229, " CD2" at (-3.340, 2.754, 32.243),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1230, " CE1" at (-5.115, 4.536, 33.415),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1231, " CE2" at (-2.883, 3.665, 33.192),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1232, " CZ " at (-3.767, 4.574, 33.756),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1233, " OH " at (-3.274, 5.523, 34.619),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1234, " HH " at (-2.353, 5.549, 34.852),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1235, " N  " at (-7.268, 1.216, 28.700),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1236, " HN " at (-7.406, 2.210, 28.884),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1237, " CA " at (-7.437, 0.736, 27.339),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1238, " C  " at (-6.044, 0.253, 26.902),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1239, " O  " at (-5.068, 0.505, 27.613),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1240, " CB " at (-7.946, 1.865, 26.423),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1241, " CG " at (-9.412, 2.181, 26.690),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1242, " CD " at (-9.996, 3.175, 25.713),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1243, " NE " at (-11.444, 3.289, 25.911),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1244, " HE " at (-11.849, 2.807, 26.714),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1245, " CZ " at (-12.273, 3.974, 25.123),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1246, " NH1" at (-11.800, 4.672, 24.094),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1247, "1HH1" at (-10.797, 4.671, 23.907),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1248, "2HH1" at (-12.434, 5.196, 23.491),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1249, " NH2" at (-13.582, 3.975, 25.367),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1250, "1HH2" at (-13.945, 3.440, 26.156),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1251, "2HH2" at (-14.216, 4.499, 24.764),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1252, " N  " at (-5.967, -0.547, 25.825),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1253, " HN " at (-6.817, -0.781, 25.312),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1254, " CA " at (-4.684, -1.087, 25.376),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1255, " C  " at (-4.700, -1.205, 23.860),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1256, " O  " at (-5.752, -1.044, 23.246),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1257, " CB " at (-4.390, -2.456, 26.044),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1258, " CG " at (-5.228, -3.577, 25.523),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1259, " CD1" at (-4.909, -4.439, 24.516),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1260, " CD2" at (-6.546, -3.945, 25.970),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1261, " CE2" at (-6.973, -5.026, 25.165),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1262, " CE3" at (-7.409, -3.460, 26.974),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1263, " NE1" at (-5.957, -5.301, 24.279),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1264, " HE1" at (-5.977, -6.026, 23.562),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1265, " CZ2" at (-8.234, -5.622, 25.315),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1266, " CZ3" at (-8.659, -4.042, 27.116),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1267, " CH2" at (-9.064, -5.110, 26.291),  was assigned atom type "A" (rec_index= 0, atom_type= 0).
+Atom no. 1268, " N  " at (-3.528, -1.486, 23.263),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1269, " HN " at (-2.688, -1.567, 23.836),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1270, " CA " at (-3.419, -1.681, 21.798),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1271, " C  " at (-2.690, -3.017, 21.544),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1272, " O  " at (-1.634, -3.246, 22.156),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1273, " CB " at (-2.636, -0.515, 21.121),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1274, " CG1" at (-2.552, -0.685, 19.595),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1275, " CG2" at (-3.221, 0.850, 21.483),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1276, " N  " at (-3.216, -3.857, 20.628),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1277, " HN " at (-4.123, -3.624, 20.224),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1278, " CA " at (-2.551, -5.089, 20.182),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1279, " C  " at (-1.890, -4.791, 18.849),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1280, " O  " at (-2.382, -3.967, 18.057),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1281, " CB " at (-3.512, -6.273, 20.056),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1282, " SG " at (-4.256, -6.824, 21.613),  was assigned atom type "SA" (rec_index= 5, atom_type= 5).
+Atom no. 1283, " N  " at (-0.800, -5.491, 18.582),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1284, " HN " at (-0.466, -6.165, 19.271),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1285, " CA " at (-0.062, -5.331, 17.339),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1286, " C  " at (0.459, -6.677, 16.874),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1287, " O  " at (0.891, -7.490, 17.688),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1288, " CB " at (1.110, -4.341, 17.535),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1289, " CG " at (1.889, -4.088, 16.250),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1290, " CD " at (3.178, -3.292, 16.336),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1291, " OE1" at (3.681, -3.081, 17.459),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1292, " OE2" at (3.714, -2.925, 15.266),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1293, " N  " at (0.427, -6.900, 15.561),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1294, " HN " at (-0.034, -6.215, 14.962),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1295, " CA " at (1.021, -8.077, 14.942),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1296, " C  " at (1.760, -7.594, 13.679),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1297, " O  " at (1.381, -6.565, 13.113),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1298, " CB " at (0.031, -9.243, 14.784),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1299, " CG2" at (-1.038, -8.997, 13.728),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1300, " OG1" at (0.786, -10.415, 14.478),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1301, " HG1" at (1.453, -10.568, 15.137),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1302, " N  " at (2.857, -8.255, 13.315),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1303, " HN " at (3.157, -9.062, 13.862),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1304, " CA " at (3.646, -7.848, 12.141),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1305, " C  " at (3.300, -8.710, 10.946),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1306, " O  " at (3.129, -9.932, 11.081),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1307, " CB " at (5.173, -7.918, 12.408),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1308, " CG " at (5.714, -6.964, 13.475),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1309, " CD " at (5.343, -7.293, 14.911),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1310, " OE1" at (4.807, -6.393, 15.590),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1311, " OE2" at (5.471, -8.469, 15.318),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1312, " N  " at (3.215, -8.081, 9.764),  was assigned atom type "N" (rec_index= 3, atom_type= 3).
+Atom no. 1313, " HN " at (3.329, -7.068, 9.726),  was assigned atom type "HD" (rec_index= 2, atom_type= 2).
+Atom no. 1314, " CA " at (2.962, -8.820, 8.533),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1315, " C  " at (4.284, -9.366, 7.986),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1316, " O  " at (4.285, -10.484, 7.424),  was assigned atom type "OA" (rec_index= 4, atom_type= 4).
+Atom no. 1317, " CB " at (2.242, -7.926, 7.496),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1318, " CG " at (0.813, -7.507, 7.866),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1319, " CD1" at (0.330, -6.366, 6.998),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1320, " CD2" at (-0.143, -8.677, 7.782),  was assigned atom type "C" (rec_index= 1, atom_type= 1).
+Atom no. 1321, "CA  " at (9.287, 0.174, 38.131),  was assigned atom type "Ca" (rec_index= 6, atom_type= 6).
+Atom no. 1322, "CA  " at (5.020, 7.313, 36.893),  was assigned atom type "Ca" (rec_index= 6, atom_type= 6).
+Atom no. 1323, "CA  " at (5.644, -1.794, 16.256),  was assigned atom type "Ca" (rec_index= 6, atom_type= 6).
+
+Maximum partial atomic charge found = +1.200 e
+Minimum partial atomic charge found = -0.648 e
+
+Atom	Atom	Number of this Type
+Type	 ID 	 in Receptor
+____	____	___________________
+ 0	 A		   163
+ 1	 C		   519
+ 2	 HD		   236
+ 3	 N		   191
+ 4	 OA		   203
+ 5	 SA		     8
+ 6	 Ca		     3
+
+Total number of atoms :		1323 atoms 
+Total charge :			-4.77 e
+
+
+Receptor coordinates fit within the following volume:
+
+                   _______(22.6, 17.9, 48.9)
+                  /|     /|
+                 / |    / |
+                /______/  |
+                |  |___|__| Midpoint = (3.5, 0.4, 25.8)
+                |  /   |  /
+                | /    | /
+                |/_____|/
+(-15.6, -17.2, 2.8)      
+
+Maximum coordinates :		(22.573, 17.873, 48.870)
+Minimum coordinates :		(-15.638, -17.159, 2.824)
+
+
+GPF> gridcenter 1.84 10.01 38.0
+
+Grid maps will be centered on user-defined coordinates:
+
+		(1.840, 10.010, 38.000)
+
+Grid maps will cover the following volume:
+
+                   _______(13.8, 22.0, 50.0)
+                  /|     /|
+                 / |    / |
+                /______/  |
+                |  |___|__| Midpoint = (1.8, 10.0, 38.0)
+                |  /   |  /
+                | /    | /
+                |/_____|/
+(-10.2, -2.0, 26.0)      
+
+Grid map x-dimension :		24.0 Angstroms
+Grid map y-dimension :		24.0 Angstroms
+Grid map z-dimension :		24.0 Angstroms
+
+Maximum coordinates :		(13.840, 22.010, 50.000)
+Minimum coordinates :		(-10.160, -1.990, 26.000)
+
+GPF> smooth 0.5
+
+Potentials will be smoothed by: 0.500 Angstrom
+
+GPF> map receptor.ca12.C.map
+
+Output Grid Map 1:   receptor.ca12.C.map
+
+GPF> map receptor.ca12.HD.map
+
+Output Grid Map 2:   receptor.ca12.HD.map
+
+GPF> map receptor.ca12.N.map
+
+Output Grid Map 3:   receptor.ca12.N.map
+
+GPF> map receptor.ca12.OA.map
+
+Output Grid Map 4:   receptor.ca12.OA.map
+
+GPF> elecmap receptor.ca12.e.map
+
+Output Electrostatic Potential Energy Grid Map: receptor.ca12.e.map
+
+GPF> dsolvmap receptor.ca12.d.map
+
+Output Desolvation Free Energy Grid Map: receptor.ca12.d.map
+
+GPF> dielectric -0.1465
+
+Using *distance-dependent* dielectric function of Mehler and Solmajer, Prot.Eng.4, 903-910.
+
+  d   Dielectric
+ ___  __________
+ 0.0     1.00
+ 0.1     1.63
+ 0.2     1.91
+ 0.3     2.21
+ 0.4     2.51
+ 0.5     2.82
+ 0.6     3.13
+ 0.7     3.45
+ 0.8     3.78
+ 0.9     4.12
+ 1.0     4.47
+ 1.1     4.82
+ 1.2     5.18
+ 1.3     5.55
+ 1.4     5.93
+ 1.5     6.31
+ 1.6     6.70
+ 1.7     7.10
+ 1.8     7.51
+ 1.9     7.93
+ 2.0     8.36
+ 2.1     8.79
+ 2.2     9.23
+ 2.3     9.68
+ 2.4    10.14
+ 2.5    10.61
+ 2.6    11.08
+ 2.7    11.57
+ 2.8    12.06
+ 2.9    12.56
+ 3.0    13.07
+ 3.1    13.58
+ 3.2    14.11
+ 3.3    14.64
+ 3.4    15.18
+ 3.5    15.73
+ 3.6    16.28
+ 3.7    16.85
+ 3.8    17.42
+ 3.9    18.00
+ 4.0    18.58
+ 4.1    19.17
+ 4.2    19.77
+ 4.3    20.38
+ 4.4    20.99
+ 4.5    21.61
+ 4.6    22.23
+ 4.7    22.86
+ 4.8    23.50
+ 4.9    24.14
+ 5.0    24.78
+
+
+>>> Closing the grid parameter file (GPF)... <<<
+
+________________________________________________________________________________
+
+
+
+No Floating Grid was requested.
+
+
+Calculating Pairwise Interaction Energies
+=========================================
+
+
+              418256.0           204.2 
+    E    =  -----------  -  -----------
+     C, A         12               6
+                r               r 
+
+Calculating energies for C-A interactions.
+
+              418256.0           204.2 
+    E    =  -----------  -  -----------
+     C, C         12               6
+                r               r 
+
+Calculating energies for C-C interactions.
+
+                4837.8            13.3 
+    E    =  -----------  -  -----------
+     C, HD         12               6
+                r               r 
+
+Calculating energies for C-HD interactions.
+
+              199118.6           143.2 
+    E    =  -----------  -  -----------
+     C, N         12               6
+                r               r 
+
+Calculating energies for C-N interactions.
+
+              136402.3           125.3 
+    E    =  -----------  -  -----------
+     C, OA         12               6
+                r               r 
+
+Calculating energies for C-OA interactions.
+
+              482960.4           235.8 
+    E    =  -----------  -  -----------
+     C, SA         12               6
+                r               r 
+
+Calculating energies for C-SA interactions.
+
+               36001.6           100.8 
+    E    =  -----------  -  -----------
+     C, Ca         12               6
+                r               r 
+
+Calculating energies for C-Ca interactions.
+
+
+Finding the lowest pairwise interaction energy within 0.5 Angstrom ("smoothing").
+
+  r     A        C        HD        N        OA        SA        Ca    
+ ___ ________ ________ ________ ________ ________ ________ ________
+ 0.0    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.1    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.2    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.3    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.4    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.5    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.6    1e+05    1e+05 33975.82    1e+05    1e+05    1e+05    1e+05
+ 0.7    1e+05    1e+05  8934.84    1e+05    1e+05    1e+05 66488.08
+ 0.8    1e+05    1e+05  2683.96    1e+05 75860.38    1e+05 19971.83
+ 0.9 78086.74 78086.74   898.48 37154.78 25440.38 90166.80  6685.39
+ 1.0 28688.80 28688.80   328.97 13645.79  9340.64 33126.97  2447.59
+ 1.1 11380.24 11380.24   129.83  5410.18  3701.64 13140.77   965.82
+ 1.2  4820.04  4820.04    54.58  2289.72  1565.60  5565.70   405.94
+ 1.3  2160.29  2160.29    24.20  1025.13   700.28  2494.48   179.95
+ 1.4  1017.03  1017.03    11.22   481.90   328.77  1174.37    83.42
+ 1.5   499.86   499.86     5.40   236.37   160.97   577.19    40.13
+ 1.6   255.15   255.15     2.68   120.32    81.75   294.62    19.89
+ 1.7   134.65   134.65     1.36    63.27    42.84   155.48    10.08
+ 1.8    73.18    73.18     0.70    34.22    23.07    84.50     5.18
+ 1.9    40.81    40.81     0.36    18.96    12.71    47.12     2.67
+ 2.0    23.27    23.27     0.19    10.72     7.14    26.87     1.36
+ 2.1    13.53    13.53     0.09     6.17     4.06    15.63     0.67
+ 2.2     8.00     8.00     0.04     3.59     2.34     9.24     0.30
+ 2.3     4.79     4.79     0.02     2.11     1.35     5.53     0.11
+ 2.4     2.90     2.90     0.00     1.25     0.78     3.35     0.01
+ 2.5     1.76     1.76    -0.00     0.73     0.44     2.04    -0.04
+ 2.6     1.08     1.08    -0.01     0.43     0.24     1.24    -0.06
+ 2.7     0.65     0.65    -0.01     0.24     0.12     0.75    -0.07
+ 2.8     0.39     0.39    -0.01     0.13     0.05     0.45    -0.07
+ 2.9     0.23     0.23    -0.01     0.06     0.01     0.26    -0.07
+ 3.0     0.13     0.13    -0.01     0.02    -0.01     0.15    -0.07
+ 3.1     0.06     0.06    -0.01    -0.00    -0.02     0.07    -0.07
+ 3.2     0.03     0.03    -0.01    -0.01    -0.03     0.03    -0.07
+ 3.3     0.00     0.00    -0.01    -0.02    -0.03     0.00    -0.07
+ 3.4    -0.01    -0.01    -0.01    -0.02    -0.03    -0.01    -0.07
+ 3.5    -0.02    -0.02    -0.01    -0.03    -0.03    -0.02    -0.06
+ 3.6    -0.02    -0.02    -0.01    -0.03    -0.03    -0.03    -0.05
+ 3.7    -0.02    -0.02    -0.01    -0.03    -0.03    -0.03    -0.05
+ 3.8    -0.02    -0.02    -0.01    -0.03    -0.03    -0.03    -0.04
+ 3.9    -0.02    -0.02    -0.00    -0.03    -0.03    -0.03    -0.04
+ 4.0    -0.02    -0.02    -0.00    -0.03    -0.03    -0.03    -0.03
+ 4.1    -0.02    -0.02    -0.00    -0.03    -0.03    -0.03    -0.03
+ 4.2    -0.02    -0.02    -0.00    -0.02    -0.02    -0.03    -0.02
+ 4.3    -0.02    -0.02    -0.00    -0.02    -0.02    -0.03    -0.02
+ 4.4    -0.02    -0.02    -0.00    -0.02    -0.02    -0.03    -0.02
+ 4.5    -0.02    -0.02    -0.00    -0.02    -0.02    -0.03    -0.02
+ 4.6    -0.02    -0.02    -0.00    -0.02    -0.02    -0.02    -0.01
+ 4.7    -0.02    -0.02    -0.00    -0.02    -0.01    -0.02    -0.01
+ 4.8    -0.02    -0.02    -0.00    -0.01    -0.01    -0.02    -0.01
+ 4.9    -0.02    -0.02    -0.00    -0.01    -0.01    -0.02    -0.01
+ 5.0    -0.01    -0.01    -0.00    -0.01    -0.01    -0.02    -0.01
+
+
+
+EnergyTable:
+Finding the lowest pairwise interaction energy within 0.5 Angstrom ("smoothing").
+
+  r     A        C        HD        N        OA        SA        Ca    
+ ___ ________ ________ ________ ________ ________ ________ ________
+ 0.0    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.1    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.2    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.3    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.4    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.5    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.6    1e+05    1e+05 33975.82    1e+05    1e+05    1e+05    1e+05
+ 0.7    1e+05    1e+05  8934.84    1e+05    1e+05    1e+05 66488.08
+ 0.8    1e+05    1e+05  2683.96    1e+05 75860.38    1e+05 19971.83
+ 0.9 78086.74 78086.74   898.48 37154.78 25440.38 90166.80  6685.39
+ 1.0 28688.80 28688.80   328.97 13645.79  9340.64 33126.97  2447.59
+ 1.1 11380.24 11380.24   129.83  5410.18  3701.64 13140.77   965.82
+ 1.2  4820.04  4820.04    54.58  2289.72  1565.60  5565.70   405.94
+ 1.3  2160.29  2160.29    24.20  1025.13   700.28  2494.48   179.95
+ 1.4  1017.03  1017.03    11.22   481.90   328.77  1174.37    83.42
+ 1.5   499.86   499.86     5.40   236.37   160.97   577.19    40.13
+ 1.6   255.15   255.15     2.68   120.32    81.75   294.62    19.89
+ 1.7   134.65   134.65     1.36    63.27    42.84   155.48    10.08
+ 1.8    73.18    73.18     0.70    34.22    23.07    84.50     5.18
+ 1.9    40.81    40.81     0.36    18.96    12.71    47.12     2.67
+ 2.0    23.27    23.27     0.19    10.72     7.14    26.87     1.36
+ 2.1    13.53    13.53     0.09     6.17     4.06    15.63     0.67
+ 2.2     8.00     8.00     0.04     3.59     2.34     9.24     0.30
+ 2.3     4.79     4.79     0.02     2.11     1.35     5.53     0.11
+ 2.4     2.90     2.90     0.00     1.25     0.78     3.35     0.01
+ 2.5     1.76     1.76    -0.00     0.73     0.44     2.04    -0.04
+ 2.6     1.08     1.08    -0.01     0.43     0.24     1.24    -0.06
+ 2.7     0.65     0.65    -0.01     0.24     0.12     0.75    -0.07
+ 2.8     0.39     0.39    -0.01     0.13     0.05     0.45    -0.07
+ 2.9     0.23     0.23    -0.01     0.06     0.01     0.26    -0.07
+ 3.0     0.13     0.13    -0.01     0.02    -0.01     0.15    -0.07
+ 3.1     0.06     0.06    -0.01    -0.00    -0.02     0.07    -0.07
+ 3.2     0.03     0.03    -0.01    -0.01    -0.03     0.03    -0.07
+ 3.3     0.00     0.00    -0.01    -0.02    -0.03     0.00    -0.07
+ 3.4    -0.01    -0.01    -0.01    -0.02    -0.03    -0.01    -0.07
+ 3.5    -0.02    -0.02    -0.01    -0.03    -0.03    -0.02    -0.06
+ 3.6    -0.02    -0.02    -0.01    -0.03    -0.03    -0.03    -0.05
+ 3.7    -0.02    -0.02    -0.01    -0.03    -0.03    -0.03    -0.05
+ 3.8    -0.02    -0.02    -0.01    -0.03    -0.03    -0.03    -0.04
+ 3.9    -0.02    -0.02    -0.00    -0.03    -0.03    -0.03    -0.04
+ 4.0    -0.02    -0.02    -0.00    -0.03    -0.03    -0.03    -0.03
+ 4.1    -0.02    -0.02    -0.00    -0.03    -0.03    -0.03    -0.03
+ 4.2    -0.02    -0.02    -0.00    -0.02    -0.02    -0.03    -0.02
+ 4.3    -0.02    -0.02    -0.00    -0.02    -0.02    -0.03    -0.02
+ 4.4    -0.02    -0.02    -0.00    -0.02    -0.02    -0.03    -0.02
+ 4.5    -0.02    -0.02    -0.00    -0.02    -0.02    -0.03    -0.02
+ 4.6    -0.02    -0.02    -0.00    -0.02    -0.02    -0.02    -0.01
+ 4.7    -0.02    -0.02    -0.00    -0.02    -0.01    -0.02    -0.01
+ 4.8    -0.02    -0.02    -0.00    -0.01    -0.01    -0.02    -0.01
+ 4.9    -0.02    -0.02    -0.00    -0.01    -0.01    -0.02    -0.01
+ 5.0    -0.01    -0.01    -0.00    -0.01    -0.01    -0.02    -0.01
+
+
+                4837.8            13.3 
+    E    =  -----------  -  -----------
+     HD, A         12               6
+                r               r 
+
+Calculating energies for HD-A interactions.
+
+                4837.8            13.3 
+    E    =  -----------  -  -----------
+     HD, C         12               6
+                r               r 
+
+Calculating energies for HD-C interactions.
+
+                  13.6             0.4 
+    E    =  -----------  -  -----------
+     HD, HD         12               6
+                r               r 
+
+Calculating energies for HD-HD interactions.
+
+                1758.7             8.1 
+    E    =  -----------  -  -----------
+     HD, N         12               6
+                r               r 
+
+Calculating energies for HD-N interactions.
+
+                6689.7          2223.7 
+    E    =  -----------  -  -----------
+     HD, OA         12              10
+                r               r 
+
+Calculating energies for HD-OA interactions.
+
+               36031.0          6918.0 
+    E    =  -----------  -  -----------
+     HD, SA         12              10
+                r               r 
+
+Calculating energies for HD-SA interactions.
+
+                  99.3             3.2 
+    E    =  -----------  -  -----------
+     HD, Ca         12               6
+                r               r 
+
+Calculating energies for HD-Ca interactions.
+
+
+Finding the lowest pairwise interaction energy within 0.5 Angstrom ("smoothing").
+
+  r     A        C        HD        N        OA        SA        Ca    
+ ___ ________ ________ ________ ________ ________ ________ ________
+ 0.0    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.1    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.2    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.3    1e+05    1e+05 17753.86    1e+05    1e+05    1e+05    1e+05
+ 0.4    1e+05    1e+05  2388.01    1e+05    1e+05    1e+05 17416.35
+ 0.5    1e+05    1e+05   427.43 55476.06    1e+05    1e+05  3117.04
+ 0.6 33975.82 33975.82    94.59 12342.78 35735.60    1e+05   689.67
+ 0.7  8934.84  8934.84    24.62  3243.67  8666.11 55125.38   179.43
+ 0.8  2683.96  2683.96     7.26   973.26  2359.92 15816.39    52.91
+ 0.9   898.48   898.48     2.36   325.20   700.69  5024.44    17.18
+ 1.0   328.97   328.97     0.82   118.73   220.94  1733.22     5.99
+ 1.1   129.83   129.83     0.30    46.65    71.96   639.20     2.18
+ 1.2    54.58    54.58     0.11    19.49    23.32   248.74     0.81
+ 1.3    24.20    24.20     0.04     8.56     7.01   100.94     0.29
+ 1.4    11.22    11.22     0.01     3.92     1.56    42.23     0.09
+ 1.5     5.40     5.40     0.00     1.85    -0.15    17.99     0.01
+ 1.6     2.68     2.68    -0.00     0.89    -0.57     7.69    -0.02
+ 1.7     1.36     1.36    -0.00     0.43    -0.60     3.22    -0.03
+ 1.8     0.70     0.70    -0.00     0.21    -0.60     1.26    -0.03
+ 1.9     0.36     0.36    -0.00     0.10    -0.60     0.42    -0.03
+ 2.0     0.19     0.19    -0.00     0.04    -0.60     0.06    -0.03
+ 2.1     0.09     0.09    -0.00     0.01    -0.60    -0.08    -0.03
+ 2.2     0.04     0.04    -0.00    -0.00    -0.58    -0.12    -0.03
+ 2.3     0.02     0.02    -0.00    -0.01    -0.48    -0.12    -0.03
+ 2.4     0.00     0.00    -0.00    -0.01    -0.37    -0.12    -0.02
+ 2.5    -0.00    -0.00    -0.00    -0.01    -0.27    -0.12    -0.02
+ 2.6    -0.01    -0.01    -0.00    -0.01    -0.20    -0.12    -0.02
+ 2.7    -0.01    -0.01    -0.00    -0.01    -0.14    -0.12    -0.01
+ 2.8    -0.01    -0.01    -0.00    -0.01    -0.10    -0.12    -0.01
+ 2.9    -0.01    -0.01    -0.00    -0.01    -0.07    -0.10    -0.01
+ 3.0    -0.01    -0.01    -0.00    -0.01    -0.05    -0.09    -0.01
+ 3.1    -0.01    -0.01    -0.00    -0.01    -0.04    -0.07    -0.01
+ 3.2    -0.01    -0.01    -0.00    -0.01    -0.03    -0.06    -0.00
+ 3.3    -0.01    -0.01    -0.00    -0.01    -0.02    -0.04    -0.00
+ 3.4    -0.01    -0.01    -0.00    -0.01    -0.02    -0.03    -0.00
+ 3.5    -0.01    -0.01    -0.00    -0.01    -0.01    -0.03    -0.00
+ 3.6    -0.01    -0.01    -0.00    -0.00    -0.01    -0.02    -0.00
+ 3.7    -0.01    -0.01    -0.00    -0.00    -0.01    -0.02    -0.00
+ 3.8    -0.01    -0.01    -0.00    -0.00    -0.01    -0.01    -0.00
+ 3.9    -0.00    -0.00    -0.00    -0.00    -0.00    -0.01    -0.00
+ 4.0    -0.00    -0.00    -0.00    -0.00    -0.00    -0.01    -0.00
+ 4.1    -0.00    -0.00    -0.00    -0.00    -0.00    -0.01    -0.00
+ 4.2    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.3    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.4    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.5    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.6    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.7    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.8    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.9    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 5.0    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+
+
+
+EnergyTable:
+Finding the lowest pairwise interaction energy within 0.5 Angstrom ("smoothing").
+
+  r     A        C        HD        N        OA        SA        Ca    
+ ___ ________ ________ ________ ________ ________ ________ ________
+ 0.0    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.1    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.2    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.3    1e+05    1e+05 17753.86    1e+05    1e+05    1e+05    1e+05
+ 0.4    1e+05    1e+05  2388.01    1e+05    1e+05    1e+05 17416.35
+ 0.5    1e+05    1e+05   427.43 55476.06    1e+05    1e+05  3117.04
+ 0.6 33975.82 33975.82    94.59 12342.78 35735.60    1e+05   689.67
+ 0.7  8934.84  8934.84    24.62  3243.67  8666.11 55125.38   179.43
+ 0.8  2683.96  2683.96     7.26   973.26  2359.92 15816.39    52.91
+ 0.9   898.48   898.48     2.36   325.20   700.69  5024.44    17.18
+ 1.0   328.97   328.97     0.82   118.73   220.94  1733.22     5.99
+ 1.1   129.83   129.83     0.30    46.65    71.96   639.20     2.18
+ 1.2    54.58    54.58     0.11    19.49    23.32   248.74     0.81
+ 1.3    24.20    24.20     0.04     8.56     7.01   100.94     0.29
+ 1.4    11.22    11.22     0.01     3.92     1.56    42.23     0.09
+ 1.5     5.40     5.40     0.00     1.85    -0.15    17.99     0.01
+ 1.6     2.68     2.68    -0.00     0.89    -0.57     7.69    -0.02
+ 1.7     1.36     1.36    -0.00     0.43    -0.60     3.22    -0.03
+ 1.8     0.70     0.70    -0.00     0.21    -0.60     1.26    -0.03
+ 1.9     0.36     0.36    -0.00     0.10    -0.60     0.42    -0.03
+ 2.0     0.19     0.19    -0.00     0.04    -0.60     0.06    -0.03
+ 2.1     0.09     0.09    -0.00     0.01    -0.60    -0.08    -0.03
+ 2.2     0.04     0.04    -0.00    -0.00    -0.58    -0.12    -0.03
+ 2.3     0.02     0.02    -0.00    -0.01    -0.48    -0.12    -0.03
+ 2.4     0.00     0.00    -0.00    -0.01    -0.37    -0.12    -0.02
+ 2.5    -0.00    -0.00    -0.00    -0.01    -0.27    -0.12    -0.02
+ 2.6    -0.01    -0.01    -0.00    -0.01    -0.20    -0.12    -0.02
+ 2.7    -0.01    -0.01    -0.00    -0.01    -0.14    -0.12    -0.01
+ 2.8    -0.01    -0.01    -0.00    -0.01    -0.10    -0.12    -0.01
+ 2.9    -0.01    -0.01    -0.00    -0.01    -0.07    -0.10    -0.01
+ 3.0    -0.01    -0.01    -0.00    -0.01    -0.05    -0.09    -0.01
+ 3.1    -0.01    -0.01    -0.00    -0.01    -0.04    -0.07    -0.01
+ 3.2    -0.01    -0.01    -0.00    -0.01    -0.03    -0.06    -0.00
+ 3.3    -0.01    -0.01    -0.00    -0.01    -0.02    -0.04    -0.00
+ 3.4    -0.01    -0.01    -0.00    -0.01    -0.02    -0.03    -0.00
+ 3.5    -0.01    -0.01    -0.00    -0.01    -0.01    -0.03    -0.00
+ 3.6    -0.01    -0.01    -0.00    -0.00    -0.01    -0.02    -0.00
+ 3.7    -0.01    -0.01    -0.00    -0.00    -0.01    -0.02    -0.00
+ 3.8    -0.01    -0.01    -0.00    -0.00    -0.01    -0.01    -0.00
+ 3.9    -0.00    -0.00    -0.00    -0.00    -0.00    -0.01    -0.00
+ 4.0    -0.00    -0.00    -0.00    -0.00    -0.00    -0.01    -0.00
+ 4.1    -0.00    -0.00    -0.00    -0.00    -0.00    -0.01    -0.00
+ 4.2    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.3    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.4    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.5    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.6    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.7    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.8    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 4.9    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+ 5.0    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00    -0.00
+
+
+              199118.6           143.2 
+    E    =  -----------  -  -----------
+     N, A         12               6
+                r               r 
+
+Calculating energies for N-A interactions.
+
+              199118.6           143.2 
+    E    =  -----------  -  -----------
+     N, C         12               6
+                r               r 
+
+Calculating energies for N-C interactions.
+
+                1758.7             8.1 
+    E    =  -----------  -  -----------
+     N, HD         12               6
+                r               r 
+
+Calculating energies for N-HD interactions.
+
+               89860.2            97.8 
+    E    =  -----------  -  -----------
+     N, N         12               6
+                r               r 
+
+Calculating energies for N-N interactions.
+
+                6689.7          2223.7 
+    E    =  -----------  -  -----------
+     N, OA         12              10
+                r               r 
+
+Calculating energies for N-OA interactions.
+
+               36031.0          6918.0 
+    E    =  -----------  -  -----------
+     N, SA         12              10
+                r               r 
+
+Calculating energies for N-SA interactions.
+
+               13040.3            61.6 
+    E    =  -----------  -  -----------
+     N, Ca         12               6
+                r               r 
+
+Calculating energies for N-Ca interactions.
+
+
+Finding the lowest pairwise interaction energy within 0.5 Angstrom ("smoothing").
+
+  r     A        C        HD        N        OA        SA        Ca    
+ ___ ________ ________ ________ ________ ________ ________ ________
+ 0.0    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.1    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.2    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.3    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.4    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.5    1e+05    1e+05 55476.06    1e+05    1e+05    1e+05    1e+05
+ 0.6    1e+05    1e+05 12342.78    1e+05 35735.60    1e+05 91513.77
+ 0.7    1e+05    1e+05  3243.67    1e+05  8666.11 55125.38 24048.81
+ 0.8    1e+05    1e+05   973.26 49964.58  2359.92 15816.39  7215.35
+ 0.9 37154.78 37154.78   325.20 16753.25   700.69  5024.44  2410.68
+ 1.0 13645.79 13645.79   118.73  6149.52   220.94  1733.22   879.97
+ 1.1  5410.18  5410.18    46.65  2436.09    71.96   639.20   345.68
+ 1.2  2289.72  2289.72    19.49  1029.76    23.32   248.74   144.33
+ 1.3  1025.13  1025.13     8.56   460.24     7.01   100.94    63.37
+ 1.4   481.90   481.90     3.92   215.83     1.56    42.23    28.97
+ 1.5   236.37   236.37     1.85   105.52    -0.15    17.99    13.66
+ 1.6   120.32   120.32     0.89    53.47    -0.57     7.69     6.58
+ 1.7    63.27    63.27     0.43    27.95    -0.60     3.22     3.19
+ 1.8    34.22    34.22     0.21    15.00    -0.60     1.26     1.54
+ 1.9    18.96    18.96     0.10     8.22    -0.60     0.42     0.71
+ 2.0    10.72    10.72     0.04     4.58    -0.60     0.06     0.30
+ 2.1     6.17     6.17     0.01     2.59    -0.60    -0.08     0.09
+ 2.2     3.59     3.59    -0.00     1.47    -0.58    -0.12    -0.01
+ 2.3     2.11     2.11    -0.01     0.83    -0.48    -0.12    -0.05
+ 2.4     1.25     1.25    -0.01     0.47    -0.37    -0.12    -0.07
+ 2.5     0.73     0.73    -0.01     0.25    -0.27    -0.12    -0.07
+ 2.6     0.43     0.43    -0.01     0.13    -0.20    -0.12    -0.07
+ 2.7     0.24     0.24    -0.01     0.06    -0.14    -0.12    -0.07
+ 2.8     0.13     0.13    -0.01     0.02    -0.10    -0.12    -0.07
+ 2.9     0.06     0.06    -0.01    -0.01    -0.07    -0.10    -0.07
+ 3.0     0.02     0.02    -0.01    -0.02    -0.05    -0.09    -0.07
+ 3.1    -0.00    -0.00    -0.01    -0.02    -0.04    -0.07    -0.07
+ 3.2    -0.01    -0.01    -0.01    -0.03    -0.03    -0.06    -0.06
+ 3.3    -0.02    -0.02    -0.01    -0.03    -0.02    -0.04    -0.06
+ 3.4    -0.02    -0.02    -0.01    -0.03    -0.02    -0.03    -0.05
+ 3.5    -0.03    -0.03    -0.01    -0.03    -0.01    -0.03    -0.04
+ 3.6    -0.03    -0.03    -0.00    -0.03    -0.01    -0.02    -0.04
+ 3.7    -0.03    -0.03    -0.00    -0.03    -0.01    -0.02    -0.03
+ 3.8    -0.03    -0.03    -0.00    -0.03    -0.01    -0.01    -0.03
+ 3.9    -0.03    -0.03    -0.00    -0.03    -0.00    -0.01    -0.02
+ 4.0    -0.03    -0.03    -0.00    -0.02    -0.00    -0.01    -0.02
+ 4.1    -0.03    -0.03    -0.00    -0.02    -0.00    -0.01    -0.02
+ 4.2    -0.02    -0.02    -0.00    -0.02    -0.00    -0.00    -0.02
+ 4.3    -0.02    -0.02    -0.00    -0.02    -0.00    -0.00    -0.01
+ 4.4    -0.02    -0.02    -0.00    -0.02    -0.00    -0.00    -0.01
+ 4.5    -0.02    -0.02    -0.00    -0.01    -0.00    -0.00    -0.01
+ 4.6    -0.02    -0.02    -0.00    -0.01    -0.00    -0.00    -0.01
+ 4.7    -0.02    -0.02    -0.00    -0.01    -0.00    -0.00    -0.01
+ 4.8    -0.01    -0.01    -0.00    -0.01    -0.00    -0.00    -0.01
+ 4.9    -0.01    -0.01    -0.00    -0.01    -0.00    -0.00    -0.01
+ 5.0    -0.01    -0.01    -0.00    -0.01    -0.00    -0.00    -0.01
+
+
+
+EnergyTable:
+Finding the lowest pairwise interaction energy within 0.5 Angstrom ("smoothing").
+
+  r     A        C        HD        N        OA        SA        Ca    
+ ___ ________ ________ ________ ________ ________ ________ ________
+ 0.0    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.1    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.2    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.3    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.4    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.5    1e+05    1e+05 55476.06    1e+05    1e+05    1e+05    1e+05
+ 0.6    1e+05    1e+05 12342.78    1e+05 35735.60    1e+05 91513.77
+ 0.7    1e+05    1e+05  3243.67    1e+05  8666.11 55125.38 24048.81
+ 0.8    1e+05    1e+05   973.26 49964.58  2359.92 15816.39  7215.35
+ 0.9 37154.78 37154.78   325.20 16753.25   700.69  5024.44  2410.68
+ 1.0 13645.79 13645.79   118.73  6149.52   220.94  1733.22   879.97
+ 1.1  5410.18  5410.18    46.65  2436.09    71.96   639.20   345.68
+ 1.2  2289.72  2289.72    19.49  1029.76    23.32   248.74   144.33
+ 1.3  1025.13  1025.13     8.56   460.24     7.01   100.94    63.37
+ 1.4   481.90   481.90     3.92   215.83     1.56    42.23    28.97
+ 1.5   236.37   236.37     1.85   105.52    -0.15    17.99    13.66
+ 1.6   120.32   120.32     0.89    53.47    -0.57     7.69     6.58
+ 1.7    63.27    63.27     0.43    27.95    -0.60     3.22     3.19
+ 1.8    34.22    34.22     0.21    15.00    -0.60     1.26     1.54
+ 1.9    18.96    18.96     0.10     8.22    -0.60     0.42     0.71
+ 2.0    10.72    10.72     0.04     4.58    -0.60     0.06     0.30
+ 2.1     6.17     6.17     0.01     2.59    -0.60    -0.08     0.09
+ 2.2     3.59     3.59    -0.00     1.47    -0.58    -0.12    -0.01
+ 2.3     2.11     2.11    -0.01     0.83    -0.48    -0.12    -0.05
+ 2.4     1.25     1.25    -0.01     0.47    -0.37    -0.12    -0.07
+ 2.5     0.73     0.73    -0.01     0.25    -0.27    -0.12    -0.07
+ 2.6     0.43     0.43    -0.01     0.13    -0.20    -0.12    -0.07
+ 2.7     0.24     0.24    -0.01     0.06    -0.14    -0.12    -0.07
+ 2.8     0.13     0.13    -0.01     0.02    -0.10    -0.12    -0.07
+ 2.9     0.06     0.06    -0.01    -0.01    -0.07    -0.10    -0.07
+ 3.0     0.02     0.02    -0.01    -0.02    -0.05    -0.09    -0.07
+ 3.1    -0.00    -0.00    -0.01    -0.02    -0.04    -0.07    -0.07
+ 3.2    -0.01    -0.01    -0.01    -0.03    -0.03    -0.06    -0.06
+ 3.3    -0.02    -0.02    -0.01    -0.03    -0.02    -0.04    -0.06
+ 3.4    -0.02    -0.02    -0.01    -0.03    -0.02    -0.03    -0.05
+ 3.5    -0.03    -0.03    -0.01    -0.03    -0.01    -0.03    -0.04
+ 3.6    -0.03    -0.03    -0.00    -0.03    -0.01    -0.02    -0.04
+ 3.7    -0.03    -0.03    -0.00    -0.03    -0.01    -0.02    -0.03
+ 3.8    -0.03    -0.03    -0.00    -0.03    -0.01    -0.01    -0.03
+ 3.9    -0.03    -0.03    -0.00    -0.03    -0.00    -0.01    -0.02
+ 4.0    -0.03    -0.03    -0.00    -0.02    -0.00    -0.01    -0.02
+ 4.1    -0.03    -0.03    -0.00    -0.02    -0.00    -0.01    -0.02
+ 4.2    -0.02    -0.02    -0.00    -0.02    -0.00    -0.00    -0.02
+ 4.3    -0.02    -0.02    -0.00    -0.02    -0.00    -0.00    -0.01
+ 4.4    -0.02    -0.02    -0.00    -0.02    -0.00    -0.00    -0.01
+ 4.5    -0.02    -0.02    -0.00    -0.01    -0.00    -0.00    -0.01
+ 4.6    -0.02    -0.02    -0.00    -0.01    -0.00    -0.00    -0.01
+ 4.7    -0.02    -0.02    -0.00    -0.01    -0.00    -0.00    -0.01
+ 4.8    -0.01    -0.01    -0.00    -0.01    -0.00    -0.00    -0.01
+ 4.9    -0.01    -0.01    -0.00    -0.01    -0.00    -0.00    -0.01
+ 5.0    -0.01    -0.01    -0.00    -0.01    -0.00    -0.00    -0.01
+
+
+              136402.3           125.3 
+    E    =  -----------  -  -----------
+     OA, A         12               6
+                r               r 
+
+Calculating energies for OA-A interactions.
+
+              136402.3           125.3 
+    E    =  -----------  -  -----------
+     OA, C         12               6
+                r               r 
+
+Calculating energies for OA-C interactions.
+
+                6689.7          2223.7 
+    E    =  -----------  -  -----------
+     OA, HD         12              10
+                r               r 
+
+Calculating energies for OA-HD interactions.
+
+                6689.7          2223.7 
+    E    =  -----------  -  -----------
+     OA, N         12              10
+                r               r 
+
+Calculating energies for OA-N interactions.
+
+               38323.1            71.4 
+    E    =  -----------  -  -----------
+     OA, OA         12               6
+                r               r 
+
+Calculating energies for OA-OA interactions.
+
+              157503.8           144.7 
+    E    =  -----------  -  -----------
+     OA, SA         12               6
+                r               r 
+
+Calculating energies for OA-SA interactions.
+
+                7418.8            49.2 
+    E    =  -----------  -  -----------
+     OA, Ca         12               6
+                r               r 
+
+Calculating energies for OA-Ca interactions.
+
+
+Finding the lowest pairwise interaction energy within 0.5 Angstrom ("smoothing").
+
+  r     A        C        HD        N        OA        SA        Ca    
+ ___ ________ ________ ________ ________ ________ ________ ________
+ 0.0    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.1    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.2    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.3    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.4    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.5    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.6    1e+05    1e+05 35735.60 35735.60    1e+05    1e+05 52025.96
+ 0.7    1e+05    1e+05  8666.11  8666.11 70824.32    1e+05 13662.50
+ 0.8 75860.38 75860.38  2359.92  2359.92 21286.48 87596.02  4094.39
+ 0.9 25440.38 25440.38   700.69   700.69  7132.00 29376.02  1365.38
+ 1.0  9340.64  9340.64   220.94   220.94  2614.83 10785.64   496.93
+ 1.1  3701.64  3701.64    71.96    71.96  1034.02  4274.29   194.33
+ 1.2  1565.60  1565.60    23.32    23.32   435.97  1807.80    80.60
+ 1.3   700.28   700.28     7.01     7.01   194.14   808.61    35.03
+ 1.4   328.77   328.77     1.56     1.56    90.58   379.63    15.78
+ 1.5   160.97   160.97    -0.15    -0.15    43.97   185.87     7.28
+ 1.6    81.75    81.75    -0.57    -0.57    22.06    94.39     3.39
+ 1.7    42.84    42.84    -0.60    -0.60    11.38    49.47     1.56
+ 1.8    23.07    23.07    -0.60    -0.60     6.00    26.64     0.68
+ 1.9    12.71    12.71    -0.60    -0.60     3.21    14.68     0.26
+ 2.0     7.14     7.14    -0.60    -0.60     1.73     8.24     0.06
+ 2.1     4.06     4.06    -0.60    -0.60     0.93     4.69    -0.03
+ 2.2     2.34     2.34    -0.58    -0.58     0.49     2.70    -0.07
+ 2.3     1.35     1.35    -0.48    -0.48     0.25     1.56    -0.08
+ 2.4     0.78     0.78    -0.37    -0.37     0.11     0.90    -0.08
+ 2.5     0.44     0.44    -0.27    -0.27     0.04     0.51    -0.08
+ 2.6     0.24     0.24    -0.20    -0.20     0.00     0.28    -0.08
+ 2.7     0.12     0.12    -0.14    -0.14    -0.02     0.14    -0.08
+ 2.8     0.05     0.05    -0.10    -0.10    -0.03     0.06    -0.08
+ 2.9     0.01     0.01    -0.07    -0.07    -0.03     0.02    -0.08
+ 3.0    -0.01    -0.01    -0.05    -0.05    -0.03    -0.01    -0.07
+ 3.1    -0.02    -0.02    -0.04    -0.04    -0.03    -0.02    -0.07
+ 3.2    -0.03    -0.03    -0.03    -0.03    -0.03    -0.03    -0.06
+ 3.3    -0.03    -0.03    -0.02    -0.02    -0.03    -0.03    -0.05
+ 3.4    -0.03    -0.03    -0.02    -0.02    -0.03    -0.03    -0.04
+ 3.5    -0.03    -0.03    -0.01    -0.01    -0.03    -0.03    -0.04
+ 3.6    -0.03    -0.03    -0.01    -0.01    -0.03    -0.03    -0.03
+ 3.7    -0.03    -0.03    -0.01    -0.01    -0.03    -0.03    -0.03
+ 3.8    -0.03    -0.03    -0.01    -0.01    -0.03    -0.03    -0.02
+ 3.9    -0.03    -0.03    -0.00    -0.00    -0.02    -0.03    -0.02
+ 4.0    -0.03    -0.03    -0.00    -0.00    -0.02    -0.03    -0.02
+ 4.1    -0.03    -0.03    -0.00    -0.00    -0.02    -0.03    -0.01
+ 4.2    -0.02    -0.02    -0.00    -0.00    -0.02    -0.03    -0.01
+ 4.3    -0.02    -0.02    -0.00    -0.00    -0.01    -0.02    -0.01
+ 4.4    -0.02    -0.02    -0.00    -0.00    -0.01    -0.02    -0.01
+ 4.5    -0.02    -0.02    -0.00    -0.00    -0.01    -0.02    -0.01
+ 4.6    -0.02    -0.02    -0.00    -0.00    -0.01    -0.02    -0.01
+ 4.7    -0.01    -0.01    -0.00    -0.00    -0.01    -0.02    -0.01
+ 4.8    -0.01    -0.01    -0.00    -0.00    -0.01    -0.01    -0.01
+ 4.9    -0.01    -0.01    -0.00    -0.00    -0.01    -0.01    -0.00
+ 5.0    -0.01    -0.01    -0.00    -0.00    -0.01    -0.01    -0.00
+
+
+
+EnergyTable:
+Finding the lowest pairwise interaction energy within 0.5 Angstrom ("smoothing").
+
+  r     A        C        HD        N        OA        SA        Ca    
+ ___ ________ ________ ________ ________ ________ ________ ________
+ 0.0    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.1    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.2    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.3    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.4    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.5    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05    1e+05
+ 0.6    1e+05    1e+05 35735.60 35735.60    1e+05    1e+05 52025.96
+ 0.7    1e+05    1e+05  8666.11  8666.11 70824.32    1e+05 13662.50
+ 0.8 75860.38 75860.38  2359.92  2359.92 21286.48 87596.02  4094.39
+ 0.9 25440.38 25440.38   700.69   700.69  7132.00 29376.02  1365.38
+ 1.0  9340.64  9340.64   220.94   220.94  2614.83 10785.64   496.93
+ 1.1  3701.64  3701.64    71.96    71.96  1034.02  4274.29   194.33
+ 1.2  1565.60  1565.60    23.32    23.32   435.97  1807.80    80.60
+ 1.3   700.28   700.28     7.01     7.01   194.14   808.61    35.03
+ 1.4   328.77   328.77     1.56     1.56    90.58   379.63    15.78
+ 1.5   160.97   160.97    -0.15    -0.15    43.97   185.87     7.28
+ 1.6    81.75    81.75    -0.57    -0.57    22.06    94.39     3.39
+ 1.7    42.84    42.84    -0.60    -0.60    11.38    49.47     1.56
+ 1.8    23.07    23.07    -0.60    -0.60     6.00    26.64     0.68
+ 1.9    12.71    12.71    -0.60    -0.60     3.21    14.68     0.26
+ 2.0     7.14     7.14    -0.60    -0.60     1.73     8.24     0.06
+ 2.1     4.06     4.06    -0.60    -0.60     0.93     4.69    -0.03
+ 2.2     2.34     2.34    -0.58    -0.58     0.49     2.70    -0.07
+ 2.3     1.35     1.35    -0.48    -0.48     0.25     1.56    -0.08
+ 2.4     0.78     0.78    -0.37    -0.37     0.11     0.90    -0.08
+ 2.5     0.44     0.44    -0.27    -0.27     0.04     0.51    -0.08
+ 2.6     0.24     0.24    -0.20    -0.20     0.00     0.28    -0.08
+ 2.7     0.12     0.12    -0.14    -0.14    -0.02     0.14    -0.08
+ 2.8     0.05     0.05    -0.10    -0.10    -0.03     0.06    -0.08
+ 2.9     0.01     0.01    -0.07    -0.07    -0.03     0.02    -0.08
+ 3.0    -0.01    -0.01    -0.05    -0.05    -0.03    -0.01    -0.07
+ 3.1    -0.02    -0.02    -0.04    -0.04    -0.03    -0.02    -0.07
+ 3.2    -0.03    -0.03    -0.03    -0.03    -0.03    -0.03    -0.06
+ 3.3    -0.03    -0.03    -0.02    -0.02    -0.03    -0.03    -0.05
+ 3.4    -0.03    -0.03    -0.02    -0.02    -0.03    -0.03    -0.04
+ 3.5    -0.03    -0.03    -0.01    -0.01    -0.03    -0.03    -0.04
+ 3.6    -0.03    -0.03    -0.01    -0.01    -0.03    -0.03    -0.03
+ 3.7    -0.03    -0.03    -0.01    -0.01    -0.03    -0.03    -0.03
+ 3.8    -0.03    -0.03    -0.01    -0.01    -0.03    -0.03    -0.02
+ 3.9    -0.03    -0.03    -0.00    -0.00    -0.02    -0.03    -0.02
+ 4.0    -0.03    -0.03    -0.00    -0.00    -0.02    -0.03    -0.02
+ 4.1    -0.03    -0.03    -0.00    -0.00    -0.02    -0.03    -0.01
+ 4.2    -0.02    -0.02    -0.00    -0.00    -0.02    -0.03    -0.01
+ 4.3    -0.02    -0.02    -0.00    -0.00    -0.01    -0.02    -0.01
+ 4.4    -0.02    -0.02    -0.00    -0.00    -0.01    -0.02    -0.01
+ 4.5    -0.02    -0.02    -0.00    -0.00    -0.01    -0.02    -0.01
+ 4.6    -0.02    -0.02    -0.00    -0.00    -0.01    -0.02    -0.01
+ 4.7    -0.01    -0.01    -0.00    -0.00    -0.01    -0.02    -0.01
+ 4.8    -0.01    -0.01    -0.00    -0.00    -0.01    -0.01    -0.01
+ 4.9    -0.01    -0.01    -0.00    -0.00    -0.01    -0.01    -0.00
+ 5.0    -0.01    -0.01    -0.00    -0.00    -0.01    -0.01    -0.00
+
+Beginning grid calculations.
+
+Calculating 6 grids over 274625 elements, around 1323 receptor atoms.
+
+                    Percent   Estimated Time  Time/this plane
+XY-plane  Z-coord   Done      Remaining       Real, User, System
+            /Ang              /sec            /sec
+________  ________  ________  ______________  __________________________
+
+    -32     14.000     1.5%            8.32s  Real= 0.13,  CPU= 0.13,  System= 0.00
+    -31     14.375     3.1%            8.19s  Real= 0.13,  CPU= 0.13,  System= 0.00
+    -30     14.750     4.6%            8.06s  Real= 0.13,  CPU= 0.13,  System= 0.00
+    -29     15.125     6.2%            7.32s  Real= 0.12,  CPU= 0.12,  System= 0.00
+    -28     15.500     7.7%            7.20s  Real= 0.12,  CPU= 0.13,  System= 0.00
+    -27     15.875     9.2%            7.08s  Real= 0.12,  CPU= 0.12,  System= 0.00
+    -26     16.250    10.8%            7.54s  Real= 0.13,  CPU= 0.12,  System= 0.00
+    -25     16.625    12.3%            6.84s  Real= 0.12,  CPU= 0.12,  System= 0.00
+    -24     17.000    13.8%            6.72s  Real= 0.12,  CPU= 0.12,  System= 0.00
+    -23     17.375    15.4%            7.15s  Real= 0.13,  CPU= 0.13,  System= 0.00
+    -22     17.750    16.9%            6.48s  Real= 0.12,  CPU= 0.13,  System= 0.00
+    -21     18.125    18.5%            6.89s  Real= 0.13,  CPU= 0.11,  System= 0.00
+    -20     18.500    20.0%            6.24s  Real= 0.12,  CPU= 0.13,  System= 0.00
+    -19     18.875    21.5%            6.12s  Real= 0.12,  CPU= 0.11,  System= 0.00
+    -18     19.250    23.1%            6.00s  Real= 0.12,  CPU= 0.12,  System= 0.00
+    -17     19.625    24.6%            5.88s  Real= 0.12,  CPU= 0.12,  System= 0.00
+    -16     20.000    26.2%            6.24s  Real= 0.13,  CPU= 0.13,  System= 0.00
+    -15     20.375    27.7%            5.64s  Real= 0.12,  CPU= 0.12,  System= 0.00
+    -14     20.750    29.2%            5.52s  Real= 0.12,  CPU= 0.12,  System= 0.00
+    -13     21.125    30.8%            5.40s  Real= 0.12,  CPU= 0.12,  System= 0.00
+    -12     21.500    32.3%            4.84s  Real= 0.11,  CPU= 0.11,  System= 0.01
+    -11     21.875    33.8%            5.16s  Real= 0.12,  CPU= 0.12,  System= 0.00
+    -10     22.250    35.4%            5.04s  Real= 0.12,  CPU= 0.12,  System= 0.00
+     -9     22.625    36.9%            4.51s  Real= 0.11,  CPU= 0.11,  System= 0.00
+     -8     23.000    38.5%            4.80s  Real= 0.12,  CPU= 0.12,  System= 0.00
+     -7     23.375    40.0%            4.68s  Real= 0.12,  CPU= 0.12,  System= 0.00
+     -6     23.750    41.5%            4.56s  Real= 0.12,  CPU= 0.11,  System= 0.00
+     -5     24.125    43.1%            4.07s  Real= 0.11,  CPU= 0.11,  System= 0.00
+     -4     24.500    44.6%            3.96s  Real= 0.11,  CPU= 0.12,  System= 0.00
+     -3     24.875    46.2%            4.20s  Real= 0.12,  CPU= 0.11,  System= 0.00
+     -2     25.250    47.7%            3.74s  Real= 0.11,  CPU= 0.11,  System= 0.01
+     -1     25.625    49.2%            3.63s  Real= 0.11,  CPU= 0.11,  System= 0.00
+      0     26.000    50.8%            3.52s  Real= 0.11,  CPU= 0.11,  System= 0.00
+      1     26.375    52.3%            3.41s  Real= 0.11,  CPU= 0.11,  System= 0.00
+      2     26.750    53.8%            3.30s  Real= 0.11,  CPU= 0.11,  System= 0.00
+      3     27.125    55.4%            3.48s  Real= 0.12,  CPU= 0.11,  System= 0.00
+      4     27.500    56.9%            3.08s  Real= 0.11,  CPU= 0.11,  System= 0.00
+      5     27.875    58.5%            2.97s  Real= 0.11,  CPU= 0.10,  System= 0.00
+      6     28.250    60.0%            2.86s  Real= 0.11,  CPU= 0.11,  System= 0.00
+      7     28.625    61.5%            2.50s  Real= 0.10,  CPU= 0.11,  System= 0.00
+      8     29.000    63.1%            2.64s  Real= 0.11,  CPU= 0.10,  System= 0.00
+      9     29.375    64.6%            2.53s  Real= 0.11,  CPU= 0.11,  System= 0.00
+     10     29.750    66.2%            2.20s  Real= 0.10,  CPU= 0.11,  System= 0.00
+     11     30.125    67.7%            2.10s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     12     30.500    69.2%            2.20s  Real= 0.11,  CPU= 0.11,  System= 0.00
+     13     30.875    70.8%            2.09s  Real= 0.11,  CPU= 0.10,  System= 0.01
+     14     31.250    72.3%            1.80s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     15     31.625    73.8%            1.70s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     16     32.000    75.4%            1.76s  Real= 0.11,  CPU= 0.11,  System= 0.00
+     17     32.375    76.9%            1.50s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     18     32.750    78.5%            1.40s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     19     33.125    80.0%            1.30s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     20     33.500    81.5%            1.32s  Real= 0.11,  CPU= 0.10,  System= 0.00
+     21     33.875    83.1%            1.10s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     22     34.250    84.6%            1.00s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     23     34.625    86.2%            0.90s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     24     35.000    87.7%            0.80s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     25     35.375    89.2%            0.63s  Real= 0.09,  CPU= 0.10,  System= 0.00
+     26     35.750    90.8%            0.60s  Real= 0.10,  CPU= 0.09,  System= 0.00
+     27     36.125    92.3%            0.45s  Real= 0.09,  CPU= 0.10,  System= 0.00
+     28     36.500    93.8%            0.40s  Real= 0.10,  CPU= 0.10,  System= 0.00
+     29     36.875    95.4%            0.30s  Real= 0.10,  CPU= 0.09,  System= 0.00
+     30     37.250    96.9%            0.18s  Real= 0.09,  CPU= 0.09,  System= 0.00
+     31     37.625    98.5%            0.09s  Real= 0.09,  CPU= 0.10,  System= 0.00
+     32     38.000   100.0%            0.00s  Real= 0.10,  CPU= 0.09,  System= 0.00
+
+Grid	Atom	Minimum   	Maximum
+Map 	Type	Energy    	Energy 
+		(kcal/mol)	(kcal/mol)
+____	____	_____________	_____________
+ 1	 C	   -0.81	 2.01e+05
+ 2	 HD	   -0.71	 1.07e+05
+ 3	 N	   -1.48	 2.01e+05
+ 4	 OA	   -2.05	 2.00e+05
+ 5	 e	  -39.41	 5.61e+01	Electrostatic Potential
+ 6	 d	    0.00	 1.68e+00	Desolvation Potential
+
+
+ * Note:  Every pairwise-atomic interaction was clamped at 100000.00
+
+
+autogrid4: Successful Completion.
+Real= 7.29s,  CPU= 7.21s,  System= 0.04s

@@ -1,0 +1,79 @@
+          AutoDock 4.2 Release 4.2.6   
+         (C) 1989-2012 The Scripps Research Institute
+        AutoDock comes with ABSOLUTELY NO WARRANTY.
+        AutoDock is free software, and you are welcome
+        to redistribute it under certain conditions;
+        for details type 'autodock4 -C'
+
+                     main.cc  $Revision: 1.213 $
+
+                   Compiled on Mar 22 2020 at 15:34:10
+
+
+This file was created at:			3:33 56" p.m., 11/17/2026
+                   on host:		"asus-F509FB"
+Current Working Directory = "/home/asus/Downloads/asgr1/new"
+
+      ________________________________________________________________
+
+                   SETTING UP DEFAULT PARAMETER LIBRARY
+      ________________________________________________________________
+
+
+Random number generator was seeded with values 10524, 1794918836.
+Docking parameter file (DPF) used for this docking:		lacnac_ca.dpf
+DPF> parameter_file AD4_ca.dat
+
+Using read_parameter_library() to try to open and read "AD4_ca.dat".
+
+DPF> autodock_parameter_version 4.2
+
+	Autodock parameter version 4.2.
+DPF> outlev 1
+
+Output Level = 1  ADT-COMPATIBLE OUTPUT DURING DOCKING.
+DPF> intelec
+
+Electrostatic energies will be calculated for all non-bonds between moving atoms.
+DPF> seed pid time
+
+Random number generator was seeded with values 10524, 1794918836.
+DPF> ligand_types C HD N OA
+
+DPF> fld receptor.ca12.maps.fld
+
+Opening Grid Map Dimensions file:		receptor.ca12.maps.fld
+Grid Point Spacing =				0.375 Angstroms
+
+Even Number of User-specified Grid Points =	44 x-points
+						44 y-points
+						44 z-points
+
+Coordinates of Central Grid Point of Maps =	(1.840, 10.010, 38.000)
+Macromolecule file used to create Grid Maps =	receptor.ca12.pdbqt
+Grid Parameter file used to create Grid Maps =	asgr1_ca.gpf
+Minimum coordinates in grid = (-6.410, 1.760, 29.750)
+Maximum coordinates in grid = (10.090, 18.260, 46.250)
+
+DPF> map receptor.ca12.C.map
+
+DPF> map receptor.ca12.HD.map
+
+DPF> map receptor.ca12.N.map
+
+DPF> map receptor.ca12.OA.map
+
+DPF> elecmap receptor.ca12.e.map
+
+DPF> desolvmap receptor.ca12.d.map
+
+DPF> move lacnac.pdbqt
+
+1,4-interactions will be _ignored_ in the non-bonded internal energy calculation.
+
+Real= 0.26,  CPU= 0.25,  System= 0.01
+autodock4: I'm sorry; I can't find or open "lacnac.pdbqt"
+autodock4: FATAL ERROR: autodock4: I'm sorry; I can't find or open "lacnac.pdbqt"
+
+autodock4: Unsuccessful Completion.
+
