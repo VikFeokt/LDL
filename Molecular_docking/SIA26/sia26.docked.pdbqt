@@ -1,0 +1,980 @@
+MODEL 1
+REMARK VINA RESULT:      -6.9      0.000      0.000
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+ROOT
+HETATM    1  C2  SIA E   2      -0.471  11.377  34.978  1.00 88.76     0.258 C 
+HETATM    2  C3  SIA E   2      -0.835  12.651  34.244  1.00 76.60     0.114 C 
+HETATM    3  C4  SIA E   2      -1.785  12.309  33.108  1.00 79.16     0.149 C 
+HETATM    4  C5  SIA E   2      -3.023  11.597  33.641  1.00 72.37     0.145 C 
+HETATM    5  C6  SIA E   2      -2.601  10.367  34.443  1.00 78.22     0.182 C 
+HETATM    6  O6  SIA E   2      -1.673  10.763  35.477  1.00 84.23    -0.336 OA
+ENDROOT
+BRANCH   1   7
+HETATM    7  O6  GAL E   1       0.272  11.659  36.124  1.00102.23    -0.344 OA
+BRANCH   7   8
+HETATM    8  C6  GAL E   1       0.073  12.394  37.357  1.00123.23     0.207 C 
+BRANCH   8   9
+HETATM    9  C5  GAL E   1       1.016  11.467  38.093  1.00136.18     0.180 C 
+HETATM   10  C4  GAL E   1       2.452  12.019  38.293  1.00125.44     0.180 C 
+HETATM   11  C3  GAL E   1       3.434  10.924  38.749  1.00127.24     0.183 C 
+HETATM   12  C2  GAL E   1       3.202   9.559  38.067  1.00128.08     0.204 C 
+HETATM   13  C1  GAL E   1       1.736   9.202  38.075  1.00131.72     0.288 C 
+HETATM   14  O5  GAL E   1       1.040  10.221  37.363  1.00140.82    -0.349 OA
+BRANCH  10  15
+HETATM   15  O4  GAL E   1       2.915  12.725  37.132  1.00108.98    -0.390 OA
+ATOM     16  H4  GAL E   1       2.257  12.774  36.449  1.00  0.00     0.210 HD
+ENDBRANCH  10  15
+BRANCH  11  17
+HETATM   17  O3  GAL E   1       4.783  11.356  38.565  1.00126.98    -0.390 OA
+ATOM     18  H3  GAL E   1       5.151  11.663  39.385  1.00  0.00     0.210 HD
+ENDBRANCH  11  17
+BRANCH  12  19
+HETATM   19  O2  GAL E   1       3.942   8.495  38.665  1.00127.82    -0.388 OA
+ATOM     20  H2  GAL E   1       4.075   7.810  38.021  1.00  0.00     0.210 HD
+ENDBRANCH  12  19
+BRANCH  13  21
+HETATM   21  O1  GAL E   1       1.509   7.934  37.553  1.00133.59    -0.369 OA
+ATOM     22  H1  GAL E   1       0.610   7.825  37.268  1.00  0.00     0.212 HD
+ENDBRANCH  13  21
+ENDBRANCH   8   9
+ENDBRANCH   7   8
+ENDBRANCH   1   7
+BRANCH   1  23
+HETATM   23  C1  SIA E   2       0.367  10.423  34.093  1.00 90.73     0.239 C 
+HETATM   24  O1A SIA E   2       1.379  10.831  33.582  1.00 77.08    -0.644 OA
+HETATM   25  O1B SIA E   2       0.031   9.275  33.915  1.00 96.10    -0.644 OA
+ENDBRANCH   1  23
+BRANCH   3  26
+HETATM   26  O4  SIA E   2      -2.142  13.454  32.337  1.00 87.77    -0.393 OA
+ATOM     27  H4  SIA E   2      -2.978  13.347  31.898  1.00  0.00     0.210 HD
+ENDBRANCH   3  26
+BRANCH   5  28
+HETATM   28  C7  SIA E   2      -3.760   9.622  35.090  1.00 82.56     0.180 C 
+BRANCH  28  29
+HETATM   29  O7  SIA E   2      -4.780  10.523  35.532  1.00 76.24    -0.390 OA
+ATOM     30  H7  SIA E   2      -5.041  11.118  34.840  1.00  0.00     0.210 HD
+ENDBRANCH  28  29
+BRANCH  28  31
+HETATM   31  C8  SIA E   2      -3.219   8.792  36.258  1.00 89.03     0.173 C 
+BRANCH  31  32
+HETATM   32  O8  SIA E   2      -2.087   8.050  35.797  1.00 84.68    -0.391 OA
+ATOM     33  H8  SIA E   2      -2.374   7.465  35.106  1.00  0.00     0.210 HD
+ENDBRANCH  31  32
+BRANCH  31  34
+HETATM   34  C9  SIA E   2      -4.238   7.855  36.876  1.00 90.65     0.198 C 
+BRANCH  34  35
+HETATM   35  O9  SIA E   2      -3.639   6.620  37.274  1.00 94.89    -0.398 OA
+ATOM     36  H9  SIA E   2      -3.442   6.072  36.523  1.00  0.00     0.209 HD
+ENDBRANCH  34  35
+ENDBRANCH  31  34
+ENDBRANCH  28  31
+ENDBRANCH   5  28
+BRANCH   4  37
+HETATM   37  N5  SIA E   2      -3.850  11.149  32.530  1.00 70.70    -0.352 N 
+HETATM   38  C10 SIA E   2      -4.927  11.801  32.093  1.00 74.58     0.214 C 
+HETATM   39  O10 SIA E   2      -5.240  12.907  32.530  1.00 75.07    -0.274 OA
+HETATM   40  C11 SIA E   2      -5.724  11.102  31.030  1.00 66.18     0.117 C 
+ATOM     41  H5  SIA E   2      -3.590  10.284  32.058  1.00  0.00     0.163 HD
+ENDBRANCH   4  37
+TORSDOF 16
+ENDMDL
+MODEL 2
+REMARK VINA RESULT:      -6.9      1.971      2.951
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+ROOT
+HETATM    1  C2  SIA E   2      -1.487  10.359  35.667  1.00 88.76     0.258 C 
+HETATM    2  C3  SIA E   2      -2.731  11.080  35.188  1.00 76.60     0.114 C 
+HETATM    3  C4  SIA E   2      -3.777  10.048  34.800  1.00 79.16     0.149 C 
+HETATM    4  C5  SIA E   2      -4.083   9.127  35.977  1.00 72.37     0.145 C 
+HETATM    5  C6  SIA E   2      -2.787   8.489  36.477  1.00 78.22     0.182 C 
+HETATM    6  O6  SIA E   2      -1.830   9.527  36.789  1.00 84.23    -0.336 OA
+ENDROOT
+BRANCH   1   7
+HETATM    7  O6  GAL E   1      -0.558  11.263  36.182  1.00102.23    -0.344 OA
+BRANCH   7   8
+HETATM    8  C6  GAL E   1       0.766  11.732  35.827  1.00123.23     0.207 C 
+BRANCH   8   9
+HETATM    9  C5  GAL E   1       1.359  11.067  37.050  1.00136.18     0.180 C 
+HETATM   10  C4  GAL E   1       2.435  11.902  37.792  1.00125.44     0.180 C 
+HETATM   11  C3  GAL E   1       3.218  11.058  38.814  1.00127.24     0.183 C 
+HETATM   12  C2  GAL E   1       3.528   9.625  38.330  1.00128.08     0.204 C 
+HETATM   13  C1  GAL E   1       2.300   8.991  37.725  1.00131.72     0.288 C 
+HETATM   14  O5  GAL E   1       1.897   9.797  36.621  1.00140.82    -0.349 OA
+BRANCH  10  15
+HETATM   15  O4  GAL E   1       3.296  12.593  36.875  1.00108.98    -0.390 OA
+ATOM     16  H4  GAL E   1       3.498  13.477  37.160  1.00  0.00     0.210 HD
+ENDBRANCH  10  15
+BRANCH  11  17
+HETATM   17  O3  GAL E   1       4.419  11.729  39.200  1.00126.98    -0.390 OA
+ATOM     18  H3  GAL E   1       4.729  12.289  38.499  1.00  0.00     0.210 HD
+ENDBRANCH  11  17
+BRANCH  12  19
+HETATM   19  O2  GAL E   1       4.029   8.776  39.361  1.00127.82    -0.388 OA
+ATOM     20  H2  GAL E   1       3.442   8.814  40.107  1.00  0.00     0.210 HD
+ENDBRANCH  12  19
+BRANCH  13  21
+HETATM   21  O1  GAL E   1       2.523   7.667  37.367  1.00133.59    -0.369 OA
+ATOM     22  H1  GAL E   1       1.719   7.163  37.357  1.00  0.00     0.212 HD
+ENDBRANCH  13  21
+ENDBRANCH   8   9
+ENDBRANCH   7   8
+ENDBRANCH   1   7
+BRANCH   1  23
+HETATM   23  C1  SIA E   2      -0.802   9.575  34.524  1.00 90.73     0.239 C 
+HETATM   24  O1A SIA E   2      -0.676  10.095  33.445  1.00 77.08    -0.644 OA
+HETATM   25  O1B SIA E   2      -0.380   8.454  34.697  1.00 96.10    -0.644 OA
+ENDBRANCH   1  23
+BRANCH   3  26
+HETATM   26  O4  SIA E   2      -4.968  10.647  34.295  1.00 87.77    -0.393 OA
+ATOM     27  H4  SIA E   2      -5.074  11.544  34.589  1.00  0.00     0.210 HD
+ENDBRANCH   3  26
+BRANCH   5  28
+HETATM   28  C7  SIA E   2      -2.965   7.608  37.704  1.00 82.56     0.180 C 
+BRANCH  28  29
+HETATM   29  O7  SIA E   2      -4.217   7.857  38.352  1.00 76.24    -0.390 OA
+ATOM     30  H7  SIA E   2      -4.408   8.787  38.390  1.00  0.00     0.210 HD
+ENDBRANCH  28  29
+BRANCH  28  31
+HETATM   31  C8  SIA E   2      -1.795   7.856  38.661  1.00 89.03     0.173 C 
+BRANCH  31  32
+HETATM   32  O8  SIA E   2      -1.158   6.604  38.927  1.00 84.68    -0.391 OA
+ATOM     33  H8  SIA E   2      -1.807   5.916  38.850  1.00  0.00     0.210 HD
+ENDBRANCH  31  32
+BRANCH  31  34
+HETATM   34  C9  SIA E   2      -2.190   8.525  39.963  1.00 90.65     0.198 C 
+BRANCH  34  35
+HETATM   35  O9  SIA E   2      -2.724   7.582  40.894  1.00 94.89    -0.398 OA
+ATOM     36  H9  SIA E   2      -2.145   7.462  41.638  1.00  0.00     0.209 HD
+ENDBRANCH  34  35
+ENDBRANCH  31  34
+ENDBRANCH  28  31
+ENDBRANCH   5  28
+BRANCH   4  37
+HETATM   37  N5  SIA E   2      -4.974   8.060  35.548  1.00 70.70    -0.352 N 
+HETATM   38  C10 SIA E   2      -6.296   8.084  35.710  1.00 74.58     0.214 C 
+HETATM   39  O10 SIA E   2      -6.882   9.076  36.137  1.00 75.07    -0.274 OA
+HETATM   40  C11 SIA E   2      -7.021   6.825  35.328  1.00 66.18     0.117 C 
+ATOM     41  H5  SIA E   2      -4.561   7.243  35.096  1.00  0.00     0.163 HD
+ENDBRANCH   4  37
+TORSDOF 16
+ENDMDL
+MODEL 3
+REMARK VINA RESULT:      -6.7      1.629      2.354
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+ROOT
+HETATM    1  C2  SIA E   2      -1.493  10.736  34.957  1.00 88.76     0.258 C 
+HETATM    2  C3  SIA E   2      -1.192  11.775  33.897  1.00 76.60     0.114 C 
+HETATM    3  C4  SIA E   2      -2.094  11.528  32.698  1.00 79.16     0.149 C 
+HETATM    4  C5  SIA E   2      -3.560  11.563  33.116  1.00 72.37     0.145 C 
+HETATM    5  C6  SIA E   2      -3.795  10.559  34.244  1.00 78.22     0.182 C 
+HETATM    6  O6  SIA E   2      -2.879  10.832  35.328  1.00 84.23    -0.336 OA
+ENDROOT
+BRANCH   1   7
+HETATM    7  O6  GAL E   1      -0.802  11.016  36.136  1.00102.23    -0.344 OA
+BRANCH   7   8
+HETATM    8  C6  GAL E   1      -1.032  10.855  37.558  1.00123.23     0.207 C 
+BRANCH   8   9
+HETATM    9  C5  GAL E   1       0.455  10.746  37.813  1.00136.18     0.180 C 
+HETATM   10  C4  GAL E   1       1.137   9.500  37.189  1.00125.44     0.180 C 
+HETATM   11  C3  GAL E   1       2.556   9.278  37.745  1.00127.24     0.183 C 
+HETATM   12  C2  GAL E   1       2.684   9.574  39.255  1.00128.08     0.204 C 
+HETATM   13  C1  GAL E   1       2.017  10.882  39.599  1.00131.72     0.288 C 
+HETATM   14  O5  GAL E   1       0.642  10.772  39.245  1.00140.82    -0.349 OA
+BRANCH  10  15
+HETATM   15  O4  GAL E   1       0.312   8.332  37.303  1.00108.98    -0.390 OA
+ATOM     16  H4  GAL E   1       0.346   7.784  36.527  1.00  0.00     0.210 HD
+ENDBRANCH  10  15
+BRANCH  11  17
+HETATM   17  O3  GAL E   1       3.005   7.954  37.452  1.00126.98    -0.390 OA
+ATOM     18  H3  GAL E   1       2.285   7.337  37.506  1.00  0.00     0.210 HD
+ENDBRANCH  11  17
+BRANCH  12  19
+HETATM   19  O2  GAL E   1       4.036   9.606  39.712  1.00127.82    -0.388 OA
+ATOM     20  H2  GAL E   1       4.586   9.962  39.025  1.00  0.00     0.210 HD
+ENDBRANCH  12  19
+BRANCH  13  21
+HETATM   21  O1  GAL E   1       2.200  11.221  40.935  1.00133.59    -0.369 OA
+ATOM     22  H1  GAL E   1       2.981  11.746  41.063  1.00  0.00     0.212 HD
+ENDBRANCH  13  21
+ENDBRANCH   8   9
+ENDBRANCH   7   8
+ENDBRANCH   1   7
+BRANCH   1  23
+HETATM   23  C1  SIA E   2      -1.090   9.314  34.500  1.00 90.73     0.239 C 
+HETATM   24  O1A SIA E   2      -0.151   9.177  33.758  1.00 77.08    -0.644 OA
+HETATM   25  O1B SIA E   2      -1.693   8.338  34.882  1.00 96.10    -0.644 OA
+ENDBRANCH   1  23
+BRANCH   3  26
+HETATM   26  O4  SIA E   2      -1.842  12.441  31.633  1.00 87.77    -0.393 OA
+ATOM     27  H4  SIA E   2      -0.966  12.808  31.672  1.00  0.00     0.210 HD
+ENDBRANCH   3  26
+BRANCH   5  28
+HETATM   28  C7  SIA E   2      -5.214  10.567  34.793  1.00 82.56     0.180 C 
+BRANCH  28  29
+HETATM   29  O7  SIA E   2      -5.429  11.673  35.676  1.00 76.24    -0.390 OA
+ATOM     30  H7  SIA E   2      -6.333  11.717  35.964  1.00  0.00     0.210 HD
+ENDBRANCH  28  29
+BRANCH  28  31
+HETATM   31  C8  SIA E   2      -5.470   9.238  35.510  1.00 89.03     0.173 C 
+BRANCH  31  32
+HETATM   32  O8  SIA E   2      -4.428   8.326  35.154  1.00 84.68    -0.391 OA
+ATOM     33  H8  SIA E   2      -3.640   8.576  35.621  1.00  0.00     0.210 HD
+ENDBRANCH  31  32
+BRANCH  31  34
+HETATM   34  C9  SIA E   2      -6.823   8.623  35.212  1.00 90.65     0.198 C 
+BRANCH  34  35
+HETATM   35  O9  SIA E   2      -7.137   8.699  33.820  1.00 94.89    -0.398 OA
+ATOM     36  H9  SIA E   2      -7.564   9.520  33.605  1.00  0.00     0.209 HD
+ENDBRANCH  34  35
+ENDBRANCH  31  34
+ENDBRANCH  28  31
+ENDBRANCH   5  28
+BRANCH   4  37
+HETATM   37  N5  SIA E   2      -4.402  11.183  31.991  1.00 70.70    -0.352 N 
+HETATM   38  C10 SIA E   2      -5.517  11.824  31.646  1.00 74.58     0.214 C 
+HETATM   39  O10 SIA E   2      -5.862  12.870  32.191  1.00 75.07    -0.274 OA
+HETATM   40  C11 SIA E   2      -6.317  11.191  30.544  1.00 66.18     0.117 C 
+ATOM     41  H5  SIA E   2      -4.120  10.377  31.434  1.00  0.00     0.163 HD
+ENDBRANCH   4  37
+TORSDOF 16
+ENDMDL
+MODEL 4
+REMARK VINA RESULT:      -6.6      2.997      6.008
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+ROOT
+HETATM    1  C2  SIA E   2      -0.642  10.412  35.463  1.00 88.76     0.258 C 
+HETATM    2  C3  SIA E   2      -1.761  11.228  36.076  1.00 76.60     0.114 C 
+HETATM    3  C4  SIA E   2      -2.405  10.419  37.190  1.00 79.16     0.149 C 
+HETATM    4  C5  SIA E   2      -1.366  10.022  38.233  1.00 72.37     0.145 C 
+HETATM    5  C6  SIA E   2      -0.218   9.276  37.553  1.00 78.22     0.182 C 
+HETATM    6  O6  SIA E   2       0.317  10.088  36.485  1.00 84.23    -0.336 OA
+ENDROOT
+BRANCH   1   7
+HETATM    7  O6  GAL E   1       0.080  11.172  34.543  1.00102.23    -0.344 OA
+BRANCH   7   8
+HETATM    8  C6  GAL E   1       1.386  11.111  33.918  1.00123.23     0.207 C 
+BRANCH   8   9
+HETATM    9  C5  GAL E   1       1.772  12.438  34.536  1.00136.18     0.180 C 
+HETATM   10  C4  GAL E   1       0.810  13.612  34.220  1.00125.44     0.180 C 
+HETATM   11  C3  GAL E   1       1.418  14.976  34.597  1.00127.24     0.183 C 
+HETATM   12  C2  GAL E   1       2.927  15.089  34.292  1.00128.08     0.204 C 
+HETATM   13  C1  GAL E   1       3.661  13.862  34.773  1.00131.72     0.288 C 
+HETATM   14  O5  GAL E   1       3.114  12.736  34.091  1.00140.82    -0.349 OA
+BRANCH  10  15
+HETATM   15  O4  GAL E   1       0.352  13.571  32.860  1.00108.98    -0.390 OA
+ATOM     16  H4  GAL E   1       0.024  12.715  32.611  1.00  0.00     0.210 HD
+ENDBRANCH  10  15
+BRANCH  11  17
+HETATM   17  O3  GAL E   1       0.697  16.035  33.968  1.00126.98    -0.390 OA
+ATOM     18  H3  GAL E   1       0.993  16.879  34.288  1.00  0.00     0.210 HD
+ENDBRANCH  11  17
+BRANCH  12  19
+HETATM   19  O2  GAL E   1       3.534  16.247  34.863  1.00127.82    -0.388 OA
+ATOM     20  H2  GAL E   1       3.114  16.440  35.692  1.00  0.00     0.210 HD
+ENDBRANCH  12  19
+BRANCH  13  21
+HETATM   21  O1  GAL E   1       5.034  13.977  34.597  1.00133.59    -0.369 OA
+ATOM     22  H1  GAL E   1       5.497  13.208  34.908  1.00  0.00     0.212 HD
+ENDBRANCH  13  21
+ENDBRANCH   8   9
+ENDBRANCH   7   8
+ENDBRANCH   1   7
+BRANCH   1  23
+HETATM   23  C1  SIA E   2      -1.179   9.162  34.725  1.00 90.73     0.239 C 
+HETATM   24  O1A SIA E   2      -0.665   8.092  34.928  1.00 77.08    -0.644 OA
+HETATM   25  O1B SIA E   2      -2.112   9.238  33.959  1.00 96.10    -0.644 OA
+ENDBRANCH   1  23
+BRANCH   3  26
+HETATM   26  O4  SIA E   2      -3.502  11.102  37.792  1.00 87.77    -0.393 OA
+ATOM     27  H4  SIA E   2      -3.623  10.859  38.702  1.00  0.00     0.210 HD
+ENDBRANCH   3  26
+BRANCH   5  28
+HETATM   28  C7  SIA E   2       0.918   8.900  38.494  1.00 82.56     0.180 C 
+BRANCH  28  29
+HETATM   29  O7  SIA E   2       1.019   9.819  39.586  1.00 76.24    -0.390 OA
+ATOM     30  H7  SIA E   2       1.894   9.822  39.957  1.00  0.00     0.210 HD
+ENDBRANCH  28  29
+BRANCH  28  31
+HETATM   31  C8  SIA E   2       2.223   8.855  37.694  1.00 89.03     0.173 C 
+BRANCH  31  32
+HETATM   32  O8  SIA E   2       2.520   7.490  37.393  1.00 84.68    -0.391 OA
+ATOM     33  H8  SIA E   2       2.747   7.429  36.473  1.00  0.00     0.210 HD
+ENDBRANCH  31  32
+BRANCH  31  34
+HETATM   34  C9  SIA E   2       3.402   9.502  38.395  1.00 90.65     0.198 C 
+BRANCH  34  35
+HETATM   35  O9  SIA E   2       4.121   8.556  39.188  1.00 94.89    -0.398 OA
+ATOM     36  H9  SIA E   2       4.448   8.951  39.988  1.00  0.00     0.209 HD
+ENDBRANCH  34  35
+ENDBRANCH  31  34
+ENDBRANCH  28  31
+ENDBRANCH   5  28
+BRANCH   4  37
+HETATM   37  N5  SIA E   2      -1.967   9.130  39.212  1.00 70.70    -0.352 N 
+HETATM   38  C10 SIA E   2      -2.374   9.516  40.421  1.00 74.58     0.214 C 
+HETATM   39  O10 SIA E   2      -2.377  10.697  40.760  1.00 75.07    -0.274 OA
+HETATM   40  C11 SIA E   2      -2.837   8.417  41.333  1.00 66.18     0.117 C 
+ATOM     41  H5  SIA E   2      -2.083   8.148  38.958  1.00  0.00     0.163 HD
+ENDBRANCH   4  37
+TORSDOF 16
+ENDMDL
+MODEL 5
+REMARK VINA RESULT:      -6.5      2.936      5.453
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+ROOT
+HETATM    1  C2  SIA E   2       0.117  11.435  35.510  1.00 88.76     0.258 C 
+HETATM    2  C3  SIA E   2      -1.085  12.188  36.042  1.00 76.60     0.114 C 
+HETATM    3  C4  SIA E   2      -1.999  11.209  36.761  1.00 79.16     0.149 C 
+HETATM    4  C5  SIA E   2      -1.246  10.496  37.879  1.00 72.37     0.145 C 
+HETATM    5  C6  SIA E   2       0.002   9.823  37.308  1.00 78.22     0.182 C 
+HETATM    6  O6  SIA E   2       0.799  10.805  36.609  1.00 84.23    -0.336 OA
+ENDROOT
+BRANCH   1   7
+HETATM    7  O6  GAL E   1       1.060  12.315  34.981  1.00102.23    -0.344 OA
+BRANCH   7   8
+HETATM    8  C6  GAL E   1       2.380  12.219  34.391  1.00123.23     0.207 C 
+BRANCH   8   9
+HETATM    9  C5  GAL E   1       2.869  13.379  35.231  1.00136.18     0.180 C 
+HETATM   10  C4  GAL E   1       3.987  14.234  34.579  1.00125.44     0.180 C 
+HETATM   11  C3  GAL E   1       4.656  15.181  35.593  1.00127.24     0.183 C 
+HETATM   12  C2  GAL E   1       4.855  14.555  36.990  1.00128.08     0.204 C 
+HETATM   13  C1  GAL E   1       3.598  13.854  37.443  1.00131.72     0.288 C 
+HETATM   14  O5  GAL E   1       3.308  12.833  36.494  1.00140.82    -0.349 OA
+BRANCH  10  15
+HETATM   15  O4  GAL E   1       4.937  13.417  33.878  1.00108.98    -0.390 OA
+ATOM     16  H4  GAL E   1       4.533  12.887  33.201  1.00  0.00     0.210 HD
+ENDBRANCH  10  15
+BRANCH  11  17
+HETATM   17  O3  GAL E   1       5.897  15.666  35.078  1.00126.98    -0.390 OA
+ATOM     18  H3  GAL E   1       6.520  14.956  34.979  1.00  0.00     0.210 HD
+ENDBRANCH  11  17
+BRANCH  12  19
+HETATM   19  O2  GAL E   1       5.242  15.503  37.983  1.00127.82    -0.388 OA
+ATOM     20  H2  GAL E   1       5.157  15.105  38.841  1.00  0.00     0.210 HD
+ENDBRANCH  12  19
+BRANCH  13  21
+HETATM   21  O1  GAL E   1       3.716  13.364  38.737  1.00133.59    -0.369 OA
+ATOM     22  H1  GAL E   1       4.547  13.601  39.131  1.00  0.00     0.212 HD
+ENDBRANCH  13  21
+ENDBRANCH   8   9
+ENDBRANCH   7   8
+ENDBRANCH   1   7
+BRANCH   1  23
+HETATM   23  C1  SIA E   2      -0.277  10.437  34.396  1.00 90.73     0.239 C 
+HETATM   24  O1A SIA E   2      -0.912  10.830  33.451  1.00 77.08    -0.644 OA
+HETATM   25  O1B SIA E   2       0.050   9.274  34.451  1.00 96.10    -0.644 OA
+ENDBRANCH   1  23
+BRANCH   3  26
+HETATM   26  O4  SIA E   2      -3.181  11.835  37.256  1.00 87.77    -0.393 OA
+ATOM     27  H4  SIA E   2      -3.106  12.077  38.171  1.00  0.00     0.210 HD
+ENDBRANCH   3  26
+BRANCH   5  28
+HETATM   28  C7  SIA E   2       0.873   9.145  38.354  1.00 82.56     0.180 C 
+BRANCH  28  29
+HETATM   29  O7  SIA E   2       0.817   9.833  39.608  1.00 76.24    -0.390 OA
+ATOM     30  H7  SIA E   2       0.444   9.285  40.288  1.00  0.00     0.210 HD
+ENDBRANCH  28  29
+BRANCH  28  31
+HETATM   31  C8  SIA E   2       2.311   9.081  37.830  1.00 89.03     0.173 C 
+BRANCH  31  32
+HETATM   32  O8  SIA E   2       2.564   7.749  37.375  1.00 84.68    -0.391 OA
+ATOM     33  H8  SIA E   2       2.226   7.666  36.491  1.00  0.00     0.210 HD
+ENDBRANCH  31  32
+BRANCH  31  34
+HETATM   34  C9  SIA E   2       3.360   9.492  38.844  1.00 90.65     0.198 C 
+BRANCH  34  35
+HETATM   35  O9  SIA E   2       4.200  10.529  38.336  1.00 94.89    -0.398 OA
+ATOM     36  H9  SIA E   2       4.014  10.710  37.421  1.00  0.00     0.209 HD
+ENDBRANCH  34  35
+ENDBRANCH  31  34
+ENDBRANCH  28  31
+ENDBRANCH   5  28
+BRANCH   4  37
+HETATM   37  N5  SIA E   2      -2.090   9.463  38.460  1.00 70.70    -0.352 N 
+HETATM   38  C10 SIA E   2      -2.440   9.423  39.745  1.00 74.58     0.214 C 
+HETATM   39  O10 SIA E   2      -2.165  10.333  40.524  1.00 75.07    -0.274 OA
+HETATM   40  C11 SIA E   2      -3.197   8.200  40.175  1.00 66.18     0.117 C 
+ATOM     41  H5  SIA E   2      -2.434   8.725  37.846  1.00  0.00     0.163 HD
+ENDBRANCH   4  37
+TORSDOF 16
+ENDMDL
+MODEL 6
+REMARK VINA RESULT:      -6.4      3.087      7.960
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+ROOT
+HETATM    1  C2  SIA E   2       1.703  10.407  38.832  1.00 88.76     0.258 C 
+HETATM    2  C3  SIA E   2       1.962  10.820  40.266  1.00 76.60     0.114 C 
+HETATM    3  C4  SIA E   2       3.304  11.529  40.338  1.00 79.16     0.149 C 
+HETATM    4  C5  SIA E   2       3.328  12.729  39.396  1.00 72.37     0.145 C 
+HETATM    5  C6  SIA E   2       2.979  12.274  37.979  1.00 78.22     0.182 C 
+HETATM    6  O6  SIA E   2       1.713  11.578  37.996  1.00 84.23    -0.336 OA
+ENDROOT
+BRANCH   1   7
+HETATM    7  O6  GAL E   1       0.414   9.894  38.688  1.00102.23    -0.344 OA
+BRANCH   7   8
+HETATM    8  C6  GAL E   1      -0.182   8.627  38.315  1.00123.23     0.207 C 
+BRANCH   8   9
+HETATM    9  C5  GAL E   1      -0.893   9.276  37.146  1.00136.18     0.180 C 
+HETATM   10  C4  GAL E   1      -2.330   8.755  36.884  1.00125.44     0.180 C 
+HETATM   11  C3  GAL E   1      -2.868   9.209  35.514  1.00127.24     0.183 C 
+HETATM   12  C2  GAL E   1      -1.806   9.193  34.393  1.00128.08     0.204 C 
+HETATM   13  C1  GAL E   1      -0.525   9.833  34.865  1.00131.72     0.288 C 
+HETATM   14  O5  GAL E   1      -0.056   9.087  35.985  1.00140.82    -0.349 OA
+BRANCH  10  15
+HETATM   15  O4  GAL E   1      -2.421   7.334  37.067  1.00108.98    -0.390 OA
+ATOM     16  H4  GAL E   1      -1.788   7.007  37.696  1.00  0.00     0.210 HD
+ENDBRANCH  10  15
+BRANCH  11  17
+HETATM   17  O3  GAL E   1      -4.005   8.429  35.141  1.00126.98    -0.390 OA
+ATOM     18  H3  GAL E   1      -4.087   7.667  35.703  1.00  0.00     0.210 HD
+ENDBRANCH  11  17
+BRANCH  12  19
+HETATM   19  O2  GAL E   1      -2.237   9.841  33.197  1.00127.82    -0.388 OA
+ATOM     20  H2  GAL E   1      -3.155   9.648  33.054  1.00  0.00     0.210 HD
+ENDBRANCH  12  19
+BRANCH  13  21
+HETATM   21  O1  GAL E   1       0.417   9.919  33.847  1.00133.59    -0.369 OA
+ATOM     22  H1  GAL E   1       0.699  10.814  33.700  1.00  0.00     0.212 HD
+ENDBRANCH  13  21
+ENDBRANCH   8   9
+ENDBRANCH   7   8
+ENDBRANCH   1   7
+BRANCH   1  23
+HETATM   23  C1  SIA E   2       2.700   9.322  38.358  1.00 90.73     0.239 C 
+HETATM   24  O1A SIA E   2       2.963   9.236  37.186  1.00 77.08    -0.644 OA
+HETATM   25  O1B SIA E   2       3.227   8.569  39.143  1.00 96.10    -0.644 OA
+ENDBRANCH   1  23
+BRANCH   3  26
+HETATM   26  O4  SIA E   2       3.644  11.914  41.668  1.00 87.77    -0.393 OA
+ATOM     27  H4  SIA E   2       3.040  11.562  42.310  1.00  0.00     0.210 HD
+ENDBRANCH   3  26
+BRANCH   5  28
+HETATM   28  C7  SIA E   2       2.896  13.408  36.969  1.00 82.56     0.180 C 
+BRANCH  28  29
+HETATM   29  O7  SIA E   2       2.335  14.589  37.551  1.00 76.24    -0.390 OA
+ATOM     30  H7  SIA E   2       1.492  14.413  37.951  1.00  0.00     0.210 HD
+ENDBRANCH  28  29
+BRANCH  28  31
+HETATM   31  C8  SIA E   2       2.062  12.940  35.772  1.00 89.03     0.173 C 
+BRANCH  31  32
+HETATM   32  O8  SIA E   2       2.512  11.637  35.393  1.00 84.68    -0.391 OA
+ATOM     33  H8  SIA E   2       1.821  11.015  35.583  1.00  0.00     0.210 HD
+ENDBRANCH  31  32
+BRANCH  31  34
+HETATM   34  C9  SIA E   2       2.110  13.875  34.580  1.00 90.65     0.198 C 
+BRANCH  34  35
+HETATM   35  O9  SIA E   2       3.221  14.769  34.660  1.00 94.89    -0.398 OA
+ATOM     36  H9  SIA E   2       3.063  15.566  34.167  1.00  0.00     0.209 HD
+ENDBRANCH  34  35
+ENDBRANCH  31  34
+ENDBRANCH  28  31
+ENDBRANCH   5  28
+BRANCH   4  37
+HETATM   37  N5  SIA E   2       4.662  13.307  39.369  1.00 70.70    -0.352 N 
+HETATM   38  C10 SIA E   2       5.023  14.382  40.068  1.00 74.58     0.214 C 
+HETATM   39  O10 SIA E   2       4.273  14.906  40.889  1.00 75.07    -0.274 OA
+HETATM   40  C11 SIA E   2       6.404  14.905  39.793  1.00 66.18     0.117 C 
+ATOM     41  H5  SIA E   2       5.365  12.862  38.778  1.00  0.00     0.163 HD
+ENDBRANCH   4  37
+TORSDOF 16
+ENDMDL
+MODEL 7
+REMARK VINA RESULT:      -6.3      2.880      7.473
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+ROOT
+HETATM    1  C2  SIA E   2       1.434  11.891  36.673  1.00 88.76     0.258 C 
+HETATM    2  C3  SIA E   2       2.287  13.137  36.798  1.00 76.60     0.114 C 
+HETATM    3  C4  SIA E   2       2.720  13.291  38.247  1.00 79.16     0.149 C 
+HETATM    4  C5  SIA E   2       3.471  12.049  38.717  1.00 72.37     0.145 C 
+HETATM    5  C6  SIA E   2       2.603  10.811  38.492  1.00 78.22     0.182 C 
+HETATM    6  O6  SIA E   2       2.199  10.752  37.106  1.00 84.23    -0.336 OA
+ENDROOT
+BRANCH   1   7
+HETATM    7  O6  GAL E   1       1.143  11.621  35.336  1.00102.23    -0.344 OA
+BRANCH   7   8
+HETATM    8  C6  GAL E   1       1.894  11.385  34.120  1.00123.23     0.207 C 
+BRANCH   8   9
+HETATM    9  C5  GAL E   1       0.615  11.180  33.338  1.00136.18     0.180 C 
+HETATM   10  C4  GAL E   1      -0.057  12.483  32.829  1.00125.44     0.180 C 
+HETATM   11  C3  GAL E   1      -1.494  12.236  32.333  1.00127.24     0.183 C 
+HETATM   12  C2  GAL E   1      -2.283  11.226  33.193  1.00128.08     0.204 C 
+HETATM   13  C1  GAL E   1      -1.446  10.005  33.482  1.00131.72     0.288 C 
+HETATM   14  O5  GAL E   1      -0.285  10.435  34.187  1.00140.82    -0.349 OA
+BRANCH  10  15
+HETATM   15  O4  GAL E   1       0.016  13.533  33.804  1.00108.98    -0.390 OA
+ATOM     16  H4  GAL E   1       0.714  13.397  34.435  1.00  0.00     0.210 HD
+ENDBRANCH  10  15
+BRANCH  11  17
+HETATM   17  O3  GAL E   1      -2.204  13.471  32.228  1.00126.98    -0.390 OA
+ATOM     18  H3  GAL E   1      -1.978  14.050  32.947  1.00  0.00     0.210 HD
+ENDBRANCH  11  17
+BRANCH  12  19
+HETATM   19  O2  GAL E   1      -3.513  10.816  32.597  1.00127.82    -0.388 OA
+ATOM     20  H2  GAL E   1      -3.765   9.974  32.956  1.00  0.00     0.210 HD
+ENDBRANCH  12  19
+BRANCH  13  21
+HETATM   21  O1  GAL E   1      -2.164   9.037  34.174  1.00133.59    -0.369 OA
+ATOM     22  H1  GAL E   1      -3.085   9.259  34.240  1.00  0.00     0.212 HD
+ENDBRANCH  13  21
+ENDBRANCH   8   9
+ENDBRANCH   7   8
+ENDBRANCH   1   7
+BRANCH   1  23
+HETATM   23  C1  SIA E   2       0.091  12.035  37.429  1.00 90.73     0.239 C 
+HETATM   24  O1A SIA E   2      -0.773  11.213  37.258  1.00 77.08    -0.644 OA
+HETATM   25  O1B SIA E   2      -0.101  12.950  38.197  1.00 96.10    -0.644 OA
+ENDBRANCH   1  23
+BRANCH   3  26
+HETATM   26  O4  SIA E   2       3.494  14.469  38.459  1.00 87.77    -0.393 OA
+ATOM     27  H4  SIA E   2       3.154  15.215  37.978  1.00  0.00     0.210 HD
+ENDBRANCH   3  26
+BRANCH   5  28
+HETATM   28  C7  SIA E   2       3.288   9.502  38.855  1.00 82.56     0.180 C 
+BRANCH  28  29
+HETATM   29  O7  SIA E   2       4.461   9.288  38.064  1.00 76.24    -0.390 OA
+ATOM     30  H7  SIA E   2       5.049   8.665  38.476  1.00  0.00     0.210 HD
+ENDBRANCH  28  29
+BRANCH  28  31
+HETATM   31  C8  SIA E   2       2.288   8.357  38.670  1.00 89.03     0.173 C 
+BRANCH  31  32
+HETATM   32  O8  SIA E   2       2.516   7.763  37.390  1.00 84.68    -0.391 OA
+ATOM     33  H8  SIA E   2       3.358   8.060  37.068  1.00  0.00     0.210 HD
+ENDBRANCH  31  32
+BRANCH  31  34
+HETATM   34  C9  SIA E   2       0.836   8.775  38.798  1.00 90.65     0.198 C 
+BRANCH  34  35
+HETATM   35  O9  SIA E   2       0.107   8.507  37.600  1.00 94.89    -0.398 OA
+ATOM     36  H9  SIA E   2       0.141   9.243  37.000  1.00  0.00     0.209 HD
+ENDBRANCH  34  35
+ENDBRANCH  31  34
+ENDBRANCH  28  31
+ENDBRANCH   5  28
+BRANCH   4  37
+HETATM   37  N5  SIA E   2       3.750  12.152  40.141  1.00 70.70    -0.352 N 
+HETATM   38  C10 SIA E   2       4.931  12.509  40.644  1.00 74.58     0.214 C 
+HETATM   39  O10 SIA E   2       5.854  12.895  39.929  1.00 75.07    -0.274 OA
+HETATM   40  C11 SIA E   2       5.057  12.418  42.137  1.00 66.18     0.117 C 
+ATOM     41  H5  SIA E   2       2.997  11.937  40.793  1.00  0.00     0.163 HD
+ENDBRANCH   4  37
+TORSDOF 16
+ENDMDL
+MODEL 8
+REMARK VINA RESULT:      -6.3      3.320      6.071
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+ROOT
+HETATM    1  C2  SIA E   2       0.184  11.800  34.921  1.00 88.76     0.258 C 
+HETATM    2  C3  SIA E   2      -0.913  12.308  35.835  1.00 76.60     0.114 C 
+HETATM    3  C4  SIA E   2      -1.444  11.145  36.657  1.00 79.16     0.149 C 
+HETATM    4  C5  SIA E   2      -0.317  10.487  37.446  1.00 72.37     0.145 C 
+HETATM    5  C6  SIA E   2       0.800  10.069  36.491  1.00 78.22     0.182 C 
+HETATM    6  O6  SIA E   2       1.227  11.214  35.720  1.00 84.23    -0.336 OA
+ENDROOT
+BRANCH   1   7
+HETATM    7  O6  GAL E   1       0.810  12.858  34.263  1.00102.23    -0.344 OA
+BRANCH   7   8
+HETATM    8  C6  GAL E   1       0.506  14.242  33.962  1.00123.23     0.207 C 
+BRANCH   8   9
+HETATM    9  C5  GAL E   1       1.784  14.697  34.632  1.00136.18     0.180 C 
+HETATM   10  C4  GAL E   1       1.984  16.234  34.686  1.00125.44     0.180 C 
+HETATM   11  C3  GAL E   1       3.424  16.616  35.078  1.00127.24     0.183 C 
+HETATM   12  C2  GAL E   1       4.501  15.702  34.457  1.00128.08     0.204 C 
+HETATM   13  C1  GAL E   1       4.118  14.250  34.608  1.00131.72     0.288 C 
+HETATM   14  O5  GAL E   1       2.877  14.059  33.936  1.00140.82    -0.349 OA
+BRANCH  10  15
+HETATM   15  O4  GAL E   1       1.560  16.867  33.469  1.00108.98    -0.390 OA
+ATOM     16  H4  GAL E   1       2.220  16.825  32.787  1.00  0.00     0.210 HD
+ENDBRANCH  10  15
+BRANCH  11  17
+HETATM   17  O3  GAL E   1       3.681  17.985  34.760  1.00126.98    -0.390 OA
+ATOM     18  H3  GAL E   1       4.465  18.289  35.200  1.00  0.00     0.210 HD
+ENDBRANCH  11  17
+BRANCH  12  19
+HETATM   19  O2  GAL E   1       5.800  15.900  35.012  1.00127.82    -0.388 OA
+ATOM     20  H2  GAL E   1       5.753  15.801  35.955  1.00  0.00     0.210 HD
+ENDBRANCH  12  19
+BRANCH  13  21
+HETATM   21  O1  GAL E   1       5.115  13.401  34.142  1.00133.59    -0.369 OA
+ATOM     22  H1  GAL E   1       5.973  13.806  34.184  1.00  0.00     0.212 HD
+ENDBRANCH  13  21
+ENDBRANCH   8   9
+ENDBRANCH   7   8
+ENDBRANCH   1   7
+BRANCH   1  23
+HETATM   23  C1  SIA E   2      -0.366  10.832  33.847  1.00 90.73     0.239 C 
+HETATM   24  O1A SIA E   2      -1.272  11.191  33.138  1.00 77.08    -0.644 OA
+HETATM   25  O1B SIA E   2       0.104   9.728  33.698  1.00 96.10    -0.644 OA
+ENDBRANCH   1  23
+BRANCH   3  26
+HETATM   26  O4  SIA E   2      -2.515  11.532  37.515  1.00 87.77    -0.393 OA
+ATOM     27  H4  SIA E   2      -2.424  11.173  38.390  1.00  0.00     0.210 HD
+ENDBRANCH   3  26
+BRANCH   5  28
+HETATM   28  C7  SIA E   2       2.015   9.470  37.184  1.00 82.56     0.180 C 
+BRANCH  28  29
+HETATM   29  O7  SIA E   2       1.748   8.145  37.656  1.00 76.24    -0.390 OA
+ATOM     30  H7  SIA E   2       0.941   7.802  37.291  1.00  0.00     0.210 HD
+ENDBRANCH  28  29
+BRANCH  28  31
+HETATM   31  C8  SIA E   2       2.424  10.389  38.339  1.00 89.03     0.173 C 
+BRANCH  31  32
+HETATM   32  O8  SIA E   2       3.068  11.541  37.790  1.00 84.68    -0.391 OA
+ATOM     33  H8  SIA E   2       3.843  11.256  37.322  1.00  0.00     0.210 HD
+ENDBRANCH  31  32
+BRANCH  31  34
+HETATM   34  C9  SIA E   2       3.323   9.731  39.366  1.00 90.65     0.198 C 
+BRANCH  34  35
+HETATM   35  O9  SIA E   2       4.141   8.720  38.775  1.00 94.89    -0.398 OA
+ATOM     36  H9  SIA E   2       3.884   7.851  39.064  1.00  0.00     0.209 HD
+ENDBRANCH  34  35
+ENDBRANCH  31  34
+ENDBRANCH  28  31
+ENDBRANCH   5  28
+BRANCH   4  37
+HETATM   37  N5  SIA E   2      -0.814   9.292  38.110  1.00 70.70    -0.352 N 
+HETATM   38  C10 SIA E   2      -1.164   9.244  39.395  1.00 74.58     0.214 C 
+HETATM   39  O10 SIA E   2      -1.201  10.252  40.097  1.00 75.07    -0.274 OA
+HETATM   40  C11 SIA E   2      -1.516   7.884  39.924  1.00 66.18     0.117 C 
+ATOM     41  H5  SIA E   2      -0.900   8.438  37.559  1.00  0.00     0.163 HD
+ENDBRANCH   4  37
+TORSDOF 16
+ENDMDL
+MODEL 9
+REMARK VINA RESULT:      -6.2      2.941      8.297
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+ROOT
+HETATM    1  C2  SIA E   2       1.716  10.495  37.332  1.00 88.76     0.258 C 
+HETATM    2  C3  SIA E   2       0.541  10.624  38.279  1.00 76.60     0.114 C 
+HETATM    3  C4  SIA E   2       1.068  10.854  39.686  1.00 79.16     0.149 C 
+HETATM    4  C5  SIA E   2       1.960  12.090  39.729  1.00 72.37     0.145 C 
+HETATM    5  C6  SIA E   2       3.080  11.949  38.698  1.00 78.22     0.182 C 
+HETATM    6  O6  SIA E   2       2.506  11.695  37.397  1.00 84.23    -0.336 OA
+ENDROOT
+BRANCH   1   7
+HETATM    7  O6  GAL E   1       1.282  10.441  36.008  1.00102.23    -0.344 OA
+BRANCH   7   8
+HETATM    8  C6  GAL E   1       1.532  11.176  34.784  1.00123.23     0.207 C 
+BRANCH   8   9
+HETATM    9  C5  GAL E   1       0.046  11.296  34.522  1.00136.18     0.180 C 
+HETATM   10  C4  GAL E   1      -0.771  10.004  34.786  1.00125.44     0.180 C 
+HETATM   11  C3  GAL E   1      -2.194  10.091  34.202  1.00127.24     0.183 C 
+HETATM   12  C2  GAL E   1      -2.261  10.800  32.833  1.00128.08     0.204 C 
+HETATM   13  C1  GAL E   1      -1.457  12.076  32.855  1.00131.72     0.288 C 
+HETATM   14  O5  GAL E   1      -0.108  11.732  33.154  1.00140.82    -0.349 OA
+BRANCH  10  15
+HETATM   15  O4  GAL E   1      -0.067   8.832  34.349  1.00108.98    -0.390 OA
+ATOM     16  H4  GAL E   1       0.536   8.503  35.005  1.00  0.00     0.210 HD
+ENDBRANCH  10  15
+BRANCH  11  17
+HETATM   17  O3  GAL E   1      -2.781   8.791  34.125  1.00126.98    -0.390 OA
+ATOM     18  H3  GAL E   1      -2.839   8.398  34.988  1.00  0.00     0.210 HD
+ENDBRANCH  11  17
+BRANCH  12  19
+HETATM   19  O2  GAL E   1      -3.592  11.096  32.414  1.00127.82    -0.388 OA
+ATOM     20  H2  GAL E   1      -4.089  10.288  32.365  1.00  0.00     0.210 HD
+ENDBRANCH  12  19
+BRANCH  13  21
+HETATM   21  O1  GAL E   1      -1.577  12.785  31.665  1.00133.59    -0.369 OA
+ATOM     22  H1  GAL E   1      -1.331  12.259  30.914  1.00  0.00     0.212 HD
+ENDBRANCH  13  21
+ENDBRANCH   8   9
+ENDBRANCH   7   8
+ENDBRANCH   1   7
+BRANCH   1  23
+HETATM   23  C1  SIA E   2       2.542   9.217  37.612  1.00 90.73     0.239 C 
+HETATM   24  O1A SIA E   2       1.983   8.151  37.654  1.00 77.08    -0.644 OA
+HETATM   25  O1B SIA E   2       3.739   9.267  37.777  1.00 96.10    -0.644 OA
+ENDBRANCH   1  23
+BRANCH   3  26
+HETATM   26  O4  SIA E   2       0.021  10.942  40.650  1.00 87.77    -0.393 OA
+ATOM     27  H4  SIA E   2      -0.800  10.591  40.324  1.00  0.00     0.210 HD
+ENDBRANCH   3  26
+BRANCH   5  28
+HETATM   28  C7  SIA E   2       3.987  13.166  38.601  1.00 82.56     0.180 C 
+BRANCH  28  29
+HETATM   29  O7  SIA E   2       4.168  13.577  37.242  1.00 76.24    -0.390 OA
+ATOM     30  H7  SIA E   2       4.978  14.061  37.130  1.00  0.00     0.210 HD
+ENDBRANCH  28  29
+BRANCH  28  31
+HETATM   31  C8  SIA E   2       5.331  12.831  39.254  1.00 89.03     0.173 C 
+BRANCH  31  32
+HETATM   32  O8  SIA E   2       5.332  13.363  40.581  1.00 84.68    -0.391 OA
+ATOM     33  H8  SIA E   2       4.445  13.328  40.918  1.00  0.00     0.210 HD
+ENDBRANCH  31  32
+BRANCH  31  34
+HETATM   34  C9  SIA E   2       6.537  13.339  38.489  1.00 90.65     0.198 C 
+BRANCH  34  35
+HETATM   35  O9  SIA E   2       7.550  12.338  38.384  1.00 94.89    -0.398 OA
+ATOM     36  H9  SIA E   2       8.294  12.536  38.941  1.00  0.00     0.209 HD
+ENDBRANCH  34  35
+ENDBRANCH  31  34
+ENDBRANCH  28  31
+ENDBRANCH   5  28
+BRANCH   4  37
+HETATM   37  N5  SIA E   2       2.570  12.212  41.044  1.00 70.70    -0.352 N 
+HETATM   38  C10 SIA E   2       2.101  12.997  42.013  1.00 74.58     0.214 C 
+HETATM   39  O10 SIA E   2       1.035  13.599  41.904  1.00 75.07    -0.274 OA
+HETATM   40  C11 SIA E   2       2.953  13.089  43.246  1.00 66.18     0.117 C 
+ATOM     41  H5  SIA E   2       3.408  11.663  41.236  1.00  0.00     0.163 HD
+ENDBRANCH   4  37
+TORSDOF 16
+ENDMDL
+MODEL 10
+REMARK VINA RESULT:      -6.2      2.735      5.253
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+ROOT
+HETATM    1  C2  SIA E   2      -0.112  10.955  35.286  1.00 88.76     0.258 C 
+HETATM    2  C3  SIA E   2      -1.264  11.774  35.831  1.00 76.60     0.114 C 
+HETATM    3  C4  SIA E   2      -2.246  10.841  36.520  1.00 79.16     0.149 C 
+HETATM    4  C5  SIA E   2      -1.551  10.050  37.623  1.00 72.37     0.145 C 
+HETATM    5  C6  SIA E   2      -0.347   9.309  37.040  1.00 78.22     0.182 C 
+HETATM    6  O6  SIA E   2       0.519  10.252  36.371  1.00 84.23    -0.336 OA
+ENDROOT
+BRANCH   1   7
+HETATM    7  O6  GAL E   1       0.891  11.783  34.784  1.00102.23    -0.344 OA
+BRANCH   7   8
+HETATM    8  C6  GAL E   1       0.962  13.023  34.039  1.00123.23     0.207 C 
+BRANCH   8   9
+HETATM    9  C5  GAL E   1       2.373  13.268  34.527  1.00136.18     0.180 C 
+HETATM   10  C4  GAL E   1       2.496  13.590  36.039  1.00125.44     0.180 C 
+HETATM   11  C3  GAL E   1       3.889  14.139  36.401  1.00127.24     0.183 C 
+HETATM   12  C2  GAL E   1       4.476  15.094  35.341  1.00128.08     0.204 C 
+HETATM   13  C1  GAL E   1       4.313  14.518  33.957  1.00131.72     0.288 C 
+HETATM   14  O5  GAL E   1       2.918  14.338  33.725  1.00140.82    -0.349 OA
+BRANCH  10  15
+HETATM   15  O4  GAL E   1       1.435  14.446  36.486  1.00108.98    -0.390 OA
+ATOM     16  H4  GAL E   1       1.430  15.285  36.039  1.00  0.00     0.210 HD
+ENDBRANCH  10  15
+BRANCH  11  17
+HETATM   17  O3  GAL E   1       3.859  14.767  37.684  1.00126.98    -0.390 OA
+ATOM     18  H3  GAL E   1       3.644  14.137  38.361  1.00  0.00     0.210 HD
+ENDBRANCH  11  17
+BRANCH  12  19
+HETATM   19  O2  GAL E   1       5.852  15.402  35.557  1.00127.82    -0.388 OA
+ATOM     20  H2  GAL E   1       5.944  16.338  35.684  1.00  0.00     0.210 HD
+ENDBRANCH  12  19
+BRANCH  13  21
+HETATM   21  O1  GAL E   1       4.917  15.312  32.990  1.00133.59    -0.369 OA
+ATOM     22  H1  GAL E   1       5.823  15.501  33.203  1.00  0.00     0.212 HD
+ENDBRANCH  13  21
+ENDBRANCH   8   9
+ENDBRANCH   7   8
+ENDBRANCH   1   7
+BRANCH   1  23
+HETATM   23  C1  SIA E   2      -0.565  10.014  34.144  1.00 90.73     0.239 C 
+HETATM   24  O1A SIA E   2      -0.217   8.861  34.157  1.00 77.08    -0.644 OA
+HETATM   25  O1B SIA E   2      -1.271  10.413  33.246  1.00 96.10    -0.644 OA
+ENDBRANCH   1  23
+BRANCH   3  26
+HETATM   26  O4  SIA E   2      -3.387  11.531  37.025  1.00 87.77    -0.393 OA
+ATOM     27  H4  SIA E   2      -4.109  11.534  36.408  1.00  0.00     0.210 HD
+ENDBRANCH   3  26
+BRANCH   5  28
+HETATM   28  C7  SIA E   2       0.469   8.547  38.074  1.00 82.56     0.180 C 
+BRANCH  28  29
+HETATM   29  O7  SIA E   2       0.164   8.978  39.404  1.00 76.24    -0.390 OA
+ATOM     30  H7  SIA E   2      -0.683   8.655  39.688  1.00  0.00     0.210 HD
+ENDBRANCH  28  29
+BRANCH  28  31
+HETATM   31  C8  SIA E   2       1.957   8.741  37.764  1.00 89.03     0.173 C 
+BRANCH  31  32
+HETATM   32  O8  SIA E   2       2.501   7.481  37.364  1.00 84.68    -0.391 OA
+ATOM     33  H8  SIA E   2       1.798   6.952  37.007  1.00  0.00     0.210 HD
+ENDBRANCH  31  32
+BRANCH  31  34
+HETATM   34  C9  SIA E   2       2.760   9.312  38.916  1.00 90.65     0.198 C 
+BRANCH  34  35
+HETATM   35  O9  SIA E   2       4.095   8.804  38.924  1.00 94.89    -0.398 OA
+ATOM     36  H9  SIA E   2       4.474   8.809  38.052  1.00  0.00     0.209 HD
+ENDBRANCH  34  35
+ENDBRANCH  31  34
+ENDBRANCH  28  31
+ENDBRANCH   5  28
+BRANCH   4  37
+HETATM   37  N5  SIA E   2      -2.466   9.062  38.173  1.00 70.70    -0.352 N 
+HETATM   38  C10 SIA E   2      -3.114   8.158  37.440  1.00 74.58     0.214 C 
+HETATM   39  O10 SIA E   2      -2.896   8.016  36.239  1.00 75.07    -0.274 OA
+HETATM   40  C11 SIA E   2      -4.120   7.321  38.178  1.00 66.18     0.117 C 
+ATOM     41  H5  SIA E   2      -2.621   9.061  39.181  1.00  0.00     0.163 HD
+ENDBRANCH   4  37
+TORSDOF 16
+ENDMDL

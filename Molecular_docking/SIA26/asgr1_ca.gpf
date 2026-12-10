@@ -1,0 +1,16 @@
+parameter_file AD4_ca.dat
+npts 64 64 64
+gridfld receptor.ca12.maps.fld
+spacing 0.375
+receptor_types A C HD N OA SA Ca
+ligand_types C HD N OA
+receptor receptor.ca12.pdbqt
+gridcenter 1.84 10.01 38.0
+smooth 0.5
+map receptor.ca12.C.map
+map receptor.ca12.HD.map
+map receptor.ca12.N.map
+map receptor.ca12.OA.map
+elecmap receptor.ca12.e.map
+dsolvmap receptor.ca12.d.map
+dielectric -0.1465

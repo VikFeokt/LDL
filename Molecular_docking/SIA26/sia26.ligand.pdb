@@ -1,0 +1,65 @@
+HETATM    1  C1  GAL E   1      30.858  52.191  21.546  1.00131.72           C  
+HETATM    2  O1  GAL E   1      31.877  51.415  22.085  1.00133.59           O  
+HETATM    3  C2  GAL E   1      31.345  53.041  20.399  1.00128.08           C  
+HETATM    4  O2  GAL E   1      32.517  53.745  20.807  1.00127.82           O  
+HETATM    5  C3  GAL E   1      30.220  53.968  19.892  1.00127.24           C  
+HETATM    6  O3  GAL E   1      30.613  54.623  18.685  1.00126.98           O  
+HETATM    7  C4  GAL E   1      28.868  53.255  19.701  1.00125.44           C  
+HETATM    8  O4  GAL E   1      28.731  52.676  18.395  1.00108.98           O  
+HETATM    9  C5  GAL E   1      28.595  52.216  20.820  1.00136.18           C  
+HETATM   10  O5  GAL E   1      29.766  51.409  21.071  1.00140.82           O  
+HETATM   11  C6  GAL E   1      27.452  51.264  20.542  1.00123.23           C  
+HETATM   12  O6  GAL E   1      27.252  51.049  21.961  1.00102.23           O  
+HETATM   13  C1  SIA E   2      24.960  51.571  22.325  1.00 90.73           C  
+HETATM   14  O1A SIA E   2      24.779  52.673  22.776  1.00 77.08           O  
+HETATM   15  O1B SIA E   2      24.192  51.132  21.500  1.00 96.10           O  
+HETATM   16  C2  SIA E   2      26.181  50.749  22.802  1.00 88.76           C  
+HETATM   17  C3  SIA E   2      26.530  51.046  24.246  1.00 76.60           C  
+HETATM   18  C4  SIA E   2      25.405  50.543  25.136  1.00 79.16           C  
+HETATM   19  O4  SIA E   2      25.637  50.825  26.514  1.00 87.77           O  
+HETATM   20  C5  SIA E   2      25.170  49.053  24.912  1.00 72.37           C  
+HETATM   21  N5  SIA E   2      24.000  48.621  25.661  1.00 70.70           N  
+HETATM   22  C6  SIA E   2      24.906  48.794  23.429  1.00 78.22           C  
+HETATM   23  O6  SIA E   2      25.995  49.331  22.646  1.00 84.23           O  
+HETATM   24  C7  SIA E   2      24.735  47.323  23.079  1.00 82.56           C  
+HETATM   25  O7  SIA E   2      25.847  46.544  23.532  1.00 76.24           O  
+HETATM   26  C8  SIA E   2      24.560  47.196  21.563  1.00 89.03           C  
+HETATM   27  O8  SIA E   2      23.779  48.303  21.106  1.00 84.68           O  
+HETATM   28  C9  SIA E   2      23.925  45.893  21.119  1.00 90.65           C  
+HETATM   29  O9  SIA E   2      24.114  45.669  19.721  1.00 94.89           O  
+HETATM   30  C10 SIA E   2      23.999  47.601  26.518  1.00 74.58           C  
+HETATM   31  O10 SIA E   2      25.032  47.012  26.830  1.00 75.07           O  
+HETATM   32  C11 SIA E   2      22.659  47.226  27.082  1.00 66.18           C  
+CONECT    1    2    3   10
+CONECT    2    1
+CONECT    3    1    4    5
+CONECT    4    3
+CONECT    5    3    6    7
+CONECT    6    5
+CONECT    7    5    8    9
+CONECT    8    7
+CONECT    9    7   10   11
+CONECT   10    1    9
+CONECT   11    9   12
+CONECT   12   11   16
+CONECT   13   14   15   16
+CONECT   14   13
+CONECT   15   13
+CONECT   16   12   13   17   23
+CONECT   17   16   18
+CONECT   18   17   19   20
+CONECT   19   18
+CONECT   20   18   21   22
+CONECT   21   20   30
+CONECT   22   20   23   24
+CONECT   23   16   22
+CONECT   24   22   25   26
+CONECT   25   24
+CONECT   26   24   27   28
+CONECT   27   26
+CONECT   28   26   29
+CONECT   29   28
+CONECT   30   21   31   32
+CONECT   31   30
+CONECT   32   30
+END

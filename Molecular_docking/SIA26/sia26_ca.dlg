@@ -1,0 +1,1001 @@
+          AutoDock 4.2 Release 4.2.6   
+         (C) 1989-2012 The Scripps Research Institute
+        AutoDock comes with ABSOLUTELY NO WARRANTY.
+        AutoDock is free software, and you are welcome
+        to redistribute it under certain conditions;
+        for details type 'autodock4 -C'
+
+                     main.cc  $Revision: 1.213 $
+
+                   Compiled on Mar 22 2020 at 15:34:10
+
+
+This file was created at:			3:47 22" p.m., 11/17/2026
+                   on host:		"asus-F509FB"
+Current Working Directory = "/home/asus/Downloads/asgr1/new"
+
+      ________________________________________________________________
+
+                   SETTING UP DEFAULT PARAMETER LIBRARY
+      ________________________________________________________________
+
+
+Random number generator was seeded with values 10648, 1794919642.
+Docking parameter file (DPF) used for this docking:		sia26_ca.dpf
+DPF> parameter_file AD4_ca.dat
+
+Using read_parameter_library() to try to open and read "AD4_ca.dat".
+
+DPF> autodock_parameter_version 4.2
+
+	Autodock parameter version 4.2.
+DPF> outlev 1
+
+Output Level = 1  ADT-COMPATIBLE OUTPUT DURING DOCKING.
+DPF> intelec
+
+Electrostatic energies will be calculated for all non-bonds between moving atoms.
+DPF> seed pid time
+
+Random number generator was seeded with values 10648, 1794919642.
+DPF> ligand_types C HD N OA
+
+DPF> fld receptor.ca12.maps.fld
+
+Opening Grid Map Dimensions file:		receptor.ca12.maps.fld
+Grid Point Spacing =				0.375 Angstroms
+
+Even Number of User-specified Grid Points =	44 x-points
+						44 y-points
+						44 z-points
+
+Coordinates of Central Grid Point of Maps =	(1.840, 10.010, 38.000)
+Macromolecule file used to create Grid Maps =	receptor.ca12.pdbqt
+Grid Parameter file used to create Grid Maps =	asgr1_ca.gpf
+Minimum coordinates in grid = (-6.410, 1.760, 29.750)
+Maximum coordinates in grid = (10.090, 18.260, 46.250)
+
+DPF> map receptor.ca12.C.map
+
+DPF> map receptor.ca12.HD.map
+
+DPF> map receptor.ca12.N.map
+
+DPF> map receptor.ca12.OA.map
+
+DPF> elecmap receptor.ca12.e.map
+
+DPF> desolvmap receptor.ca12.d.map
+
+DPF> move sia26.pdbqt
+
+1,4-interactions will be _ignored_ in the non-bonded internal energy calculation.
+
+Ligand PDBQT file = "sia26.pdbqt"
+
+INPUT LIGAND PDBQT FILE:
+________________________
+
+INPUT-LIGAND-PDBQT: REMARK  16 active torsions:
+INPUT-LIGAND-PDBQT: REMARK  status: ('A' for Active; 'I' for Inactive)
+INPUT-LIGAND-PDBQT: REMARK    1  A    between atoms: C1_1  and  O1_2 
+INPUT-LIGAND-PDBQT: REMARK    2  A    between atoms: C2_4  and  O2_5 
+INPUT-LIGAND-PDBQT: REMARK    3  A    between atoms: C3_7  and  O3_8 
+INPUT-LIGAND-PDBQT: REMARK    4  A    between atoms: C4_10  and  O4_11 
+INPUT-LIGAND-PDBQT: REMARK    5  A    between atoms: C5_13  and  C6_15 
+INPUT-LIGAND-PDBQT: REMARK    6  A    between atoms: C6_15  and  O6_16 
+INPUT-LIGAND-PDBQT: REMARK    7  A    between atoms: O6_16  and  C2_20 
+INPUT-LIGAND-PDBQT: REMARK    8  A    between atoms: C1_17  and  C2_20 
+INPUT-LIGAND-PDBQT: REMARK    9  A    between atoms: C4_22  and  O4_23 
+INPUT-LIGAND-PDBQT: REMARK   10  A    between atoms: C5_25  and  N5_26 
+INPUT-LIGAND-PDBQT: REMARK       I    between atoms: N5_26  and  C10_39 
+INPUT-LIGAND-PDBQT: REMARK   11  A    between atoms: C6_28  and  C7_30 
+INPUT-LIGAND-PDBQT: REMARK   12  A    between atoms: C7_30  and  O7_31 
+INPUT-LIGAND-PDBQT: REMARK   13  A    between atoms: C7_30  and  C8_33 
+INPUT-LIGAND-PDBQT: REMARK   14  A    between atoms: C8_33  and  O8_34 
+INPUT-LIGAND-PDBQT: REMARK   15  A    between atoms: C8_33  and  C9_36 
+INPUT-LIGAND-PDBQT: REMARK   16  A    between atoms: C9_36  and  O9_37 
+INPUT-LIGAND-PDBQT: ROOT
+INPUT-LIGAND-PDBQT: HETATM    1  C2  SIA E   2      26.181  50.749  22.802  1.00 88.76     0.258 C 
+INPUT-LIGAND-PDBQT: HETATM    2  C3  SIA E   2      26.530  51.046  24.246  1.00 76.60     0.114 C 
+INPUT-LIGAND-PDBQT: HETATM    3  C4  SIA E   2      25.405  50.543  25.136  1.00 79.16     0.149 C 
+INPUT-LIGAND-PDBQT: HETATM    4  C5  SIA E   2      25.170  49.053  24.912  1.00 72.37     0.145 C 
+INPUT-LIGAND-PDBQT: HETATM    5  C6  SIA E   2      24.906  48.794  23.429  1.00 78.22     0.182 C 
+INPUT-LIGAND-PDBQT: HETATM    6  O6  SIA E   2      25.995  49.331  22.646  1.00 84.23    -0.336 OA
+INPUT-LIGAND-PDBQT: ENDROOT
+INPUT-LIGAND-PDBQT: BRANCH   1   7
+INPUT-LIGAND-PDBQT: HETATM    7  O6  GAL E   1      27.252  51.049  21.961  1.00102.23    -0.344 OA
+INPUT-LIGAND-PDBQT: BRANCH   7   8
+INPUT-LIGAND-PDBQT: HETATM    8  C6  GAL E   1      27.452  51.264  20.542  1.00123.23     0.207 C 
+INPUT-LIGAND-PDBQT: BRANCH   8   9
+INPUT-LIGAND-PDBQT: HETATM    9  C5  GAL E   1      28.595  52.216  20.820  1.00136.18     0.180 C 
+INPUT-LIGAND-PDBQT: HETATM   10  C4  GAL E   1      28.868  53.255  19.701  1.00125.44     0.180 C 
+INPUT-LIGAND-PDBQT: HETATM   11  C3  GAL E   1      30.220  53.968  19.892  1.00127.24     0.183 C 
+INPUT-LIGAND-PDBQT: HETATM   12  C2  GAL E   1      31.345  53.041  20.399  1.00128.08     0.204 C 
+INPUT-LIGAND-PDBQT: HETATM   13  C1  GAL E   1      30.858  52.191  21.546  1.00131.72     0.288 C 
+INPUT-LIGAND-PDBQT: HETATM   14  O5  GAL E   1      29.766  51.409  21.071  1.00140.82    -0.349 OA
+INPUT-LIGAND-PDBQT: BRANCH  10  15
+INPUT-LIGAND-PDBQT: HETATM   15  O4  GAL E   1      28.731  52.676  18.395  1.00108.98    -0.390 OA
+INPUT-LIGAND-PDBQT: ATOM     16  H4  GAL E   1      27.897  52.236  18.277  1.00  0.00     0.210 HD
+INPUT-LIGAND-PDBQT: ENDBRANCH  10  15
+INPUT-LIGAND-PDBQT: BRANCH  11  17
+INPUT-LIGAND-PDBQT: HETATM   17  O3  GAL E   1      30.613  54.623  18.685  1.00126.98    -0.390 OA
+INPUT-LIGAND-PDBQT: ATOM     18  H3  GAL E   1      29.921  55.194  18.373  1.00  0.00     0.210 HD
+INPUT-LIGAND-PDBQT: ENDBRANCH  11  17
+INPUT-LIGAND-PDBQT: BRANCH  12  19
+INPUT-LIGAND-PDBQT: HETATM   19  O2  GAL E   1      32.517  53.745  20.807  1.00127.82    -0.388 OA
+INPUT-LIGAND-PDBQT: ATOM     20  H2  GAL E   1      32.824  54.280  20.085  1.00  0.00     0.210 HD
+INPUT-LIGAND-PDBQT: ENDBRANCH  12  19
+INPUT-LIGAND-PDBQT: BRANCH  13  21
+INPUT-LIGAND-PDBQT: HETATM   21  O1  GAL E   1      31.877  51.415  22.085  1.00133.59    -0.369 OA
+INPUT-LIGAND-PDBQT: ATOM     22  H1  GAL E   1      31.570  50.880  22.807  1.00  0.00     0.212 HD
+INPUT-LIGAND-PDBQT: ENDBRANCH  13  21
+INPUT-LIGAND-PDBQT: ENDBRANCH   8   9
+INPUT-LIGAND-PDBQT: ENDBRANCH   7   8
+INPUT-LIGAND-PDBQT: ENDBRANCH   1   7
+INPUT-LIGAND-PDBQT: BRANCH   1  23
+INPUT-LIGAND-PDBQT: HETATM   23  C1  SIA E   2      24.960  51.571  22.325  1.00 90.73     0.239 C 
+INPUT-LIGAND-PDBQT: HETATM   24  O1A SIA E   2      24.779  52.673  22.776  1.00 77.08    -0.644 OA
+INPUT-LIGAND-PDBQT: HETATM   25  O1B SIA E   2      24.192  51.132  21.500  1.00 96.10    -0.644 OA
+INPUT-LIGAND-PDBQT: ENDBRANCH   1  23
+INPUT-LIGAND-PDBQT: BRANCH   3  26
+INPUT-LIGAND-PDBQT: HETATM   26  O4  SIA E   2      25.637  50.825  26.514  1.00 87.77    -0.393 OA
+INPUT-LIGAND-PDBQT: ATOM     27  H4  SIA E   2      24.934  50.511  27.070  1.00  0.00     0.210 HD
+INPUT-LIGAND-PDBQT: ENDBRANCH   3  26
+INPUT-LIGAND-PDBQT: BRANCH   5  28
+INPUT-LIGAND-PDBQT: HETATM   28  C7  SIA E   2      24.735  47.323  23.079  1.00 82.56     0.180 C 
+INPUT-LIGAND-PDBQT: BRANCH  28  29
+INPUT-LIGAND-PDBQT: HETATM   29  O7  SIA E   2      25.847  46.544  23.532  1.00 76.24    -0.390 OA
+INPUT-LIGAND-PDBQT: ATOM     30  H7  SIA E   2      25.740  45.626  23.313  1.00  0.00     0.210 HD
+INPUT-LIGAND-PDBQT: ENDBRANCH  28  29
+INPUT-LIGAND-PDBQT: BRANCH  28  31
+INPUT-LIGAND-PDBQT: HETATM   31  C8  SIA E   2      24.560  47.196  21.563  1.00 89.03     0.173 C 
+INPUT-LIGAND-PDBQT: BRANCH  31  32
+INPUT-LIGAND-PDBQT: HETATM   32  O8  SIA E   2      23.779  48.303  21.106  1.00 84.68    -0.391 OA
+INPUT-LIGAND-PDBQT: ATOM     33  H8  SIA E   2      23.670  48.224  20.166  1.00  0.00     0.210 HD
+INPUT-LIGAND-PDBQT: ENDBRANCH  31  32
+INPUT-LIGAND-PDBQT: BRANCH  31  34
+INPUT-LIGAND-PDBQT: HETATM   34  C9  SIA E   2      23.925  45.893  21.119  1.00 90.65     0.198 C 
+INPUT-LIGAND-PDBQT: BRANCH  34  35
+INPUT-LIGAND-PDBQT: HETATM   35  O9  SIA E   2      24.114  45.669  19.721  1.00 94.89    -0.398 OA
+INPUT-LIGAND-PDBQT: ATOM     36  H9  SIA E   2      23.716  44.852  19.443  1.00  0.00     0.209 HD
+INPUT-LIGAND-PDBQT: ENDBRANCH  34  35
+INPUT-LIGAND-PDBQT: ENDBRANCH  31  34
+INPUT-LIGAND-PDBQT: ENDBRANCH  28  31
+INPUT-LIGAND-PDBQT: ENDBRANCH   5  28
+INPUT-LIGAND-PDBQT: BRANCH   4  37
+INPUT-LIGAND-PDBQT: HETATM   37  N5  SIA E   2      24.000  48.621  25.661  1.00 70.70    -0.352 N 
+INPUT-LIGAND-PDBQT: HETATM   38  C10 SIA E   2      23.999  47.601  26.518  1.00 74.58     0.214 C 
+INPUT-LIGAND-PDBQT: HETATM   39  O10 SIA E   2      25.032  47.012  26.830  1.00 75.07    -0.274 OA
+INPUT-LIGAND-PDBQT: HETATM   40  C11 SIA E   2      22.659  47.226  27.082  1.00 66.18     0.117 C 
+INPUT-LIGAND-PDBQT: ATOM     41  H5  SIA E   2      23.127  49.130  25.521  1.00  0.00     0.163 HD
+INPUT-LIGAND-PDBQT: ENDBRANCH   4  37
+INPUT-LIGAND-PDBQT: TORSDOF 16
+________________________________________________________________________________
+
+Total charge on ligand                               =	-0.997 e
+REMARK  16 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: C1_1  and  O1_2 
+REMARK    2  A    between atoms: C2_4  and  O2_5 
+REMARK    3  A    between atoms: C3_7  and  O3_8 
+REMARK    4  A    between atoms: C4_10  and  O4_11 
+REMARK    5  A    between atoms: C5_13  and  C6_15 
+REMARK    6  A    between atoms: C6_15  and  O6_16 
+REMARK    7  A    between atoms: O6_16  and  C2_20 
+REMARK    8  A    between atoms: C1_17  and  C2_20 
+REMARK    9  A    between atoms: C4_22  and  O4_23 
+REMARK   10  A    between atoms: C5_25  and  N5_26 
+REMARK       I    between atoms: N5_26  and  C10_39 
+REMARK   11  A    between atoms: C6_28  and  C7_30 
+REMARK   12  A    between atoms: C7_30  and  O7_31 
+REMARK   13  A    between atoms: C7_30  and  C8_33 
+REMARK   14  A    between atoms: C8_33  and  O8_34 
+REMARK   15  A    between atoms: C8_33  and  C9_36 
+REMARK   16  A    between atoms: C9_36  and  O9_37 
+
+
+Number of Rotatable Bonds in Small Molecule =	16 torsions
+Number of atoms in ligand:  41
+
+Number of non-hydrogen atoms in ligand:  32
+
+Number of vibrational degrees of freedom of ligand:  117
+
+
+Number of torsional degrees of freedom = 16
+Estimated loss of torsional free energy upon binding = +4.7728 kcal/mol
+
+
+DPF> about 1.84 10.01 38.0
+
+Small molecule center of rotation =	(+1.840, +10.010, +38.000)
+
+DPF> tran0 random
+
+Initial translation =			(7.123, 2.034, 30.157) Angstroms
+DPF> quaternion0 random
+
+Each run will begin with a new, random initial orientation.
+Initial quaternion,  (x,y,z,w) =	( -0.752, 0.149, 0.642, 0.008 ),
+DPF> dihe0 random
+
+DPF> torsdof 10
+
+Number of torsional degrees of freedom = 10
+Free energy coefficient for torsional degrees of freedom = 0.2983 as specified in parameter library "AD4_ca.dat".
+
+Estimated loss of torsional free energy upon binding = +2.9830 kcal/mol
+
+DPF> rmstol 2.0
+
+Maximum RMS tolerance for conformational cluster analysis = 2.00 Angstroms
+DPF> extnrg 1000.0
+
+External grid energy (beyond grid map walls) = 1000.00
+
+DPF> e0max 0.0 10000
+
+Using user-specified maximum number of retries for simanneal initialization, 10000 retries.
+If the simanneal initial energy is greater than e0max, 0.000,
+then a new, random initial state will be created.
+
+DPF> ga_pop_size 150
+
+A population of 150 individuals will be used
+DPF> ga_num_evals 2500000
+
+There will be at most 2500000 function evaluations used.
+DPF> ga_num_generations 27000
+
+The GA will run for at most 27000 generations.
+DPF> ga_elitism 1
+
+The 1 best will be preserved each GA generation.
+DPF> ga_mutation_rate 0.02
+
+The mutation rate is 0.020000.
+DPF> ga_crossover_rate 0.8
+
+The crossover rate is 0.800000.
+DPF> ga_window_size 10
+
+The GA's selection window is 10 generations.
+DPF> ga_cauchy_alpha 0.0
+
+The alpha parameter (for the Cauchy distribution) is being set to 0.000000.
+DPF> ga_cauchy_beta 1.0
+
+The beta parameter (for the Cauchy distribution) is being set to 1.000000.
+DPF> set_ga
+
+DPF> sw_max_its 300
+
+Solis & Wets algorithms will perform at most 300 iterations.
+DPF> sw_max_succ 4
+
+Solis & Wets algorithms expand rho every 4 in a row successes.
+DPF> sw_max_fail 4
+
+Solis & Wets algorithms contract rho every 4 in a row failures.
+DPF> sw_rho 1.0
+
+rho is set to 1.000000.
+DPF> sw_lb_rho 0.01
+
+rho will never get smaller than 0.010000.
+DPF> ls_search_freq 0.06
+
+Local search will be performed with frequency 0.060000.
+DPF> set_psw1
+
+Creating a new Local Search object using the pseudo-Solis-Wets algorithm (pSW1) with the current settings.
+
+DPF> unbound_model bound
+
+DPF> ga_run 20
+
+centering ligand on specified point: 1.840 10.010 38.000
+Furthest true ligand atom from "about" center is 56.928 Angstroms (maxrad).
+Number of requested GA dockings = 20 runs
+Unbound model to be used is 'same as bound' [AutoDock 4.2 default].
+
+	BEGINNING GENETIC ALGORITHM DOCKING 1 of 20
+Run: 1 Seed: 1517280953 189300778 [ Run 1 of 20 GA/GALS ]
+Beginning LAMARCKIAN GENETIC ALGORITHM (LGA), with a maximum of 2500000 energy evaluations.
+
+Final-Value: 44225593.065
+
+
+	FINAL GENETIC ALGORITHM DOCKED STATE
+	_______________________________________________
+
+
+Detailed state:  trans -6.410 18.260 29.750 quatxyzw 0.464473 0.439729 0.649266 0.411531 center 1.840 10.010 38.000 ntor 16 178.6459 130.1681 -3.8444 -151.2869 34.3277 57.5849 32.6136 -12.2574 -160.9881 -67.0687 -37.4411 -96.7029 -160.6047 -89.0347 -169.9017 -81.4276
+State:	 -6.410  18.260  29.750   0.510  0.482  0.712 131.398    178.65  130.17   -3.84 -151.29   34.33   57.58   32.61  -12.26 -160.99  -67.07  -37.44  -96.70 -160.60  -89.03 -169.90  -81.43
+
+DOCKED: MODEL        1
+DOCKED: USER    Run = 1
+DOCKED: USER    DPF = sia26_ca.dpf
+DOCKED: USER  
+DOCKED: USER    Estimated Free Energy of Binding    =   +4.42e+07 kcal/mol  [=(1)+(2)+(3)-(4)]
+DOCKED: USER    
+DOCKED: USER    (1) Final Intermolecular Energy     =   +4.42e+07 kcal/mol
+DOCKED: USER        vdW + Hbond + desolv Energy     =   +2.21e+07 kcal/mol
+DOCKED: USER        Electrostatic Energy            =   +2.21e+07 kcal/mol
+DOCKED: USER    (2) Final Total Internal Energy     =   +1.14e+04 kcal/mol
+DOCKED: USER    (3) Torsional Free Energy           =   +2.98 kcal/mol
+DOCKED: USER    (4) Unbound System's Energy  [=(2)] =   +1.14e+04 kcal/mol
+DOCKED: USER    
+DOCKED: USER    
+DOCKED: USER    NEWDPF move sia26.pdbqt
+DOCKED: USER    NEWDPF about 1.840000 10.010000 38.000000
+DOCKED: USER    NEWDPF tran0 -6.410000 18.260000 29.750000
+DOCKED: USER    NEWDPF quaternion0 0.464473 0.439729 0.649266 0.411531
+DOCKED: USER    NEWDPF axisangle0 0.509628 0.482478 0.712386 131.397932
+DOCKED: USER    NEWDPF quat0 0.509628 0.482478 0.712386 131.397932
+DOCKED: USER    NEWDPF dihe0 178.65 130.17 -3.84 -151.29 34.33 57.58 32.61 -12.26 -160.99 -67.07 -37.44 -96.70 -160.60 -89.03 -169.90 -81.43 
+DOCKED: USER  keepresnum = 1 
+DOCKED: USER  
+DOCKED: REMARK  16 active torsions:
+DOCKED: REMARK  status: ('A' for Active; 'I' for Inactive)
+DOCKED: REMARK    1  A    between atoms: C1_1  and  O1_2 
+DOCKED: REMARK    2  A    between atoms: C2_4  and  O2_5 
+DOCKED: REMARK    3  A    between atoms: C3_7  and  O3_8 
+DOCKED: REMARK    4  A    between atoms: C4_10  and  O4_11 
+DOCKED: REMARK    5  A    between atoms: C5_13  and  C6_15 
+DOCKED: REMARK    6  A    between atoms: C6_15  and  O6_16 
+DOCKED: REMARK    7  A    between atoms: O6_16  and  C2_20 
+DOCKED: REMARK    8  A    between atoms: C1_17  and  C2_20 
+DOCKED: REMARK    9  A    between atoms: C4_22  and  O4_23 
+DOCKED: REMARK   10  A    between atoms: C5_25  and  N5_26 
+DOCKED: REMARK       I    between atoms: N5_26  and  C10_39 
+DOCKED: REMARK   11  A    between atoms: C6_28  and  C7_30 
+DOCKED: REMARK   12  A    between atoms: C7_30  and  O7_31 
+DOCKED: REMARK   13  A    between atoms: C7_30  and  C8_33 
+DOCKED: REMARK   14  A    between atoms: C8_33  and  O8_34 
+DOCKED: REMARK   15  A    between atoms: C8_33  and  C9_36 
+DOCKED: REMARK   16  A    between atoms: C9_36  and  O9_37 
+DOCKED: USER                              x       y       z     vdW  Elec       q    Type
+DOCKED: USER                           _______ _______ _______ _____ _____    ______ ____
+DOCKED: ROOT
+DOCKED: ATOM      1  C2  SIA E   2      22.742 -10.478  58.165+99.99+99.99    +0.258 C 
+DOCKED: ATOM      2  C3  SIA E   2      23.290  -9.227  58.821+99.99+99.99    +0.114 C 
+DOCKED: ATOM      3  C4  SIA E   2      23.289  -8.099  57.802+99.99+99.99    +0.149 C 
+DOCKED: ATOM      4  C5  SIA E   2      21.884  -7.874  57.253+99.99+99.99    +0.145 C 
+DOCKED: ATOM      5  C6  SIA E   2      21.343  -9.183  56.680+99.99+99.99    +0.182 C 
+DOCKED: ATOM      6  O6  SIA E   2      21.410 -10.214  57.690+99.99+99.99    -0.336 OA
+DOCKED: ENDROOT
+DOCKED: BRANCH   1   7
+DOCKED: ATOM      7  O6  GAL E   1      22.576 -11.497  59.103+99.99+99.99    -0.344 OA
+DOCKED: BRANCH   7   8
+DOCKED: ATOM      8  C6  GAL E   1      21.468 -12.241  59.668+99.99+99.99    +0.207 C 
+DOCKED: BRANCH   8   9
+DOCKED: ATOM      9  C5  GAL E   1      20.494 -11.161  59.251+99.99+99.99    +0.180 C 
+DOCKED: ATOM     10  C4  GAL E   1      19.438 -11.600  58.203+99.99+99.99    +0.180 C 
+DOCKED: ATOM     11  C3  GAL E   1      18.698 -10.397  57.589+99.99+99.99    +0.183 C 
+DOCKED: ATOM     12  C2  GAL E   1      19.605  -9.176  57.330+99.99+99.99    +0.204 C 
+DOCKED: ATOM     13  C1  GAL E   1      20.477  -8.896  58.529+99.99+99.99    +0.288 C 
+DOCKED: ATOM     14  O5  GAL E   1      21.278 -10.052  58.759+99.99+99.99    -0.349 OA
+DOCKED: BRANCH  10  15
+DOCKED: ATOM     15  O4  GAL E   1      20.007 -12.463  57.207+99.99+99.99    -0.390 OA
+DOCKED: ATOM     16  H4  GAL E   1      19.822 -12.170  56.322+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  10  15
+DOCKED: BRANCH  11  17
+DOCKED: ATOM     17  O3  GAL E   1      18.023 -10.785  56.392+99.99+99.99    -0.390 OA
+DOCKED: ATOM     18  H3  GAL E   1      17.608 -10.035  55.983+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  11  17
+DOCKED: BRANCH  12  19
+DOCKED: ATOM     19  O2  GAL E   1      18.880  -7.993  56.998+99.99+99.99    -0.388 OA
+DOCKED: ATOM     20  H2  GAL E   1      18.376  -8.150  56.208+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  12  19
+DOCKED: BRANCH  13  21
+DOCKED: ATOM     21  O1  GAL E   1      21.235  -7.744  58.361+99.99+99.99    -0.369 OA
+DOCKED: ATOM     22  H1  GAL E   1      20.806  -7.118  57.791+99.99+99.99    +0.212 HD
+DOCKED: ENDBRANCH  13  21
+DOCKED: ENDBRANCH   8   9
+DOCKED: ENDBRANCH   7   8
+DOCKED: ENDBRANCH   1   7
+DOCKED: BRANCH   1  23
+DOCKED: ATOM     23  C1  SIA E   2      23.682 -11.005  57.055+99.99+99.99    +0.239 C 
+DOCKED: ATOM     24  O1A SIA E   2      23.232 -11.236  55.962+99.99+99.99    -0.644 OA
+DOCKED: ATOM     25  O1B SIA E   2      24.862 -11.177  57.262+99.99+99.99    -0.644 OA
+DOCKED: ENDBRANCH   1  23
+DOCKED: BRANCH   3  26
+DOCKED: ATOM     26  O4  SIA E   2      23.834  -6.892  58.329+99.99+99.99    -0.393 OA
+DOCKED: ATOM     27  H4  SIA E   2      23.406  -6.119  57.979+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH   3  26
+DOCKED: BRANCH   5  28
+DOCKED: ATOM     28  C7  SIA E   2      19.911  -9.091  56.174+99.99+99.99    +0.180 C 
+DOCKED: BRANCH  28  29
+DOCKED: ATOM     29  O7  SIA E   2      19.707  -9.919  55.024+99.99+99.99    -0.390 OA
+DOCKED: ATOM     30  H7  SIA E   2      19.399  -9.413  54.282+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  28  29
+DOCKED: BRANCH  28  31
+DOCKED: ATOM     31  C8  SIA E   2      19.595  -7.627  55.855+99.99+99.99    +0.173 C 
+DOCKED: BRANCH  31  32
+DOCKED: ATOM     32  O8  SIA E   2      18.316  -7.312  56.410+99.99+99.99    -0.391 OA
+DOCKED: ATOM     33  H8  SIA E   2      17.895  -6.673  55.847+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  31  32
+DOCKED: BRANCH  31  34
+DOCKED: ATOM     34  C9  SIA E   2      19.617  -7.295  54.376+99.99+99.99    +0.198 C 
+DOCKED: BRANCH  34  35
+DOCKED: ATOM     35  O9  SIA E   2      18.423  -6.623  53.974+99.99+99.99    -0.398 OA
+DOCKED: ATOM     36  H9  SIA E   2      18.510  -6.250  53.104+99.99+99.99    +0.209 HD
+DOCKED: ENDBRANCH  34  35
+DOCKED: ENDBRANCH  31  34
+DOCKED: ENDBRANCH  28  31
+DOCKED: ENDBRANCH   5  28
+DOCKED: BRANCH   4  37
+DOCKED: ATOM     37  N5  SIA E   2      21.926  -6.894  56.179+99.99+99.99    -0.352 N 
+DOCKED: ATOM     38  C10 SIA E   2      20.854  -6.259  55.707+99.99+99.99    +0.214 C 
+DOCKED: ATOM     39  O10 SIA E   2      19.748  -6.372  56.231+99.99+99.99    -0.274 OA
+DOCKED: ATOM     40  C11 SIA E   2      21.088  -5.393  54.503+99.99+99.99    +0.117 C 
+DOCKED: ATOM     41  H5  SIA E   2      22.832  -6.680  55.761+99.99+99.99    +0.163 HD
+DOCKED: ENDBRANCH   4  37
+DOCKED: TORSDOF 16
+DOCKED: TER
+DOCKED: ENDMDL
+________________________________________________________________________________
+
+
+	BEGINNING GENETIC ALGORITHM DOCKING 2 of 20
+Run: 2 Seed: 1761363759 35649625 [ Run 2 of 20 GA/GALS ]
+Beginning LAMARCKIAN GENETIC ALGORITHM (LGA), with a maximum of 2500000 energy evaluations.
+
+Final-Value: 44222017.736
+
+
+	FINAL GENETIC ALGORITHM DOCKED STATE
+	_______________________________________________
+
+
+Detailed state:  trans 10.090 1.760 29.750 quatxyzw -0.151914 -0.842831 -0.407948 0.316445 center 1.840 10.010 38.000 ntor 16 -180.0000 126.4132 -5.6895 -157.4213 30.1303 37.4938 36.7586 -15.6498 -167.5271 -59.6192 -40.1017 -92.6350 -156.9435 -89.3053 -167.4581 -85.1088
+State:	 10.090   1.760  29.750  -0.160 -0.888 -0.430 143.104   -180.00  126.41   -5.69 -157.42   30.13   37.49   36.76  -15.65 -167.53  -59.62  -40.10  -92.64 -156.94  -89.31 -167.46  -85.11
+
+DOCKED: MODEL        2
+DOCKED: USER    Run = 2
+DOCKED: USER    DPF = sia26_ca.dpf
+DOCKED: USER  
+DOCKED: USER    Estimated Free Energy of Binding    =   +4.42e+07 kcal/mol  [=(1)+(2)+(3)-(4)]
+DOCKED: USER    
+DOCKED: USER    (1) Final Intermolecular Energy     =   +4.42e+07 kcal/mol
+DOCKED: USER        vdW + Hbond + desolv Energy     =   +2.21e+07 kcal/mol
+DOCKED: USER        Electrostatic Energy            =   +2.21e+07 kcal/mol
+DOCKED: USER    (2) Final Total Internal Energy     =   +1.13e+04 kcal/mol
+DOCKED: USER    (3) Torsional Free Energy           =   +2.98 kcal/mol
+DOCKED: USER    (4) Unbound System's Energy  [=(2)] =   +1.13e+04 kcal/mol
+DOCKED: USER    
+DOCKED: USER    
+DOCKED: USER    NEWDPF move sia26.pdbqt
+DOCKED: USER    NEWDPF about 1.840000 10.010000 38.000000
+DOCKED: USER    NEWDPF tran0 10.090000 1.760000 29.750000
+DOCKED: USER    NEWDPF quaternion0 -0.151914 -0.842831 -0.407948 0.316445
+DOCKED: USER    NEWDPF axisangle0 -0.160143 -0.888489 -0.430047 143.103913
+DOCKED: USER    NEWDPF quat0 -0.160143 -0.888489 -0.430047 143.103913
+DOCKED: USER    NEWDPF dihe0 -180.00 126.41 -5.69 -157.42 30.13 37.49 36.76 -15.65 -167.53 -59.62 -40.10 -92.64 -156.94 -89.31 -167.46 -85.11 
+DOCKED: USER  keepresnum = 1 
+DOCKED: USER  
+DOCKED: REMARK  16 active torsions:
+DOCKED: REMARK  status: ('A' for Active; 'I' for Inactive)
+DOCKED: REMARK    1  A    between atoms: C1_1  and  O1_2 
+DOCKED: REMARK    2  A    between atoms: C2_4  and  O2_5 
+DOCKED: REMARK    3  A    between atoms: C3_7  and  O3_8 
+DOCKED: REMARK    4  A    between atoms: C4_10  and  O4_11 
+DOCKED: REMARK    5  A    between atoms: C5_13  and  C6_15 
+DOCKED: REMARK    6  A    between atoms: C6_15  and  O6_16 
+DOCKED: REMARK    7  A    between atoms: O6_16  and  C2_20 
+DOCKED: REMARK    8  A    between atoms: C1_17  and  C2_20 
+DOCKED: REMARK    9  A    between atoms: C4_22  and  O4_23 
+DOCKED: REMARK   10  A    between atoms: C5_25  and  N5_26 
+DOCKED: REMARK       I    between atoms: N5_26  and  C10_39 
+DOCKED: REMARK   11  A    between atoms: C6_28  and  C7_30 
+DOCKED: REMARK   12  A    between atoms: C7_30  and  O7_31 
+DOCKED: REMARK   13  A    between atoms: C7_30  and  C8_33 
+DOCKED: REMARK   14  A    between atoms: C8_33  and  O8_34 
+DOCKED: REMARK   15  A    between atoms: C8_33  and  C9_36 
+DOCKED: REMARK   16  A    between atoms: C9_36  and  O9_37 
+DOCKED: USER                              x       y       z     vdW  Elec       q    Type
+DOCKED: USER                           _______ _______ _______ _____ _____    ______ ____
+DOCKED: ROOT
+DOCKED: ATOM      1  C2  SIA E   2     -18.329  30.587  58.810+99.99+99.99    +0.258 C 
+DOCKED: ATOM      2  C3  SIA E   2     -17.644  31.805  58.226+99.99+99.99    +0.114 C 
+DOCKED: ATOM      3  C4  SIA E   2     -16.210  31.440  57.877+99.99+99.99    +0.149 C 
+DOCKED: ATOM      4  C5  SIA E   2     -16.177  30.262  56.910+99.99+99.99    +0.145 C 
+DOCKED: ATOM      5  C6  SIA E   2     -16.952  29.088  57.507+99.99+99.99    +0.182 C 
+DOCKED: ATOM      6  O6  SIA E   2     -18.289  29.518  57.848+99.99+99.99    -0.336 OA
+DOCKED: ENDROOT
+DOCKED: BRANCH   1   7
+DOCKED: ATOM      7  O6  GAL E   1     -19.690  30.826  58.999+99.99+99.99    -0.344 OA
+DOCKED: BRANCH   7   8
+DOCKED: ATOM      8  C6  GAL E   1     -20.934  30.359  58.423+99.99+99.99    +0.207 C 
+DOCKED: BRANCH   8   9
+DOCKED: ATOM      9  C5  GAL E   1     -20.204  29.833  57.206+99.99+99.99    +0.180 C 
+DOCKED: ATOM     10  C4  GAL E   1     -20.261  28.294  57.023+99.99+99.99    +0.180 C 
+DOCKED: ATOM     11  C3  GAL E   1     -19.249  27.799  55.973+99.99+99.99    +0.183 C 
+DOCKED: ATOM     12  C2  GAL E   1     -17.895  28.538  56.019+99.99+99.99    +0.204 C 
+DOCKED: ATOM     13  C1  GAL E   1     -18.105  30.029  56.109+99.99+99.99    +0.288 C 
+DOCKED: ATOM     14  O5  GAL E   1     -18.838  30.291  57.302+99.99+99.99    -0.349 OA
+DOCKED: BRANCH  10  15
+DOCKED: ATOM     15  O4  GAL E   1     -20.135  27.606  58.276+99.99+99.99    -0.390 OA
+DOCKED: ATOM     16  H4  GAL E   1     -19.446  26.952  58.265+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  10  15
+DOCKED: BRANCH  11  17
+DOCKED: ATOM     17  O3  GAL E   1     -19.057  26.389  56.092+99.99+99.99    -0.390 OA
+DOCKED: ATOM     18  H3  GAL E   1     -18.437  26.079  55.442+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  11  17
+DOCKED: BRANCH  12  19
+DOCKED: ATOM     19  O2  GAL E   1     -17.057  28.253  54.900+99.99+99.99    -0.388 OA
+DOCKED: ATOM     20  H2  GAL E   1     -16.852  27.326  54.894+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  12  19
+DOCKED: BRANCH  13  21
+DOCKED: ATOM     21  O1  GAL E   1     -16.904  30.726  56.055+99.99+99.99    -0.369 OA
+DOCKED: ATOM     22  H1  GAL E   1     -16.218  30.217  55.640+99.99+99.99    +0.212 HD
+DOCKED: ENDBRANCH  13  21
+DOCKED: ENDBRANCH   8   9
+DOCKED: ENDBRANCH   7   8
+DOCKED: ENDBRANCH   1   7
+DOCKED: BRANCH   1  23
+DOCKED: ATOM     23  C1  SIA E   2     -17.724  30.187  60.177+99.99+99.99    +0.239 C 
+DOCKED: ATOM     24  O1A SIA E   2     -17.485  29.028  60.399+99.99+99.99    -0.644 OA
+DOCKED: ATOM     25  O1B SIA E   2     -17.477  31.018  61.021+99.99+99.99    -0.644 OA
+DOCKED: ENDBRANCH   1  23
+DOCKED: BRANCH   3  26
+DOCKED: ATOM     26  O4  SIA E   2     -15.479  32.550  57.359+99.99+99.99    -0.393 OA
+DOCKED: ATOM     27  H4  SIA E   2     -14.806  32.284  56.745+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH   3  26
+DOCKED: BRANCH   5  28
+DOCKED: ATOM     28  C7  SIA E   2     -17.050  27.879  56.588+99.99+99.99    +0.180 C 
+DOCKED: BRANCH  28  29
+DOCKED: ATOM     29  O7  SIA E   2     -17.101  26.658  57.332+99.99+99.99    -0.390 OA
+DOCKED: ATOM     30  H7  SIA E   2     -16.615  25.967  56.898+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  28  29
+DOCKED: BRANCH  28  31
+DOCKED: ATOM     31  C8  SIA E   2     -15.852  27.889  55.634+99.99+99.99    +0.173 C 
+DOCKED: BRANCH  31  32
+DOCKED: ATOM     32  O8  SIA E   2     -16.338  27.722  54.300+99.99+99.99    -0.391 OA
+DOCKED: ATOM     33  H8  SIA E   2     -15.718  27.184  53.822+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  31  32
+DOCKED: BRANCH  31  34
+DOCKED: ATOM     34  C9  SIA E   2     -14.805  26.837  55.943+99.99+99.99    +0.198 C 
+DOCKED: BRANCH  34  35
+DOCKED: ATOM     35  O9  SIA E   2     -14.353  26.185  54.755+99.99+99.99    -0.398 OA
+DOCKED: ATOM     36  H9  SIA E   2     -13.545  25.708  54.906+99.99+99.99    +0.209 HD
+DOCKED: ENDBRANCH  34  35
+DOCKED: ENDBRANCH  31  34
+DOCKED: ENDBRANCH  28  31
+DOCKED: ENDBRANCH   5  28
+DOCKED: BRANCH   4  37
+DOCKED: ATOM     37  N5  SIA E   2     -14.802  29.835  56.701+99.99+99.99    -0.352 N 
+DOCKED: ATOM     38  C10 SIA E   2     -14.418  29.009  55.728+99.99+99.99    +0.214 C 
+DOCKED: ATOM     39  O10 SIA E   2     -15.193  28.630  54.852+99.99+99.99    -0.274 OA
+DOCKED: ATOM     40  C11 SIA E   2     -12.980  28.579  55.769+99.99+99.99    +0.117 C 
+DOCKED: ATOM     41  H5  SIA E   2     -14.088  30.189  57.337+99.99+99.99    +0.163 HD
+DOCKED: ENDBRANCH   4  37
+DOCKED: TORSDOF 16
+DOCKED: TER
+DOCKED: ENDMDL
+________________________________________________________________________________
+
+
+	BEGINNING GENETIC ALGORITHM DOCKING 3 of 20
+Run: 3 Seed: 53019023 1677581130 [ Run 3 of 20 GA/GALS ]
+Beginning LAMARCKIAN GENETIC ALGORITHM (LGA), with a maximum of 2500000 energy evaluations.
+
+Final-Value: 44234415.595
+
+
+	FINAL GENETIC ALGORITHM DOCKED STATE
+	_______________________________________________
+
+
+Detailed state:  trans 10.090 1.760 46.250 quatxyzw 0.173701 -0.229639 -0.490944 0.822233 center 1.840 10.010 38.000 ntor 16 -179.2674 130.9858 -32.5036 -155.5359 32.3750 41.1439 28.1639 26.4324 -155.8702 -36.0168 -27.9116 -71.1989 -147.9014 -83.2228 -174.7626 -76.9899
+State:	 10.090   1.760  46.250   0.305 -0.403 -0.863 69.382   -179.27  130.99  -32.50 -155.54   32.37   41.14   28.16   26.43 -155.87  -36.02  -27.91  -71.20 -147.90  -83.22 -174.76  -76.99
+
+DOCKED: MODEL        3
+DOCKED: USER    Run = 3
+DOCKED: USER    DPF = sia26_ca.dpf
+DOCKED: USER  
+DOCKED: USER    Estimated Free Energy of Binding    =   +4.42e+07 kcal/mol  [=(1)+(2)+(3)-(4)]
+DOCKED: USER    
+DOCKED: USER    (1) Final Intermolecular Energy     =   +4.42e+07 kcal/mol
+DOCKED: USER        vdW + Hbond + desolv Energy     =   +2.21e+07 kcal/mol
+DOCKED: USER        Electrostatic Energy            =   +2.21e+07 kcal/mol
+DOCKED: USER    (2) Final Total Internal Energy     =   +7.45e+03 kcal/mol
+DOCKED: USER    (3) Torsional Free Energy           =   +2.98 kcal/mol
+DOCKED: USER    (4) Unbound System's Energy  [=(2)] =   +7.45e+03 kcal/mol
+DOCKED: USER    
+DOCKED: USER    
+DOCKED: USER    NEWDPF move sia26.pdbqt
+DOCKED: USER    NEWDPF about 1.840000 10.010000 38.000000
+DOCKED: USER    NEWDPF tran0 10.090000 1.760000 46.250000
+DOCKED: USER    NEWDPF quaternion0 0.173701 -0.229639 -0.490944 0.822233
+DOCKED: USER    NEWDPF axisangle0 0.305193 -0.403477 -0.862591 69.382070
+DOCKED: USER    NEWDPF quat0 0.305193 -0.403477 -0.862591 69.382070
+DOCKED: USER    NEWDPF dihe0 -179.27 130.99 -32.50 -155.54 32.37 41.14 28.16 26.43 -155.87 -36.02 -27.91 -71.20 -147.90 -83.22 -174.76 -76.99 
+DOCKED: USER  keepresnum = 1 
+DOCKED: USER  
+DOCKED: REMARK  16 active torsions:
+DOCKED: REMARK  status: ('A' for Active; 'I' for Inactive)
+DOCKED: REMARK    1  A    between atoms: C1_1  and  O1_2 
+DOCKED: REMARK    2  A    between atoms: C2_4  and  O2_5 
+DOCKED: REMARK    3  A    between atoms: C3_7  and  O3_8 
+DOCKED: REMARK    4  A    between atoms: C4_10  and  O4_11 
+DOCKED: REMARK    5  A    between atoms: C5_13  and  C6_15 
+DOCKED: REMARK    6  A    between atoms: C6_15  and  O6_16 
+DOCKED: REMARK    7  A    between atoms: O6_16  and  C2_20 
+DOCKED: REMARK    8  A    between atoms: C1_17  and  C2_20 
+DOCKED: REMARK    9  A    between atoms: C4_22  and  O4_23 
+DOCKED: REMARK   10  A    between atoms: C5_25  and  N5_26 
+DOCKED: REMARK       I    between atoms: N5_26  and  C10_39 
+DOCKED: REMARK   11  A    between atoms: C6_28  and  C7_30 
+DOCKED: REMARK   12  A    between atoms: C7_30  and  O7_31 
+DOCKED: REMARK   13  A    between atoms: C7_30  and  C8_33 
+DOCKED: REMARK   14  A    between atoms: C8_33  and  O8_34 
+DOCKED: REMARK   15  A    between atoms: C8_33  and  C9_36 
+DOCKED: REMARK   16  A    between atoms: C9_36  and  O9_37 
+DOCKED: USER                              x       y       z     vdW  Elec       q    Type
+DOCKED: USER                           _______ _______ _______ _____ _____    ______ ____
+DOCKED: ROOT
+DOCKED: ATOM      1  C2  SIA E   2     -19.157  30.344  17.777+99.99+99.99    +0.258 C 
+DOCKED: ATOM      2  C3  SIA E   2     -18.978  31.472  18.773+99.99+99.99    +0.114 C 
+DOCKED: ATOM      3  C4  SIA E   2     -18.811  30.878  20.162+99.99+99.99    +0.149 C 
+DOCKED: ATOM      4  C5  SIA E   2     -17.633  29.911  20.194+99.99+99.99    +0.145 C 
+DOCKED: ATOM      5  C6  SIA E   2     -17.819  28.842  19.117+99.99+99.99    +0.182 C 
+DOCKED: ATOM      6  O6  SIA E   2     -18.008  29.480  17.835+99.99+99.99    -0.336 OA
+DOCKED: ENDROOT
+DOCKED: BRANCH   1   7
+DOCKED: ATOM      7  O6  GAL E   1     -19.156  30.830  16.471+99.99+99.99    -0.344 OA
+DOCKED: BRANCH   7   8
+DOCKED: ATOM      8  C6  GAL E   1     -18.362  30.639  15.274+99.99+99.99    +0.207 C 
+DOCKED: BRANCH   8   9
+DOCKED: ATOM      9  C5  GAL E   1     -17.166  30.223  16.102+99.99+99.99    +0.180 C 
+DOCKED: ATOM     10  C4  GAL E   1     -16.613  28.807  15.788+99.99+99.99    +0.180 C 
+DOCKED: ATOM     11  C3  GAL E   1     -15.623  28.322  16.863+99.99+99.99    +0.183 C 
+DOCKED: ATOM     12  C2  GAL E   1     -16.028  28.709  18.301+99.99+99.99    +0.204 C 
+DOCKED: ATOM     13  C1  GAL E   1     -16.443  30.158  18.365+99.99+99.99    +0.288 C 
+DOCKED: ATOM     14  O5  GAL E   1     -17.554  30.328  17.489+99.99+99.99    -0.349 OA
+DOCKED: BRANCH  10  15
+DOCKED: ATOM     15  O4  GAL E   1     -17.670  27.867  15.548+99.99+99.99    -0.390 OA
+DOCKED: ATOM     16  H4  GAL E   1     -17.603  27.095  16.098+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  10  15
+DOCKED: BRANCH  11  17
+DOCKED: ATOM     17  O3  GAL E   1     -15.425  26.911  16.758+99.99+99.99    -0.390 OA
+DOCKED: ATOM     18  H3  GAL E   1     -14.866  26.598  17.459+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  11  17
+DOCKED: BRANCH  12  19
+DOCKED: ATOM     19  O2  GAL E   1     -14.998  28.478  19.260+99.99+99.99    -0.388 OA
+DOCKED: ATOM     20  H2  GAL E   1     -15.076  27.591  19.590+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  12  19
+DOCKED: BRANCH  13  21
+DOCKED: ATOM     21  O1  GAL E   1     -16.722  30.559  19.666+99.99+99.99    -0.369 OA
+DOCKED: ATOM     22  H1  GAL E   1     -16.271  30.023  20.306+99.99+99.99    +0.212 HD
+DOCKED: ENDBRANCH  13  21
+DOCKED: ENDBRANCH   8   9
+DOCKED: ENDBRANCH   7   8
+DOCKED: ENDBRANCH   1   7
+DOCKED: BRANCH   1  23
+DOCKED: ATOM     23  C1  SIA E   2     -20.489  29.588  17.999+99.99+99.99    +0.239 C 
+DOCKED: ATOM     24  O1A SIA E   2     -20.467  28.399  18.191+99.99+99.99    -0.644 OA
+DOCKED: ATOM     25  O1B SIA E   2     -21.549  30.170  17.995+99.99+99.99    -0.644 OA
+DOCKED: ENDBRANCH   1  23
+DOCKED: BRANCH   3  26
+DOCKED: ATOM     26  O4  SIA E   2     -18.681  31.880  21.168+99.99+99.99    -0.393 OA
+DOCKED: ATOM     27  H4  SIA E   2     -18.121  31.603  21.883+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH   3  26
+DOCKED: BRANCH   5  28
+DOCKED: ATOM     28  C7  SIA E   2     -16.657  27.866  19.007+99.99+99.99    +0.180 C 
+DOCKED: BRANCH  28  29
+DOCKED: ATOM     29  O7  SIA E   2     -17.061  26.638  18.393+99.99+99.99    -0.390 OA
+DOCKED: ATOM     30  H7  SIA E   2     -16.673  25.888  18.827+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  28  29
+DOCKED: BRANCH  28  31
+DOCKED: ATOM     31  C8  SIA E   2     -16.092  27.615  20.408+99.99+99.99    +0.173 C 
+DOCKED: BRANCH  31  32
+DOCKED: ATOM     32  O8  SIA E   2     -14.818  28.258  20.501+99.99+99.99    -0.391 OA
+DOCKED: ATOM     33  H8  SIA E   2     -14.288  27.782  21.129+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  31  32
+DOCKED: BRANCH  31  34
+DOCKED: ATOM     34  C9  SIA E   2     -15.963  26.150  20.772+99.99+99.99    +0.198 C 
+DOCKED: BRANCH  34  35
+DOCKED: ATOM     35  O9  SIA E   2     -15.036  25.956  21.842+99.99+99.99    -0.398 OA
+DOCKED: ATOM     36  H9  SIA E   2     -14.647  25.089  21.812+99.99+99.99    +0.209 HD
+DOCKED: ENDBRANCH  34  35
+DOCKED: ENDBRANCH  31  34
+DOCKED: ENDBRANCH  28  31
+DOCKED: ENDBRANCH   5  28
+DOCKED: BRANCH   4  37
+DOCKED: ATOM     37  N5  SIA E   2     -17.577  29.245  21.486+99.99+99.99    -0.352 N 
+DOCKED: ATOM     38  C10 SIA E   2     -16.464  28.743  22.018+99.99+99.99    +0.214 C 
+DOCKED: ATOM     39  O10 SIA E   2     -15.362  28.910  21.499+99.99+99.99    -0.274 OA
+DOCKED: ATOM     40  C11 SIA E   2     -16.642  27.971  23.293+99.99+99.99    +0.117 C 
+DOCKED: ATOM     41  H5  SIA E   2     -18.444  29.156  22.017+99.99+99.99    +0.163 HD
+DOCKED: ENDBRANCH   4  37
+DOCKED: TORSDOF 16
+DOCKED: TER
+DOCKED: ENDMDL
+________________________________________________________________________________
+
+
+	BEGINNING GENETIC ALGORITHM DOCKING 4 of 20
+Run: 4 Seed: 885245084 532778003 [ Run 4 of 20 GA/GALS ]
+Beginning LAMARCKIAN GENETIC ALGORITHM (LGA), with a maximum of 2500000 energy evaluations.
+
+Final-Value: 44220974.299
+
+
+	FINAL GENETIC ALGORITHM DOCKED STATE
+	_______________________________________________
+
+
+Detailed state:  trans -6.410 18.260 46.250 quatxyzw -0.080038 -0.161542 0.801355 0.570376 center 1.840 10.010 38.000 ntor 16 172.9713 131.0567 -10.3187 -152.0825 29.8265 44.4560 40.4590 -2.5457 178.9407 -56.4672 -37.8606 -96.5545 -160.2268 -84.0234 -173.0960 -78.5599
+State:	 -6.410  18.260  46.250  -0.097 -0.197  0.976 110.447    172.97  131.06  -10.32 -152.08   29.83   44.46   40.46   -2.55  178.94  -56.47  -37.86  -96.55 -160.23  -84.02 -173.10  -78.56
+
+DOCKED: MODEL        4
+DOCKED: USER    Run = 4
+DOCKED: USER    DPF = sia26_ca.dpf
+DOCKED: USER  
+DOCKED: USER    Estimated Free Energy of Binding    =   +4.42e+07 kcal/mol  [=(1)+(2)+(3)-(4)]
+DOCKED: USER    
+DOCKED: USER    (1) Final Intermolecular Energy     =   +4.42e+07 kcal/mol
+DOCKED: USER        vdW + Hbond + desolv Energy     =   +2.21e+07 kcal/mol
+DOCKED: USER        Electrostatic Energy            =   +2.21e+07 kcal/mol
+DOCKED: USER    (2) Final Total Internal Energy     =   +1.14e+04 kcal/mol
+DOCKED: USER    (3) Torsional Free Energy           =   +2.98 kcal/mol
+DOCKED: USER    (4) Unbound System's Energy  [=(2)] =   +1.14e+04 kcal/mol
+DOCKED: USER    
+DOCKED: USER    
+DOCKED: USER    NEWDPF move sia26.pdbqt
+DOCKED: USER    NEWDPF about 1.840000 10.010000 38.000000
+DOCKED: USER    NEWDPF tran0 -6.410000 18.260000 46.250000
+DOCKED: USER    NEWDPF quaternion0 -0.080038 -0.161542 0.801355 0.570376
+DOCKED: USER    NEWDPF axisangle0 -0.097442 -0.196671 0.975615 110.447142
+DOCKED: USER    NEWDPF quat0 -0.097442 -0.196671 0.975615 110.447142
+DOCKED: USER    NEWDPF dihe0 172.97 131.06 -10.32 -152.08 29.83 44.46 40.46 -2.55 178.94 -56.47 -37.86 -96.55 -160.23 -84.02 -173.10 -78.56 
+DOCKED: USER  keepresnum = 1 
+DOCKED: USER  
+DOCKED: REMARK  16 active torsions:
+DOCKED: REMARK  status: ('A' for Active; 'I' for Inactive)
+DOCKED: REMARK    1  A    between atoms: C1_1  and  O1_2 
+DOCKED: REMARK    2  A    between atoms: C2_4  and  O2_5 
+DOCKED: REMARK    3  A    between atoms: C3_7  and  O3_8 
+DOCKED: REMARK    4  A    between atoms: C4_10  and  O4_11 
+DOCKED: REMARK    5  A    between atoms: C5_13  and  C6_15 
+DOCKED: REMARK    6  A    between atoms: C6_15  and  O6_16 
+DOCKED: REMARK    7  A    between atoms: O6_16  and  C2_20 
+DOCKED: REMARK    8  A    between atoms: C1_17  and  C2_20 
+DOCKED: REMARK    9  A    between atoms: C4_22  and  O4_23 
+DOCKED: REMARK   10  A    between atoms: C5_25  and  N5_26 
+DOCKED: REMARK       I    between atoms: N5_26  and  C10_39 
+DOCKED: REMARK   11  A    between atoms: C6_28  and  C7_30 
+DOCKED: REMARK   12  A    between atoms: C7_30  and  O7_31 
+DOCKED: REMARK   13  A    between atoms: C7_30  and  C8_33 
+DOCKED: REMARK   14  A    between atoms: C8_33  and  O8_34 
+DOCKED: REMARK   15  A    between atoms: C8_33  and  C9_36 
+DOCKED: REMARK   16  A    between atoms: C9_36  and  O9_37 
+DOCKED: USER                              x       y       z     vdW  Elec       q    Type
+DOCKED: USER                           _______ _______ _______ _____ _____    ______ ____
+DOCKED: ROOT
+DOCKED: ATOM      1  C2  SIA E   2      22.842 -10.145  17.604+99.99+99.99    +0.258 C 
+DOCKED: ATOM      2  C3  SIA E   2      23.085 -11.049  18.795+99.99+99.99    +0.114 C 
+DOCKED: ATOM      3  C4  SIA E   2      23.040 -10.212  20.063+99.99+99.99    +0.149 C 
+DOCKED: ATOM      4  C5  SIA E   2      21.706  -9.482  20.177+99.99+99.99    +0.145 C 
+DOCKED: ATOM      5  C6  SIA E   2      21.469  -8.651  18.916+99.99+99.99    +0.182 C 
+DOCKED: ATOM      6  O6  SIA E   2      21.563  -9.504  17.754+99.99+99.99    -0.336 OA
+DOCKED: ENDROOT
+DOCKED: BRANCH   1   7
+DOCKED: ATOM      7  O6  GAL E   1      22.717 -10.891  16.433+99.99+99.99    -0.344 OA
+DOCKED: BRANCH   7   8
+DOCKED: ATOM      8  C6  GAL E   1      21.694 -11.122  15.433+99.99+99.99    +0.207 C 
+DOCKED: BRANCH   8   9
+DOCKED: ATOM      9  C5  GAL E   1      20.609 -10.740  16.416+99.99+99.99    +0.180 C 
+DOCKED: ATOM     10  C4  GAL E   1      19.725  -9.542  15.982+99.99+99.99    +0.180 C 
+DOCKED: ATOM     11  C3  GAL E   1      18.868  -9.005  17.144+99.99+99.99    +0.183 C 
+DOCKED: ATOM     12  C2  GAL E   1      19.601  -8.994  18.503+99.99+99.99    +0.204 C 
+DOCKED: ATOM     13  C1  GAL E   1      20.314 -10.303  18.733+99.99+99.99    +0.288 C 
+DOCKED: ATOM     14  O5  GAL E   1      21.257 -10.473  17.678+99.99+99.99    -0.349 OA
+DOCKED: BRANCH  10  15
+DOCKED: ATOM     15  O4  GAL E   1      20.500  -8.513  15.350+99.99+99.99    -0.390 OA
+DOCKED: ATOM     16  H4  GAL E   1      20.287  -7.645  15.673+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  10  15
+DOCKED: BRANCH  11  17
+DOCKED: ATOM     17  O3  GAL E   1      18.364  -7.705  16.834+99.99+99.99    -0.390 OA
+DOCKED: ATOM     18  H3  GAL E   1      17.890  -7.344  17.573+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  11  17
+DOCKED: BRANCH  12  19
+DOCKED: ATOM     19  O2  GAL E   1      18.738  -8.734  19.609+99.99+99.99    -0.388 OA
+DOCKED: ATOM     20  H2  GAL E   1      18.412  -7.844  19.545+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  12  19
+DOCKED: BRANCH  13  21
+DOCKED: ATOM     21  O1  GAL E   1      20.904 -10.357  19.991+99.99+99.99    -0.369 OA
+DOCKED: ATOM     22  H1  GAL E   1      20.443  -9.817  20.621+99.99+99.99    +0.212 HD
+DOCKED: ENDBRANCH  13  21
+DOCKED: ENDBRANCH   8   9
+DOCKED: ENDBRANCH   7   8
+DOCKED: ENDBRANCH   1   7
+DOCKED: BRANCH   1  23
+DOCKED: ATOM     23  C1  SIA E   2      23.999  -9.138  17.402+99.99+99.99    +0.239 C 
+DOCKED: ATOM     24  O1A SIA E   2      23.761  -8.053  16.936+99.99+99.99    -0.644 OA
+DOCKED: ATOM     25  O1B SIA E   2      25.134  -9.416  17.713+99.99+99.99    -0.644 OA
+DOCKED: ENDBRANCH   1  23
+DOCKED: BRANCH   3  26
+DOCKED: ATOM     26  O4  SIA E   2      23.305 -10.984  21.232+99.99+99.99    -0.393 OA
+DOCKED: ATOM     27  H4  SIA E   2      22.863 -10.641  21.999+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH   3  26
+DOCKED: BRANCH   5  28
+DOCKED: ATOM     28  C7  SIA E   2      20.124  -7.939  18.889+99.99+99.99    +0.180 C 
+DOCKED: BRANCH  28  29
+DOCKED: ATOM     29  O7  SIA E   2      20.216  -6.671  18.232+99.99+99.99    -0.390 OA
+DOCKED: ATOM     30  H7  SIA E   2      19.755  -5.996  18.716+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  28  29
+DOCKED: BRANCH  28  31
+DOCKED: ATOM     31  C8  SIA E   2      19.626  -7.775  20.328+99.99+99.99    +0.173 C 
+DOCKED: BRANCH  31  32
+DOCKED: ATOM     32  O8  SIA E   2      18.250  -8.159  20.374+99.99+99.99    -0.391 OA
+DOCKED: ATOM     33  H8  SIA E   2      17.788  -7.549  20.938+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  31  32
+DOCKED: BRANCH  31  34
+DOCKED: ATOM     34  C9  SIA E   2      19.795  -6.376  20.886+99.99+99.99    +0.198 C 
+DOCKED: BRANCH  34  35
+DOCKED: ATOM     35  O9  SIA E   2      18.658  -5.979  21.655+99.99+99.99    -0.398 OA
+DOCKED: ATOM     36  H9  SIA E   2      18.780  -5.117  22.037+99.99+99.99    +0.209 HD
+DOCKED: ENDBRANCH  34  35
+DOCKED: ENDBRANCH  31  34
+DOCKED: ENDBRANCH  28  31
+DOCKED: ENDBRANCH   5  28
+DOCKED: BRANCH   4  37
+DOCKED: ATOM     37  N5  SIA E   2      21.736  -8.577  21.316+99.99+99.99    -0.352 N 
+DOCKED: ATOM     38  C10 SIA E   2      20.651  -8.027  21.858+99.99+99.99    +0.214 C 
+DOCKED: ATOM     39  O10 SIA E   2      19.516  -8.339  21.503+99.99+99.99    -0.274 OA
+DOCKED: ATOM     40  C11 SIA E   2      20.905  -7.011  22.934+99.99+99.99    +0.117 C 
+DOCKED: ATOM     41  H5  SIA E   2      22.643  -8.349  21.723+99.99+99.99    +0.163 HD
+DOCKED: ENDBRANCH   4  37
+DOCKED: TORSDOF 16
+DOCKED: TER
+DOCKED: ENDMDL
+________________________________________________________________________________
+
+
+	BEGINNING GENETIC ALGORITHM DOCKING 5 of 20
+Run: 5 Seed: 2062473513 1687638925 [ Run 5 of 20 GA/GALS ]
+Beginning LAMARCKIAN GENETIC ALGORITHM (LGA), with a maximum of 2500000 energy evaluations.
+
+Final-Value: 44224529.989
+
+
+	FINAL GENETIC ALGORITHM DOCKED STATE
+	_______________________________________________
+
+
+Detailed state:  trans -6.410 18.260 29.750 quatxyzw -0.496215 0.342176 0.581402 0.546496 center 1.840 10.010 38.000 ntor 16 174.7509 129.1617 -9.1032 -147.8405 41.1512 37.1557 29.4160 -41.7738 -158.5681 -63.7465 -38.0548 -82.0872 -151.8368 -84.9082 -172.5961 -79.7183
+State:	 -6.410  18.260  29.750  -0.593  0.409  0.694 113.746    174.75  129.16   -9.10 -147.84   41.15   37.16   29.42  -41.77 -158.57  -63.75  -38.05  -82.09 -151.84  -84.91 -172.60  -79.72
+
+DOCKED: MODEL        5
+DOCKED: USER    Run = 5
+DOCKED: USER    DPF = sia26_ca.dpf
+DOCKED: USER  
+DOCKED: USER    Estimated Free Energy of Binding    =   +4.42e+07 kcal/mol  [=(1)+(2)+(3)-(4)]
+DOCKED: USER    
+DOCKED: USER    (1) Final Intermolecular Energy     =   +4.42e+07 kcal/mol
+DOCKED: USER        vdW + Hbond + desolv Energy     =   +2.21e+07 kcal/mol
+DOCKED: USER        Electrostatic Energy            =   +2.21e+07 kcal/mol
+DOCKED: USER    (2) Final Total Internal Energy     =   +8.21e+03 kcal/mol
+DOCKED: USER    (3) Torsional Free Energy           =   +2.98 kcal/mol
+DOCKED: USER    (4) Unbound System's Energy  [=(2)] =   +8.21e+03 kcal/mol
+DOCKED: USER    
+DOCKED: USER    
+DOCKED: USER    NEWDPF move sia26.pdbqt
+DOCKED: USER    NEWDPF about 1.840000 10.010000 38.000000
+DOCKED: USER    NEWDPF tran0 -6.410000 18.260000 29.750000
+DOCKED: USER    NEWDPF quaternion0 -0.496215 0.342176 0.581402 0.546496
+DOCKED: USER    NEWDPF axisangle0 -0.592523 0.408587 0.694243 113.746027
+DOCKED: USER    NEWDPF quat0 -0.592523 0.408587 0.694243 113.746027
+DOCKED: USER    NEWDPF dihe0 174.75 129.16 -9.10 -147.84 41.15 37.16 29.42 -41.77 -158.57 -63.75 -38.05 -82.09 -151.84 -84.91 -172.60 -79.72 
+DOCKED: USER  keepresnum = 1 
+DOCKED: USER  
+DOCKED: REMARK  16 active torsions:
+DOCKED: REMARK  status: ('A' for Active; 'I' for Inactive)
+DOCKED: REMARK    1  A    between atoms: C1_1  and  O1_2 
+DOCKED: REMARK    2  A    between atoms: C2_4  and  O2_5 
+DOCKED: REMARK    3  A    between atoms: C3_7  and  O3_8 
+DOCKED: REMARK    4  A    between atoms: C4_10  and  O4_11 
+DOCKED: REMARK    5  A    between atoms: C5_13  and  C6_15 
+DOCKED: REMARK    6  A    between atoms: C6_15  and  O6_16 
+DOCKED: REMARK    7  A    between atoms: O6_16  and  C2_20 
+DOCKED: REMARK    8  A    between atoms: C1_17  and  C2_20 
+DOCKED: REMARK    9  A    between atoms: C4_22  and  O4_23 
+DOCKED: REMARK   10  A    between atoms: C5_25  and  N5_26 
+DOCKED: REMARK       I    between atoms: N5_26  and  C10_39 
+DOCKED: REMARK   11  A    between atoms: C6_28  and  C7_30 
+DOCKED: REMARK   12  A    between atoms: C7_30  and  O7_31 
+DOCKED: REMARK   13  A    between atoms: C7_30  and  C8_33 
+DOCKED: REMARK   14  A    between atoms: C8_33  and  O8_34 
+DOCKED: REMARK   15  A    between atoms: C8_33  and  C9_36 
+DOCKED: REMARK   16  A    between atoms: C9_36  and  O9_37 
+DOCKED: USER                              x       y       z     vdW  Elec       q    Type
+DOCKED: USER                           _______ _______ _______ _____ _____    ______ ____
+DOCKED: ROOT
+DOCKED: ATOM      1  C2  SIA E   2      22.282 -10.143  58.958+99.99+99.99    +0.258 C 
+DOCKED: ATOM      2  C3  SIA E   2      21.028 -10.742  59.562+99.99+99.99    +0.114 C 
+DOCKED: ATOM      3  C4  SIA E   2      19.932  -9.689  59.560+99.99+99.99    +0.149 C 
+DOCKED: ATOM      4  C5  SIA E   2      19.683  -9.176  58.146+99.99+99.99    +0.145 C 
+DOCKED: ATOM      5  C6  SIA E   2      20.993  -8.661  57.551+99.99+99.99    +0.182 C 
+DOCKED: ATOM      6  O6  SIA E   2      21.995  -9.700  57.620+99.99+99.99    -0.336 OA
+DOCKED: ENDROOT
+DOCKED: BRANCH   1   7
+DOCKED: ATOM      7  O6  GAL E   1      23.267 -11.116  58.793+99.99+99.99    -0.344 OA
+DOCKED: BRANCH   7   8
+DOCKED: ATOM      8  C6  GAL E   1      23.983 -11.717  57.685+99.99+99.99    +0.207 C 
+DOCKED: BRANCH   8   9
+DOCKED: ATOM      9  C5  GAL E   1      22.875 -11.334  56.728+99.99+99.99    +0.180 C 
+DOCKED: ATOM     10  C4  GAL E   1      23.308 -10.400  55.567+99.99+99.99    +0.180 C 
+DOCKED: ATOM     11  C3  GAL E   1      22.098  -9.795  54.830+99.99+99.99    +0.183 C 
+DOCKED: ATOM     12  C2  GAL E   1      20.933  -9.405  55.765+99.99+99.99    +0.204 C 
+DOCKED: ATOM     13  C1  GAL E   1      20.645 -10.512  56.748+99.99+99.99    +0.288 C 
+DOCKED: ATOM     14  O5  GAL E   1      21.827 -10.728  57.514+99.99+99.99    -0.349 OA
+DOCKED: BRANCH  10  15
+DOCKED: ATOM     15  O4  GAL E   1      24.238  -9.400  56.010+99.99+99.99    -0.390 OA
+DOCKED: ATOM     16  H4  GAL E   1      24.005  -8.528  55.712+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  10  15
+DOCKED: BRANCH  11  17
+DOCKED: ATOM     17  O3  GAL E   1      22.504  -8.678  54.038+99.99+99.99    -0.390 OA
+DOCKED: ATOM     18  H3  GAL E   1      21.754  -8.280  53.611+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  11  17
+DOCKED: BRANCH  12  19
+DOCKED: ATOM     19  O2  GAL E   1      19.732  -9.080  55.066+99.99+99.99    -0.388 OA
+DOCKED: ATOM     20  H2  GAL E   1      19.876  -8.294  54.553+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  12  19
+DOCKED: BRANCH  13  21
+DOCKED: ATOM     21  O1  GAL E   1      19.539 -10.228  57.539+99.99+99.99    -0.369 OA
+DOCKED: ATOM     22  H1  GAL E   1      18.893  -9.711  57.072+99.99+99.99    +0.212 HD
+DOCKED: ENDBRANCH  13  21
+DOCKED: ENDBRANCH   8   9
+DOCKED: ENDBRANCH   7   8
+DOCKED: ENDBRANCH   1   7
+DOCKED: BRANCH   1  23
+DOCKED: ATOM     23  C1  SIA E   2      22.870  -9.022  59.849+99.99+99.99    +0.239 C 
+DOCKED: ATOM     24  O1A SIA E   2      23.080  -7.938  59.369+99.99+99.99    -0.644 OA
+DOCKED: ATOM     25  O1B SIA E   2      23.110  -9.212  61.019+99.99+99.99    -0.644 OA
+DOCKED: ENDBRANCH   1  23
+DOCKED: BRANCH   3  26
+DOCKED: ATOM     26  O4  SIA E   2      18.726 -10.162  60.155+99.99+99.99    -0.393 OA
+DOCKED: ATOM     27  H4  SIA E   2      17.954  -9.884  59.676+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH   3  26
+DOCKED: BRANCH   5  28
+DOCKED: ATOM     28  C7  SIA E   2      20.875  -8.196  56.106+99.99+99.99    +0.180 C 
+DOCKED: BRANCH  28  29
+DOCKED: ATOM     29  O7  SIA E   2      21.871  -7.218  55.788+99.99+99.99    -0.390 OA
+DOCKED: ATOM     30  H7  SIA E   2      21.528  -6.550  55.207+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  28  29
+DOCKED: BRANCH  28  31
+DOCKED: ATOM     31  C8  SIA E   2      19.468  -7.636  55.884+99.99+99.99    +0.173 C 
+DOCKED: BRANCH  31  32
+DOCKED: ATOM     32  O8  SIA E   2      18.830  -8.413  54.868+99.99+99.99    -0.391 OA
+DOCKED: ATOM     33  H8  SIA E   2      18.211  -7.856  54.411+99.99+99.99    +0.210 HD
+DOCKED: ENDBRANCH  31  32
+DOCKED: BRANCH  31  34
+DOCKED: ATOM     34  C9  SIA E   2      19.437  -6.166  55.512+99.99+99.99    +0.198 C 
+DOCKED: BRANCH  34  35
+DOCKED: ATOM     35  O9  SIA E   2      18.592  -5.930  54.385+99.99+99.99    -0.398 OA
+DOCKED: ATOM     36  H9  SIA E   2      18.066  -5.147  54.502+99.99+99.99    +0.209 HD
+DOCKED: ENDBRANCH  34  35
+DOCKED: ENDBRANCH  31  34
+DOCKED: ENDBRANCH  28  31
+DOCKED: ENDBRANCH   5  28
+DOCKED: BRANCH   4  37
+DOCKED: ATOM     37  N5  SIA E   2      18.738  -8.071  58.182+99.99+99.99    -0.352 N 
+DOCKED: ATOM     38  C10 SIA E   2      18.096  -7.605  57.112+99.99+99.99    +0.214 C 
+DOCKED: ATOM     39  O10 SIA E   2      18.169  -8.158  56.016+99.99+99.99    -0.274 OA
+DOCKED: ATOM     40  C11 SIA E   2      17.272  -6.369  57.334+99.99+99.99    +0.117 C 
+DOCKED: ATOM     41  H5  SIA E   2      18.556  -7.625  59.082+99.99+99.99    +0.163 HD
+DOCKED: ENDBRANCH   4  37
+DOCKED: TORSDOF 16
+DOCKED: TER
+DOCKED: ENDMDL
+________________________________________________________________________________
+
+
+	BEGINNING GENETIC ALGORITHM DOCKING 6 of 20
+Run: 6 Seed: 1004131092 623867409 [ Run 6 of 20 GA/GALS ]
+Beginning LAMARCKIAN GENETIC ALGORITHM (LGA), with a maximum of 2500000 energy evaluations.
+
