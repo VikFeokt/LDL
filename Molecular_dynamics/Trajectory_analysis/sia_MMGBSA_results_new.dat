@@ -1,0 +1,97 @@
+| Run on Fri Dec 11 18:58:47 2026
+|
+|Input file:
+|--------------------------------------------------------------
+|cat << 'EOF' > mmpbsa_decomp.in
+|&general
+|  startframe=1, endframe=1000, interval=1,
+|  verbose=1,
+|/
+|&gb
+|  igb=2, saltcon=0.100,
+|/
+|&decomp
+|  idecomp=2, dec_verbose=3,
+|  print_res="1-134",
+|/
+|EOF
+|--------------------------------------------------------------
+|MMPBSA.py Version=14.0
+|Solvated complex topology file:  comp_solv.prmtop
+|Complex topology file:           comp.prmtop
+|Receptor topology file:          prot.prmtop
+|Ligand topology file:            lig.prmtop
+|Initial mdcrd(s):                sia_prod_new.nc
+|
+|Receptor mask:                  ":1-133"
+|Ligand mask:                    ":134"
+|Ligand residue name is "LIG"
+|
+|Calculations performed using 1000.0 complex frames.
+|
+|Generalized Born ESURF calculated using 'LCPO' surface areas
+|
+|All units are reported in kcal/mole.
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
+
+GENERALIZED BORN:
+
+Complex:
+Energy Component            Average              Std. Dev.   Std. Err. of Mean
+-------------------------------------------------------------------------------
+VDWAALS                   -875.3903               15.2655              0.4827
+EEL                     -10850.4565               44.9562              1.4216
+EGB                      -2180.7635               30.4272              0.9622
+ESURF                       53.6480                0.5788              0.0183
+
+G gas                   -11725.8469               43.9872              1.3910
+G solv                   -2127.1155               30.2077              0.9553
+
+TOTAL                   -13852.9623               27.8951              0.8821
+
+
+Receptor:
+Energy Component            Average              Std. Dev.   Std. Err. of Mean
+-------------------------------------------------------------------------------
+VDWAALS                   -861.6521               14.8052              0.4682
+EEL                     -10585.2744               45.2835              1.4320
+EGB                      -2088.7783               30.7942              0.9738
+ESURF                       53.6338                0.5790              0.0183
+
+G gas                   -11446.9265               44.2418              1.3990
+G solv                   -2035.1445               30.5843              0.9672
+
+TOTAL                   -13482.0711               27.6436              0.8742
+
+
+Ligand:
+Energy Component            Average              Std. Dev.   Std. Err. of Mean
+-------------------------------------------------------------------------------
+VDWAALS                     -3.4680                1.8147              0.0574
+EEL                       -258.4796                5.3635              0.1696
+EGB                       -118.5635                3.0698              0.0971
+ESURF                        4.2455                0.0202              0.0006
+
+G gas                     -261.9476                5.1531              0.1630
+G solv                    -114.3180                3.0635              0.0969
+
+TOTAL                     -376.2656                3.4887              0.1103
+
+
+Differences (Complex - Receptor - Ligand):
+Energy Component            Average              Std. Dev.   Std. Err. of Mean
+-------------------------------------------------------------------------------
+VDWAALS                    -10.2702                3.4625              0.1095
+EEL                         -6.7025                7.1611              0.2265
+EGB                         26.5783                6.5372              0.2067
+ESURF                       -4.2313                0.1096              0.0035
+
+DELTA G gas                -16.9727                6.7469              0.2134
+DELTA G solv                22.3471                6.5017              0.2056
+
+DELTA TOTAL                  5.3743                3.4427              0.1089
+
+
+-------------------------------------------------------------------------------
+-------------------------------------------------------------------------------
