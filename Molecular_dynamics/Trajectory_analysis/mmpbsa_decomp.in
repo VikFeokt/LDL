@@ -1,0 +1,13 @@
+cat << 'EOF' > mmpbsa_decomp.in
+&general
+  startframe=1, endframe=1000, interval=1,
+  verbose=1,
+/
+&gb
+  igb=2, saltcon=0.100,
+/
+&decomp
+  idecomp=2, dec_verbose=3,
+  print_res="1-134",
+/
+EOF
