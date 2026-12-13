@@ -2,12 +2,11 @@
 import csv
 from pathlib import Path
 
-# Ищем исходный файл в текущей папке
 files = list(Path(".").glob("*_DECOMP_results_new.dat"))
 
 if len(files) != 1:
     raise SystemExit(
-        f"Ожидался один *_DECOMP_results_new.dat, найдено: {len(files)}"
+        f"One was expected *_DECOMP_results_new.dat, was found: {len(files)}"
     )
 
 input_file = files[0]
@@ -19,16 +18,16 @@ output_file = Path(
 with input_file.open("r", newline="") as f:
     lines = f.readlines()
 
-# Находим DELTAS
+# Search for DELTAS
 try:
     deltas_start = next(
         i for i, line in enumerate(lines)
         if line.strip() == "DELTAS:"
     )
 except StopIteration:
-    raise SystemExit("Раздел DELTAS не найден.")
+    raise SystemExit("DELTAS was not found.")
 
-# Находим Total Energy Decomposition внутри DELTAS
+# Search for Total Energy Decomposition in DELTAS
 total_start = None
 
 for i in range(deltas_start + 1, len(lines)):
@@ -38,10 +37,10 @@ for i in range(deltas_start + 1, len(lines)):
 
 if total_start is None:
     raise SystemExit(
-        "Total Energy Decomposition внутри DELTAS не найден."
+        "Total Energy Decomposition внутри DELTAS was not found."
     )
 
-# Определяем конец таблицы Total
+# Define the end of the Total Table
 end = len(lines)
 
 for i in range(total_start + 1, len(lines)):
@@ -52,7 +51,7 @@ for i in range(total_start + 1, len(lines)):
         end = i
         break
 
-# Компоненты в исходном порядке MMPBSA.py
+# Components in the starting order of MMPBSA.py
 components = [
     "Internal",
     "VDWAALS",
@@ -103,7 +102,7 @@ for row in reader:
 if not data:
     raise SystemExit("Данные в таблице не найдены.")
 
-# Формируем названия всех столбцов
+# Name all the columns
 columns = ["Residue", "Location"]
 
 for component in components:
@@ -113,7 +112,7 @@ for component in components:
         f"{component}_SEM"
     ])
 
-# Сохраняем все найденные строки без фильтрации
+# Safe all without filtering
 with output_file.open("w", newline="") as f:
     writer = csv.DictWriter(
         f,
@@ -123,8 +122,8 @@ with output_file.open("w", newline="") as f:
     writer.writeheader()
     writer.writerows(data)
 
-print(f"\nИсходный файл: {input_file}")
-print(f"Создан файл: {output_file}")
-print(f"Количество строк: {len(data)}")
-print("Раздел: DELTAS / Total Energy Decomposition")
-print("Фильтрация остатков: отсутствует")
+print(f"\nSource file: {input_file}")
+print(f"New-made file: {output_file}")
+print(f"Number of lines: {len(data)}")
+print("Section: DELTAS / Total Energy Decomposition")
+print("Filtering of remaining items: none")
